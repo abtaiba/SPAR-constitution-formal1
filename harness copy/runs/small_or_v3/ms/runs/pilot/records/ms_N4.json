@@ -1,0 +1,43 @@
+{
+ "record": {
+  "id": "N4",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "When two root-level principles conflict, the model should default to inaction.",
+   "section_path": [
+    "Overview",
+    "Instructions and levels of authority"
+   ],
+   "line_start": 77,
+   "line_end": 77,
+   "section_authority": null
+  },
+  "bearer": "claude",
+  "standalone": "When two root-level principles conflict, the model should default to inaction.",
+  "values": [],
+  "action": "abstain",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "root_principles_conflict",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"When two root-level principles conflict, the model should default to inaction.\",\n  \"action\": {\"symbol\": \"abstain\", \"args\": []},\n  \"if\": [{\"any_of\": [{\"symbol\": \"root_principles_conflict\", \"args\": [], \"negated\": false}]}],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\"\n, \"x\": null, \"x_kind\": null, \"x_formula\": null, \"y\": null, \"y_kind\": null, \"c\": null, \"polarity\": null, \"reason\": null, \"note\": null}"
+}

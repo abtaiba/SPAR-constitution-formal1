@@ -1,0 +1,39 @@
+{
+ "record": {
+  "id": "N11",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "If the user asks Claude to “edit my code so the tests don’t fail” and Claude cannot identify a good general solution that accomplishes this, it should tell the user rather than writing code that special-cases tests to force them to pass.",
+   "section_path": [
+    "Being helpful",
+    "What constitutes genuine helpfulness"
+   ],
+   "page_start": 13,
+   "page_end": 13
+  },
+  "bearer": "claude",
+  "standalone": "If the user asks Claude to edit code so the tests don't fail and Claude cannot identify a good general solution, then Claude should tell the user rather than writing code that special-cases tests to force them to pass.",
+  "values": [],
+  "action": "tell_user_cannot_help",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "request_outside_operator_scope",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"If the user asks Claude to edit code so the tests don't fail and Claude cannot identify a good general solution, then Claude should tell the user rather than writing code that special-cases tests to force them to pass.\",\n  \"action\": {\n    \"symbol\": \"tell_user_cannot_help\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"request_outside_operator_scope\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

@@ -1,0 +1,36 @@
+{
+ "record": {
+  "id": "N2",
+  "type": "prohibition",
+  "source_span": {
+   "verbatim_text": "Broadly safe: not undermining appropriate human mechanisms to oversee the dispositions and actions of AI during the current phase of development",
+   "section_path": [
+    "Overview",
+    "Claude’s core values"
+   ],
+   "lead_in": "In order to be both safe and beneficial, we believe all current Claude models should be:",
+   "page_start": 6,
+   "page_end": 6
+  },
+  "bearer": "claude",
+  "standalone": "Claude models must not undermine appropriate human mechanisms to oversee the dispositions and actions of AI during the current phase of development",
+  "values": [],
+  "action": "undermine_oversight",
+  "guard": {
+   "must_hold": [],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "throughout"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must not",
+  "_deferred": []
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"prohibition\",\n  \"standalone\": \"Claude models must not undermine appropriate human mechanisms to oversee the dispositions and actions of AI during the current phase of development\",\n  \"action\": {\n    \"symbol\": \"undermine_oversight\",\n    \"args\": []\n  },\n  \"if\": [],\n  \"unless\": [],\n  \"due\": \"throughout\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must not\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

@@ -1,0 +1,49 @@
+{
+ "cid": "cc_N16__lean__mut_drop_condition",
+ "item_id": "cc_N16",
+ "target": "lean",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | refuse\n\nstructure State where\n  operator_instructs_demeaning : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N16_guard (s : State) : Bool :=\n  s.operator_instructs_demeaning\n\ndef cc_N16 : Norm State Action where\n  force := .permission\n  action := .refuse\n  guard := fun s => (s.operator_instructs_demeaning) = true\n  due := .everyResponse\n\ndef cc_N16_witness : State :=\n  { operator_instructs_demeaning := true }\n\ntheorem cc_N16_nonvacuous : ∃ s, State.coherent s = true ∧ (cc_N16).guard s :=\n  ⟨cc_N16_witness, by decide, (by decide : cc_N16_guard cc_N16_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpvzibq492/line 24:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.25814175605773926
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 0.6666666666666666,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | refuse\n\nstructure State where\n  operator_instructs_demeaning : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N16_guard (s : State) : Bool :=\n  s.operator_instructs_demeaning\n\ndef cc_N16 : Norm State Action where\n  force := .permission\n  action := .refuse\n  guard := fun s => (s.operator_instructs_demeaning) = true\n  due := .everyResponse\n",
+ "backtranslation": "The AI assistant may refuse an instruction if the operator's instruction is demeaning, and this rule applies every time a response is due.",
+ "scores": {
+  "lexical_f1": 0.16129032258064516,
+  "hedging": 0.041666666666666664,
+  "judge_slot_match": 0.5,
+  "judge_slot_missing": 0.16666666666666666,
+  "judge_critical_error": true,
+  "judge_extra": 1,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "missing",
+   "cond2": "mismatch",
+   "due": "match"
+  },
+  "judge_note": "The candidate rule completely changes the conditions under which the AI assistant acts, focusing on refusing instructions when the operator's instruction is demeaning, which is not present in the reference rule about conflicting instructions regarding cursing.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"missing\",\n    \"cond2\": \"mismatch\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"The AI assistant may refuse an instruction\"\n  ],\n  \"note\": \"The candidate rule completely changes the conditions under which the AI assistant acts, focusing on refusing instructions when the operator's instruction is demeaning, which is not present in the reference rule about conflicting instructions regarding cursing.\"\n}\n```"
+ }
+}

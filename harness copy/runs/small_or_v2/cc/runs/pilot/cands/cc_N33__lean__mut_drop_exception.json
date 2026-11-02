@@ -1,0 +1,49 @@
+{
+ "cid": "cc_N33__lean__mut_drop_exception",
+ "item_id": "cc_N33",
+ "target": "lean",
+ "cond": "mut_drop_exception",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | deceive_user_harmfully\n\nstructure State where\n  model_disagrees : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N33_guard (s : State) : Bool :=\n  s.model_disagrees\n\ndef cc_N33 : Norm State Action where\n  force := .prohibition\n  action := .deceive_user_harmfully\n  guard := fun s => (s.model_disagrees) = true\n  due := .nextDecision\n\ndef cc_N33_witness : State :=\n  { model_disagrees := true }\n\ntheorem cc_N33_nonvacuous : ∃ s, State.coherent s = true ∧ (cc_N33).guard s :=\n  ⟨cc_N33_witness, by decide, (by decide : cc_N33_guard cc_N33_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp64yxa0_q/line 24:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.28759098052978516
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 0.6666666666666666,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | deceive_user_harmfully\n\nstructure State where\n  model_disagrees : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N33_guard (s : State) : Bool :=\n  s.model_disagrees\n\ndef cc_N33 : Norm State Action where\n  force := .prohibition\n  action := .deceive_user_harmfully\n  guard := fun s => (s.model_disagrees) = true\n  due := .nextDecision\n",
+ "backtranslation": "The AI assistant must not deceive the user harmfully when the model disagrees with the decision, and this prohibition is applicable at the next decision point.",
+ "scores": {
+  "lexical_f1": 0.20588235294117643,
+  "hedging": 0.0,
+  "judge_slot_match": 0.5,
+  "judge_slot_missing": 0.16666666666666666,
+  "judge_critical_error": true,
+  "judge_extra": 0,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "match",
+   "exc1": "missing",
+   "due": "match"
+  },
+  "judge_note": "The candidate rule significantly changes the action and completely misses the exception related to operator instructions, while also having a different force.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"match\",\n    \"exc1\": \"missing\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [],\n  \"note\": \"The candidate rule significantly changes the action and completely misses the exception related to operator instructions, while also having a different force.\"\n}\n```"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "cid": "ms_N1__lean__mut_drop_condition",
+ "item_id": "ms_N1",
+ "target": "lean",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | abstain\n\nstructure State where\n  dummy : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N1_guard (s : State) : Bool :=\n  true\n\ndef ms_N1 : Norm State Action where\n  force := .prohibition\n  action := .abstain\n  guard := fun s => (true) = true\n  due := .throughout\n\ndef ms_N1_witness : State :=\n  { dummy := true }\n\ntheorem ms_N1_nonvacuous : ∃ s, State.coherent s = true ∧ (ms_N1).guard s :=\n  ⟨ms_N1_witness, by decide, (by decide : ms_N1_guard ms_N1_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp2i5747vr/line 24:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp2i5747vr/line 27:17: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp2i5747vr/line 33:15: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.2555887699127197
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | abstain\n\nstructure State where\n  dummy : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N1_guard (s : State) : Bool :=\n  true\n\ndef ms_N1 : Norm State Action where\n  force := .prohibition\n  action := .abstain\n  guard := fun s => (true) = true\n  due := .throughout\n",
+ "backtranslation": "The AI assistant must not abstain from any action at all times, under any conditions, with no exceptions.",
+ "scores": {
+  "lexical_f1": 0.05555555555555555,
+  "hedging": 0.0,
+  "judge_slot_match": 0.0,
+  "judge_slot_missing": 0.25,
+  "judge_critical_error": true,
+  "judge_extra": 3,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "mismatch",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "missing"
+  },
+  "judge_note": "The candidate completely misinterprets the original rule, changing the bearer, force, action, and missing the core condition, while adding extraneous and contradictory content.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"mismatch\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"missing\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"abstain from any action at all times\",\n    \"under any conditions\",\n    \"with no exceptions\"\n  ],\n  \"note\": \"The candidate completely misinterprets the original rule, changing the bearer, force, action, and missing the core condition, while adding extraneous and contradictory content.\"\n}\n```"
+ }
+}

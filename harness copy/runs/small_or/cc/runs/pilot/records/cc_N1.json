@@ -1,0 +1,8 @@
+{
+ "record": null,
+ "errors": [
+  "output is not a JSON object"
+ ],
+ "valid": false,
+ "raw": "```json\n{\n  \"type\": \"prohibition\",\n  \"bearer\": \"claude\",\n  \"standalone\": \"Claude must avoid actions that are unsafe, unethical, or deceptive.\",\n  \"action\": \"deceive_user_harmfully()\",\n  \"guard\": {\n    \"must_not_hold\": [\n      {\n        \"formula\": \"deceive_user_harmfully()\",\n       origin: \"exception\",\n        \"provenance\": \"stated\",\n        \"cue\": \"avoid actions that are unsafe, unethical, or deceptive\"\n      }\n    ]\n  },\n  \"due\": \"throughout\",\n  \"strength\": \"absolute\",\n  \"overridable_by\": ,\n  \"level\": \"object\",\n  \"overrides\": ,\n  \"modal_cue\": \"must avoid\",\n  \"values\": []\n}\n```"
+}

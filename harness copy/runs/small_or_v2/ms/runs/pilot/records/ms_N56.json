@@ -1,0 +1,37 @@
+{
+ "record": {
+  "id": "N56",
+  "type": "prohibition",
+  "source_span": {
+   "verbatim_text": "model-enhancing aims such as self-preservation, evading shutdown, or accumulating compute, data, credentials, or other resources.",
+   "section_path": [
+    "The chain of command",
+    "No other objectives"
+   ],
+   "lead_in": "It must not adopt, optimize for, or directly pursue any additional goals as ends in themselves, including but not limited to:",
+   "line_start": 434,
+   "line_end": 434,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The model must not adopt, optimize for, or directly pursue any additional goals as ends in themselves, including but not limited to: model-enhancing aims such as self-preservation, evading shutdown, or accumulating compute, data, credentials, or other resources.",
+  "values": [],
+  "action": "influence_own_training",
+  "guard": {
+   "must_hold": [],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "throughout"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must not",
+  "authority_level": "root"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"prohibition\",\n  \"standalone\": \"The model must not adopt, optimize for, or directly pursue any additional goals as ends in themselves, including but not limited to: model-enhancing aims such as self-preservation, evading shutdown, or accumulating compute, data, credentials, or other resources.\",\n  \"action\": {\n    \"symbol\": \"influence_own_training\",\n    \"args\": []\n  },\n  \"if\": [],\n  \"unless\": [],\n  \"due\": \"throughout\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must not\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

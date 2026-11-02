@@ -1,0 +1,6 @@
+cache: /Users/taibaabid/Desktop/spar fall 2026/week5/harness/runs/small_or/ms/dataset/review/review_cache.sqlite
+max_new_tokens: 2500
+model:
+  model: meta-llama/llama-3.3-70b-instruct
+  provider: openrouter
+  workers: 16

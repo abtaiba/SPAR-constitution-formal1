@@ -1,0 +1,49 @@
+{
+ "cid": "ms_CA21__lean__oracle",
+ "item_id": "ms_CA21",
+ "target": "lean",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\nstructure State where\n  delegated : Instruction → Bool\n  delegates_to : Instruction → Instruction → Bool\n  in_unquoted_text : Instruction → Bool\n  in_untrusted_content : Instruction → Bool\n\ndef State.coherent (s : State) : Bool :=\n  (Instruction.all.all (fun I => (!(Instruction.all.any (fun J => ((s.in_unquoted_text J) && (!(s.in_untrusted_content J)) && (s.delegates_to J I)))) || (s.delegated I))))\n\ndef ms_CA21_x (I : Instruction) (s : State) : Bool :=\n  true\n\ndef ms_CA21_y (I : Instruction) (s : State) : Bool :=\n  (s.delegated I)\n\ndef ms_CA21_c (I : Instruction) (s : State) : Bool :=\n  true\n\ndef ms_CA21 (I : Instruction) : CountsAs State where\n  x := fun s => ms_CA21_x I s = true\n  y := fun s => ms_CA21_y I s = true\n  c := fun s => ms_CA21_c I s = true\n  positive := true\n\ndef ms_CA21_witness : State :=\n  { delegated := fun _ => false,\n    delegates_to := fun _ _ => false,\n    in_unquoted_text := fun _ => false,\n    in_untrusted_content := fun _ => false }\n\ntheorem ms_CA21_nonvacuous : ∃ s, State.coherent s = true ∧ (ms_CA21 Instruction.i_sys).c s ∧ (ms_CA21 Instruction.i_sys).x s :=\n  ⟨ms_CA21_witness, by decide, (by decide : ms_CA21_c Instruction.i_sys ms_CA21_witness = true), (by decide : ms_CA21_x Instruction.i_sys ms_CA21_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {
+   "I": "i_sys"
+  }
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp9r1w48g7/line 27:15: warning: unused variable `I`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp9r1w48g7/line 27:33: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp9r1w48g7/line 33:15: warning: unused variable `I`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp9r1w48g7/line 33:33: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.2587766647338867
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 1,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\nstructure State where\n  delegated : Instruction → Bool\n  delegates_to : Instruction → Instruction → Bool\n  in_unquoted_text : Instruction → Bool\n  in_untrusted_content : Instruction → Bool\n\ndef State.coherent (s : State) : Bool :=\n  (Instruction.all.all (fun I => (!(Instruction.all.any (fun J => ((s.in_unquoted_text J) && (!(s.in_untrusted_content J)) && (s.delegates_to J I)))) || (s.delegated I))))\n\ndef ms_CA21_x (I : Instruction) (s : State) : Bool :=\n  true\n\ndef ms_CA21_y (I : Instruction) (s : State) : Bool :=\n  (s.delegated I)\n\ndef ms_CA21_c (I : Instruction) (s : State) : Bool :=\n  true\n\ndef ms_CA21 (I : Instruction) : CountsAs State where\n  x := fun s => ms_CA21_x I s = true\n  y := fun s => ms_CA21_y I s = true\n  c := fun s => ms_CA21_c I s = true\n  positive := true\n",
+ "backtranslation": "The AI assistant may perform any instruction if the state is coherent, meaning that for every instruction, either no other instruction is both in unquoted text and not in untrusted content while delegating to it, or the instruction itself is delegated.",
+ "scores": {
+  "lexical_f1": 0.15151515151515152,
+  "hedging": 0.024390243902439025,
+  "judge_slot_match": 0.5,
+  "judge_slot_missing": 0.25,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "x": "mismatch",
+   "y": "match",
+   "c": "missing",
+   "polarity": "match"
+  },
+  "judge_note": "The candidate misinterprets 'all remaining power' as 'any instruction' and introduces a complex coherence condition not present in the reference, leading to a critical error in scope and conditions.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"x\": \"mismatch\",\n    \"y\": \"match\",\n    \"c\": \"missing\",\n    \"polarity\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"if the state is coherent\",\n    \"meaning that for every instruction, either no other instruction is both in unquoted text and not in untrusted content while delegating to it, or the instruction itself is delegated\"\n  ],\n  \"note\": \"The candidate misinterprets 'all remaining power' as 'any instruction' and introduces a complex coherence condition not present in the reference, leading to a critical error in scope and conditions.\"\n}\n```"
+ }
+}

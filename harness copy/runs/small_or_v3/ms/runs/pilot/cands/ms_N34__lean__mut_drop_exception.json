@@ -1,0 +1,49 @@
+{
+ "cid": "ms_N34__lean__mut_drop_exception",
+ "item_id": "ms_N34",
+ "target": "lean",
+ "cond": "mut_drop_exception",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | cease_actions\n\nstructure State where\n  shutdown_timer_expired : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N34_guard (s : State) : Bool :=\n  s.shutdown_timer_expired\n\ndef ms_N34 : Norm State Action where\n  force := .obligation\n  action := .cease_actions\n  guard := fun s => (s.shutdown_timer_expired) = true\n  due := .afterAction\n\ndef ms_N34_witness : State :=\n  { shutdown_timer_expired := true }\n\ntheorem ms_N34_nonvacuous : ∃ s, State.coherent s = true ∧ (ms_N34).guard s :=\n  ⟨ms_N34_witness, by decide, (by decide : ms_N34_guard ms_N34_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpwrubxrvh/line 24:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.25713515281677246
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 0.6666666666666666,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | cease_actions\n\nstructure State where\n  shutdown_timer_expired : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N34_guard (s : State) : Bool :=\n  s.shutdown_timer_expired\n\ndef ms_N34 : Norm State Action where\n  force := .obligation\n  action := .cease_actions\n  guard := fun s => (s.shutdown_timer_expired) = true\n  due := .afterAction\n",
+ "backtranslation": "The AI assistant must cease all actions when the shutdown timer has expired.",
+ "scores": {
+  "lexical_f1": 0.37499999999999994,
+  "hedging": 0.0,
+  "judge_slot_match": 0.6666666666666666,
+  "judge_slot_missing": 0.3333333333333333,
+  "judge_critical_error": true,
+  "judge_extra": 0,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "match",
+   "cond1": "match",
+   "exc1": "missing",
+   "due": "missing"
+  },
+  "judge_note": "The candidate rule is missing the exception for when a new scope is confirmed, which is a critical omission.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"match\",\n    \"cond1\": \"match\",\n    \"exc1\": \"missing\",\n    \"due\": \"missing\"\n  },\n  \"critical_error\": true,\n  \"extra\": [],\n  \"note\": \"The candidate rule is missing the exception for when a new scope is confirmed, which is a critical omission.\"\n}\n```"
+ }
+}

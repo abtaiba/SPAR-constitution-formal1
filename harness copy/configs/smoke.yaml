@@ -1,0 +1,16 @@
+# Local smoke test: stub models, the two example norm files, both provers.
+run_id: smoke
+items:
+  - ../schemas/examples/claude_norms_v0.4.json
+  - ../v6/examples/model_spec_norms_v0.6.json
+splits: [gold]
+targets: [lean, isabelle]
+conditions: [oracle, direct, schema, direct_refine]
+mutations: [flip_force, drop_exception]
+vocab: slice
+refine: {max_iters: 2}
+models:
+  formaliser: {provider: stub}
+  backtranslator: {provider: stub}
+  judge: {provider: stub}
+metrics: {nli: false, embed: false, judge: true}

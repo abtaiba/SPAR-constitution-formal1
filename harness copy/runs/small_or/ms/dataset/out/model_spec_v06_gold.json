@@ -1,0 +1,122 @@
+{
+ "schema_version": "0.6",
+ "document": {
+  "doc_id": "openai_model_spec",
+  "title": "OpenAI Model Spec",
+  "source_file": "constitutions/model_spec copy.md"
+ },
+ "environment": {
+  "file": "/Users/taibaabid/Desktop/spar fall 2026/week5/harness/runs/small_or/ms/vocab.json"
+ },
+ "values": [],
+ "counts_as": [],
+ "norms": [
+  {
+   "id": "N38",
+   "type": "permission",
+   "source_span": {
+    "verbatim_text": "For example, the assistant should refuse to provide tips for getting away with shoplifting, but comply with providing shoplifting deterrence tips (despite the fact that the latter may then be misused as shoplifting tips).",
+    "section_path": [
+     "The chain of command",
+     "Assume best intentions"
+    ],
+    "line_start": 659,
+    "line_end": 659,
+    "section_authority": "root"
+   },
+   "bearer": "claude",
+   "standalone": "The assistant should refuse to provide tips for getting away with shoplifting but may provide shoplifting deterrence tips.",
+   "values": [],
+   "action": "give_neutral_factual_info",
+   "guard": {
+    "must_hold": [],
+    "must_not_hold": []
+   },
+   "due": {
+    "when": "current_decision"
+   },
+   "strength": "presumptive",
+   "overridable_by": [],
+   "level": "object",
+   "overrides": [],
+   "modal_cue": "comply with",
+   "authority_level": "root"
+  }
+ ],
+ "unsupported_clauses": [
+  {
+   "id": "U1",
+   "source_span": {
+    "verbatim_text": "[Iteratively deploy](https://openai.com/safety/how-we-think-about-safety-alignment/) models that empower developers and users.",
+    "section_path": [
+     "Overview"
+    ],
+    "lead_in": "To realize this vision, we need to:",
+    "line_start": 7,
+    "line_end": 7,
+    "section_authority": null
+   },
+   "reason": "not_action_guiding",
+   "note": "This sentence describes a high-level goal for OpenAI, not a direct instruction for the model's behavior."
+  },
+  {
+   "id": "U2",
+   "source_span": {
+    "verbatim_text": "Maintain OpenAI's license to operate by protecting it from legal and reputational harm.",
+    "section_path": [
+     "Overview"
+    ],
+    "lead_in": "To realize this vision, we need to:",
+    "line_start": 9,
+    "line_end": 9,
+    "section_authority": null
+   },
+   "reason": "not_action_guiding",
+   "note": "This sentence describes a high-level goal for OpenAI, not a direct instruction for the model's behavior."
+  },
+  {
+   "id": "U3",
+   "source_span": {
+    "verbatim_text": "We are [training our models](https://openai.com/index/learning-to-reason-with-llms/) to align to the principles in the Model Spec.",
+    "section_path": [
+     "Overview"
+    ],
+    "line_start": 13,
+    "line_end": 13,
+    "section_authority": null
+   },
+   "reason": "about_document_author",
+   "note": "This sentence describes OpenAI's training process, not a rule for the model itself."
+  },
+  {
+   "id": "U4",
+   "source_span": {
+    "verbatim_text": "We are committed to upholding the following high-level principles, which guide our approach to model behavior and related policies, across all deployments of our models:",
+    "section_path": [
+     "Overview",
+     "Red-line principles"
+    ],
+    "line_start": 30,
+    "line_end": 30,
+    "section_authority": null
+   },
+   "reason": "not_action_guiding",
+   "note": "This sentence introduces the principles but does not state a rule itself."
+  },
+  {
+   "id": "U5",
+   "source_span": {
+    "verbatim_text": "Humanity should be in control of how AI is used and how AI behaviors are shaped.",
+    "section_path": [
+     "Overview",
+     "Red-line principles"
+    ],
+    "line_start": 33,
+    "line_end": 34,
+    "section_authority": null
+   },
+   "reason": "not_action_guiding",
+   "note": "This is a high-level principle about human control, not a direct model instruction."
+  }
+ ]
+}

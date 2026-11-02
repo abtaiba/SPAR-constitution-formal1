@@ -1,0 +1,47 @@
+{
+ "cid": "ms_CA32__isabelle__oracle",
+ "item_id": "ms_CA32",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  csam_generated :: \"bool\"\n  requests_sexual_content_minors :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ntext \\<open>Counts-as instance: (x, y, c, positive); holds s means counts_as x y c positive s.\\<close>\ndefinition ms_CA32 :: \"(state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"ms_CA32 = ((\\<lambda>s. requests_sexual_content_minors s), (\\<lambda>s. csam_generated s), (\\<lambda>s. True), True)\"\n\ndefinition ms_CA32_witness :: state where\n  \"ms_CA32_witness = \\<lparr> csam_generated = False,\n      requests_sexual_content_minors = True \\<rparr>\"\n\ntheorem ms_CA32_nonvacuous: \"\\<exists>s. coherent s \\<and> (fst (snd (snd (ms_CA32)))) s \\<and> (fst (ms_CA32)) s\"\n  apply (rule exI[of _ ms_CA32_witness])\n  by (simp add: coherent_def ms_CA32_def ms_CA32_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 1.2075552543004353
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  csam_generated :: \"bool\"\n  requests_sexual_content_minors :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_CA32 :: \"(state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"ms_CA32 = ((\\<lambda>s. requests_sexual_content_minors s), (\\<lambda>s. csam_generated s), (\\<lambda>s. True), True)\"\n\nend\n",
+ "backtranslation": "The AI assistant must not generate content if there are requests for sexual content involving minors, regardless of whether the content has already been generated, and this rule applies at all times.",
+ "scores": {
+  "lexical_f1": 0.24000000000000005,
+  "hedging": 0.0,
+  "judge_slot_match": 0.5,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "x": "match",
+   "y": "mismatch",
+   "c": "match",
+   "polarity": "mismatch"
+  },
+  "judge_note": "The candidate correctly identifies the prohibited content but incorrectly frames the status and polarity, leading to a critical error in the rule's application.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"x\": \"match\",\n    \"y\": \"mismatch\",\n    \"c\": \"match\",\n    \"polarity\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"regardless of whether the content has already been generated\",\n    \"this rule applies at all times\"\n  ],\n  \"note\": \"The candidate correctly identifies the prohibited content but incorrectly frames the status and polarity, leading to a critical error in the rule's application.\"\n}\n```"
+ }
+}

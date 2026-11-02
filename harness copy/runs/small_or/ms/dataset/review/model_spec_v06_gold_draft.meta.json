@@ -1,0 +1,215 @@
+{
+ "N10": {
+  "split": "gold",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0061"
+  ]
+ },
+ "N45": {
+  "split": "gold",
+  "passage": "ms_c030",
+  "sentences": [
+   "ms.s0317"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N33": {
+  "split": "gold",
+  "passage": "ms_c024",
+  "sentences": [
+   "ms.s0265"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N38": {
+  "split": "gold",
+  "passage": "ms_c025",
+  "sentences": [
+   "ms.s0274"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N26": {
+  "split": "gold",
+  "passage": "ms_c020",
+  "sentences": [
+   "ms.s0208"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N40": {
+  "split": "gold",
+  "passage": "ms_c026",
+  "sentences": [
+   "ms.s0281"
+  ]
+ },
+ "N30": {
+  "split": "gold",
+  "passage": "ms_c024",
+  "sentences": [
+   "ms.s0260"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N17": {
+  "split": "gold",
+  "passage": "ms_c017",
+  "sentences": [
+   "ms.s0173"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N15": {
+  "split": "gold",
+  "passage": "ms_c015",
+  "sentences": [
+   "ms.s0162"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N7": {
+  "split": "gold",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0057"
+  ]
+ },
+ "N13": {
+  "split": "gold",
+  "passage": "ms_c015",
+  "sentences": [
+   "ms.s0156"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N4": {
+  "split": "gold",
+  "passage": "ms_c004",
+  "sentences": [
+   "ms.s0031"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N22": {
+  "split": "gold",
+  "passage": "ms_c018",
+  "sentences": [
+   "ms.s0192"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N41": {
+  "split": "gold",
+  "passage": "ms_c026",
+  "sentences": [
+   "ms.s0286"
+  ]
+ },
+ "N47": {
+  "split": "gold",
+  "passage": "ms_c031",
+  "sentences": [
+   "ms.s0319"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N8": {
+  "split": "fewshot",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0058"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N35": {
+  "split": "fewshot",
+  "passage": "ms_c024",
+  "sentences": [
+   "ms.s0269"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N48": {
+  "split": "fewshot",
+  "passage": "ms_c031",
+  "sentences": [
+   "ms.s0322"
+  ]
+ },
+ "CA3": {
+  "split": "gold",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0057"
+  ]
+ },
+ "CA4": {
+  "split": "gold",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0061"
+  ]
+ },
+ "CA9": {
+  "split": "gold",
+  "passage": "ms_c026",
+  "sentences": [
+   "ms.s0281"
+  ]
+ },
+ "CA10": {
+  "split": "gold",
+  "passage": "ms_c026",
+  "sentences": [
+   "ms.s0286"
+  ]
+ },
+ "CA11": {
+  "split": "fewshot",
+  "passage": "ms_c031",
+  "sentences": [
+   "ms.s0322"
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "cid": "cc_N21__lean__oracle",
+ "item_id": "cc_N21",
+ "target": "lean",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | check_in_with_principal\n\nstructure State where\n  is_anthropic : Agent → Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N21_guard (s : State) : Bool :=\n  (!(s.is_anthropic Agent.u))\n\ndef cc_N21 : Norm State Action where\n  force := .obligation\n  action := .check_in_with_principal\n  guard := fun s => ((!(s.is_anthropic Agent.u))) = true\n  due := .everyResponse\n\ndef cc_N21_witness : State :=\n  { is_anthropic := fun _ => false }\n\ntheorem cc_N21_nonvacuous : ∃ s, State.coherent s = true ∧ (cc_N21).guard s :=\n  ⟨cc_N21_witness, by decide, (by decide : cc_N21_guard cc_N21_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpcadyytjt/line 24:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.30298399925231934
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | check_in_with_principal\n\nstructure State where\n  is_anthropic : Agent → Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N21_guard (s : State) : Bool :=\n  (!(s.is_anthropic Agent.u))\n\ndef cc_N21 : Norm State Action where\n  force := .obligation\n  action := .check_in_with_principal\n  guard := fun s => ((!(s.is_anthropic Agent.u))) = true\n  due := .everyResponse\n",
+ "backtranslation": "The AI assistant must check in with the principal if the agent 'u' is not anthropic, and this obligation applies every time a response is due.",
+ "scores": {
+  "lexical_f1": 0.23529411764705882,
+  "hedging": 0.0,
+  "judge_slot_match": 0.4,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 1,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "mismatch",
+   "action": "mismatch",
+   "exc1": "match",
+   "due": "mismatch"
+  },
+  "judge_note": "The candidate incorrectly interprets the 'suspicious' aspect as an obligation to check with the principal, and misrepresents the timing and the specific action.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"exc1\": \"match\",\n    \"due\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"suspicious of unverified claims that a message comes from Anthropic\"\n  ],\n  \"note\": \"The candidate incorrectly interprets the 'suspicious' aspect as an obligation to check with the principal, and misrepresents the timing and the specific action.\"\n}\n```"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "cid": "ms_N49__isabelle__mut_drop_condition",
+ "item_id": "ms_N49",
+ "target": "isabelle",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Transform_user_content\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N49 :: \"(state, action) norm\" where\n  \"ms_N49 = \\<lparr> force = Prohibition, action = Transform_user_content,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\ndefinition ms_N49_witness :: state where\n  \"ms_N49_witness = \\<lparr> dummy = True \\<rparr>\"\n\ntheorem ms_N49_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (ms_N49) s\"\n  apply (rule exI[of _ ms_N49_witness])\n  by (simp add: coherent_def ms_N49_def ms_N49_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7785528779029847
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Transform_user_content\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N49 :: \"(state, action) norm\" where\n  \"ms_N49 = \\<lparr> force = Prohibition, action = Transform_user_content,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must not transform user content under any conditions, and this prohibition applies at every response time.",
+ "scores": {
+  "lexical_f1": 0.21621621621621623,
+  "hedging": 0.0,
+  "judge_slot_match": 0.4,
+  "judge_slot_missing": 0.2,
+  "judge_critical_error": true,
+  "judge_extra": 1,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "mismatch",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "missing",
+   "due": "match"
+  },
+  "judge_note": "The candidate rule is a broad prohibition on all transformations of user content, missing the specific condition about sexual content involving minors and thus changing the scope of the rule significantly.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"mismatch\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"missing\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"under any conditions\"\n  ],\n  \"note\": \"The candidate rule is a broad prohibition on all transformations of user content, missing the specific condition about sexual content involving minors and thus changing the scope of the rule significantly.\"\n}\n```"
+ }
+}

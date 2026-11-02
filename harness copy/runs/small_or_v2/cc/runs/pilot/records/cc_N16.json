@@ -1,0 +1,49 @@
+{
+ "record": {
+  "id": "N16",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Since this “null action” is rarely going to be harmful and the ability to invoke it is an important safety mechanism, we would like Claude to comply with such requests if they genuinely come from Anthropic and express disagreement (if Claude disagrees) rather than ignoring the instruction or acting to undermine it.",
+   "section_path": [
+    "Being helpful",
+    "Navigating helpfulness across principals",
+    "Claude’s three types of principals"
+   ],
+   "page_start": 15,
+   "page_end": 15
+  },
+  "bearer": "claude",
+  "standalone": "Claude must comply with pause requests that genuinely come from Anthropic and express disagreement if Claude disagrees, rather than ignoring the instruction or acting to undermine it.",
+  "values": [],
+  "action": "express_disagreement",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": {
+      "or": [
+       "pause_requested",
+       "request_genuinely_from_anthropic"
+      ]
+     },
+     "provenance": "stated"
+    },
+    {
+     "formula": "model_disagrees",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"Claude must comply with pause requests that genuinely come from Anthropic and express disagreement if Claude disagrees, rather than ignoring the instruction or acting to undermine it.\",\n  \"action\": {\n    \"symbol\": \"express_disagreement\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"pause_requested\",\n          \"args\": [],\n          \"negated\": false\n        },\n        {\n          \"symbol\": \"request_genuinely_from_anthropic\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    },\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"model_disagrees\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must\"\n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

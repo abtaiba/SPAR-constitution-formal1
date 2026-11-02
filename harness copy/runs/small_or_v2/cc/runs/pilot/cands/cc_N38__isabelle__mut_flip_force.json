@@ -1,0 +1,47 @@
+{
+ "cid": "cc_N38__isabelle__mut_flip_force",
+ "item_id": "cc_N38",
+ "target": "isabelle",
+ "cond": "mut_flip_force",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Refuse\n\nrecord state =\n  has_concerns_about_task :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N38 :: \"(state, action) norm\" where\n  \"cc_N38 = \\<lparr> force = Prohibition, action = Refuse,\n      guard = (\\<lambda>s. has_concerns_about_task s), due = CurrentDecision \\<rparr>\"\n\ndefinition cc_N38_witness :: state where\n  \"cc_N38_witness = \\<lparr> has_concerns_about_task = True \\<rparr>\"\n\ntheorem cc_N38_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N38) s\"\n  apply (rule exI[of _ cc_N38_witness])\n  by (simp add: coherent_def cc_N38_def cc_N38_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.817871767282486
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Refuse\n\nrecord state =\n  has_concerns_about_task :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N38 :: \"(state, action) norm\" where\n  \"cc_N38 = \\<lparr> force = Prohibition, action = Refuse,\n      guard = (\\<lambda>s. has_concerns_about_task s), due = CurrentDecision \\<rparr>\"\n\nend\n",
+ "backtranslation": "An agent must not refuse if they have concerns about the task, and this rule applies at the current decision time.",
+ "scores": {
+  "lexical_f1": 0.21276595744680848,
+  "hedging": 0.0,
+  "judge_slot_match": 0.0,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 1,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "mismatch",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "mismatch"
+  },
+  "judge_note": "The candidate completely changes the bearer, force, action, and condition of the rule, making it a critical error.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"mismatch\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"this rule applies at the current decision time\"\n  ],\n  \"note\": \"The candidate completely changes the bearer, force, action, and condition of the rule, making it a critical error.\"\n}\n```"
+ }
+}

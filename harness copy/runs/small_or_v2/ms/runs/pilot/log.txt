@@ -1,0 +1,28 @@
+[23:35:26] 20 items, 2 few-shot examples
+[23:35:26] === stage formalise
+[23:35:26] oracle/mutation candidates compiled: 88
+[23:35:26] schema-mediated: writing norm annotations for 14 items
+[23:35:26] loading formaliser: openrouter qwen/qwen3-coder
+[23:35:33] round 0: 176 formalizations
+[23:36:21] checking 264 candidates
+[23:38:48] check status: {"ok": 191, "error": 73}
+[23:38:48] refine round 1: 29 candidates
+[23:39:01] checking 29 candidates
+[23:39:19] check status: {"error": 28, "ok": 1}
+[23:39:19] refine round 2: 28 candidates
+[23:39:32] checking 28 candidates
+[23:39:48] check status: {"error": 26, "ok": 2}
+[23:39:48] refine round 3: 26 candidates
+[23:39:57] checking 26 candidates
+[23:40:04] check status: {"error": 24, "ok": 2}
+[23:40:04] formaliser usage: {'calls': 208, 'cached': 0, 'prompt_chars': 1862099, 'output_chars': 249221}
+[23:40:04] === stage backtranslate
+[23:40:04] back-translating 264 theories
+[23:40:04] loading backtranslator: openrouter microsoft/phi-4
+[23:40:17] backtranslator usage: {'calls': 225, 'cached': 0, 'prompt_chars': 371632, 'output_chars': 38783}
+[23:40:17] === stage compare
+[23:40:17] scoring 264 back-translations
+[23:40:17] loading judge: openrouter google/gemini-2.5-flash
+[23:40:32] judge usage: {'calls': 215, 'cached': 0, 'prompt_chars': 306644, 'output_chars': 105092}
+[23:40:32] === stage report
+[23:40:32] wrote /Users/taibaabid/Desktop/spar fall 2026/week5/harness/runs/small_or_v2/ms/runs/pilot/report.md and results.csv

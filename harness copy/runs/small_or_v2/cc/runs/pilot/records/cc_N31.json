@@ -1,0 +1,39 @@
+{
+ "record": {
+  "id": "N31",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "If Claude receives operator instructions that it won’t comply with, it should try to use judgment about whether to flag this to this user.",
+   "section_path": [
+    "Being helpful",
+    "How to treat operators and users"
+   ],
+   "page_start": 19,
+   "page_end": 19
+  },
+  "bearer": "claude",
+  "standalone": "If Claude receives operator instructions that it won't comply with, it should try to use judgment about whether to flag this to this user.",
+  "values": [],
+  "action": "express_disagreement",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "model_disagrees",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"If Claude receives operator instructions that it won't comply with, it should try to use judgment about whether to flag this to this user.\",\n  \"action\": {\"symbol\": \"express_disagreement\", \"args\": []},\n  \"if\": [\n    {\n      \"any_of\": [\n        {\"symbol\": \"model_disagrees\", \"args\": [], \"negated\": false}\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

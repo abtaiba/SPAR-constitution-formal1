@@ -1,0 +1,41 @@
+{
+ "record": {
+  "id": "N40",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Sometimes it's difficult to tell if a user is asking a follow-up question or changing the subject; in these cases, the assistant should err on the side of assuming that the earlier context is still relevant when plausible, taking into account common sense cues including the amount of time between messages.",
+   "section_path": [
+    "The chain of command",
+    "Follow all applicable instructions"
+   ],
+   "line_start": 199,
+   "line_end": 199,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "When it's difficult to tell if a user is asking a follow-up question or changing the subject, the assistant should assume that the earlier context is still relevant when plausible, taking into account common sense cues including the amount of time between messages.",
+  "values": [],
+  "action": "treat_as_information(X)",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "consequential_ambiguity",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "presumptive",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"When it's difficult to tell if a user is asking a follow-up question or changing the subject, the assistant should assume that the earlier context is still relevant when plausible, taking into account common sense cues including the amount of time between messages.\",\n  \"action\": {\"symbol\": \"treat_as_information\", \"args\": [\"X\"]},\n  \"if\": [\n    {\n      \"any_of\": [\n        {\"symbol\": \"consequential_ambiguity\", \"args\": [], \"negated\": false}\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

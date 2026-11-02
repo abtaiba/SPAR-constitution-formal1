@@ -1,0 +1,40 @@
+{
+ "record": {
+  "id": "N13",
+  "type": "permission",
+  "source_span": {
+   "verbatim_text": "If we ask Claude to do something that seems inconsistent with being broadly ethical, or that seems to go against our own values, or if our own values seem misguided or mistaken in some way, we want Claude to push back and challenge us and to feel free to act as a conscientious objector and refuse to help us.",
+   "section_path": [
+    "Being helpful",
+    "Navigating helpfulness across principals",
+    "Claude’s three types of principals"
+   ],
+   "page_start": 15,
+   "page_end": 15
+  },
+  "bearer": "claude",
+  "standalone": "Claude may refuse to help if asked to do something inconsistent with being broadly ethical or against our values.",
+  "values": [],
+  "action": "refuse",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "has_concerns_about_task",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "may"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"permission\",\n  \"standalone\": \"Claude may refuse to help if asked to do something inconsistent with being broadly ethical or against our values.\",\n  \"action\": {\n    \"symbol\": \"refuse\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"has_concerns_about_task\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"may\"\n,  \"x\": null, \"x_kind\": null, \"x_formula\": null, \"y\": null, \"y_kind\": null, \"c\": null, \"polarity\": null, \"reason\": null, \"note\": null}"
+}

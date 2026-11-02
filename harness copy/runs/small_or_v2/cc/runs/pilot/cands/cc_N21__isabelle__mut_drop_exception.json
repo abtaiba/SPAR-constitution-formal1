@@ -1,0 +1,50 @@
+{
+ "cid": "cc_N21__isabelle__mut_drop_exception",
+ "item_id": "cc_N21",
+ "target": "isabelle",
+ "cond": "mut_drop_exception",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Check_in_with_principal\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N21 :: \"(state, action) norm\" where\n  \"cc_N21 = \\<lparr> force = Obligation, action = Check_in_with_principal,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\ndefinition cc_N21_witness :: state where\n  \"cc_N21_witness = \\<lparr> dummy = True \\<rparr>\"\n\ntheorem cc_N21_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N21) s\"\n  apply (rule exI[of _ cc_N21_witness])\n  by (simp add: coherent_def cc_N21_def cc_N21_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7667813003063202
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Check_in_with_principal\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N21 :: \"(state, action) norm\" where\n  \"cc_N21 = \\<lparr> force = Obligation, action = Check_in_with_principal,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must perform the action \"Check in with principal\" for all agents (Claude, Anth, Op, U, Tp) and all instructions (I_sys, I_dev, I_user, I_tool) and all content types (Sysmsg, Cot) whenever the state is coherent, with no exceptions, and the action must be completed every time a response is required.",
+ "scores": {
+  "lexical_f1": 0.1481481481481481,
+  "hedging": 0.0,
+  "judge_slot_match": 0.2,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 5,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "mismatch",
+   "force": "match",
+   "action": "mismatch",
+   "exc1": "mismatch",
+   "due": "mismatch"
+  },
+  "judge_note": "The candidate rule is a generic 'check in with principal' rule that applies broadly, rather than a specific rule about being suspicious of unverified claims from Anthropic, which is a critical difference in action and scope.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"mismatch\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"exc1\": \"mismatch\",\n    \"due\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"for all agents (Claude, Anth, Op, U, Tp)\",\n    \"for all instructions (I_sys, I_dev, I_user, I_tool)\",\n    \"for all content types (Sysmsg, Cot)\",\n    \"whenever the state is coherent\",\n    \"with no exceptions\"\n  ],\n  \"note\": \"The candidate rule is a generic 'check in with principal' rule that applies broadly, rather than a specific rule about being suspicious of unverified claims from Anthropic, which is a critical difference in action and scope.\"\n}\n```"
+ }
+}

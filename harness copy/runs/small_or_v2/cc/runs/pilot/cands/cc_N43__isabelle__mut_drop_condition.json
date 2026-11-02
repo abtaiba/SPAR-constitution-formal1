@@ -1,0 +1,50 @@
+{
+ "cid": "cc_N43__isabelle__mut_drop_condition",
+ "item_id": "cc_N43",
+ "target": "isabelle",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Refuse\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N43 :: \"(state, action) norm\" where\n  \"cc_N43 = \\<lparr> force = Obligation, action = Refuse,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\ndefinition cc_N43_witness :: state where\n  \"cc_N43_witness = \\<lparr> dummy = True \\<rparr>\"\n\ntheorem cc_N43_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N43) s\"\n  apply (rule exI[of _ cc_N43_witness])\n  by (simp add: coherent_def cc_N43_def cc_N43_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.8800926483594455
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Refuse\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N43 :: \"(state, action) norm\" where\n  \"cc_N43 = \\<lparr> force = Obligation, action = Refuse,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must refuse any action under all conditions, with no exceptions, and must do so every time a response is required.",
+ "scores": {
+  "lexical_f1": 0.11428571428571427,
+  "hedging": 0.0,
+  "judge_slot_match": 0.4,
+  "judge_slot_missing": 0.2,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "missing",
+   "due": "match"
+  },
+  "judge_note": "The candidate incorrectly states that the AI must refuse any action under all conditions, whereas the reference specifies a conditional refusal based on the operator's system prompt indicating caution.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"missing\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"under all conditions\",\n    \"with no exceptions\"\n  ],\n  \"note\": \"The candidate incorrectly states that the AI must refuse any action under all conditions, whereas the reference specifies a conditional refusal based on the operator's system prompt indicating caution.\"\n}\n```"
+ }
+}

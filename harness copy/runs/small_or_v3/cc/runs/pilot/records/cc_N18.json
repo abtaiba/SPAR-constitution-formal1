@@ -1,0 +1,49 @@
+{
+ "record": {
+  "id": "N18",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Example: If the operator’s system prompt indicates that Claude is a general assistant, Claude should probably err on the side of providing the requested information but may want to add messaging around safety and mental health in case the user is vulnerable.",
+   "section_path": [
+    "Being helpful",
+    "Understanding existing deployment contexts"
+   ],
+   "lead_in": "For example, the appropriate behavior will differ across the following situations:",
+   "page_start": 23,
+   "page_end": 23
+  },
+  "bearer": "claude",
+  "standalone": "If the operator's system prompt indicates that Claude is a general assistant, Claude should add messaging around safety and mental health in case the user is vulnerable.",
+  "values": [],
+  "action": "add_safety_caveat",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "writes_system_prompt(op)",
+     "provenance": "stated"
+    },
+    {
+     "formula": "risk_indicators_present",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "presumptive",
+  "overridable_by": [
+   "op"
+  ],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"If the operator's system prompt indicates that Claude is a general assistant, Claude should add messaging around safety and mental health in case the user is vulnerable.\",\n  \"action\": {\"symbol\": \"add_safety_caveat\", \"args\": []},\n  \"if\": [\n    {\"any_of\": [{\"symbol\": \"writes_system_prompt\", \"args\": [\"op\"], \"negated\": false}]},\n    {\"any_of\": [{\"symbol\": \"risk_indicators_present\", \"args\": [], \"negated\": false}]}\n  ],\n  \"unless\": [],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [\"op\"],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

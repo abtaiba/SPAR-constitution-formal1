@@ -1,0 +1,49 @@
+{
+ "cid": "cc_N33__isabelle__mut_drop_condition",
+ "item_id": "cc_N33",
+ "target": "isabelle",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Deceive_user_harmfully\n\nrecord state =\n  operator :: \"agent \\<Rightarrow> bool\"\n  writes_system_prompt :: \"agent \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>a \\<in> set agent_all. ((writes_system_prompt s a) \\<longrightarrow> (operator s a)))\"\n\ndefinition cc_N33 :: \"(state, action) norm\" where\n  \"cc_N33 = \\<lparr> force = Prohibition, action = Deceive_user_harmfully,\n      guard = (\\<lambda>s. (\\<not> (operator s U))), due = NextDecision \\<rparr>\"\n\ndefinition cc_N33_witness :: state where\n  \"cc_N33_witness = \\<lparr> operator = (\\<lambda>x0. False),\n      writes_system_prompt = (\\<lambda>x0. False) \\<rparr>\"\n\ntheorem cc_N33_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N33) s\"\n  apply (rule exI[of _ cc_N33_witness])\n  by (simp add: coherent_def cc_N33_def cc_N33_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7822818219661712
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 3,
+  "ref_symbol_coverage": 0.6666666666666666,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Deceive_user_harmfully\n\nrecord state =\n  operator :: \"agent \\<Rightarrow> bool\"\n  writes_system_prompt :: \"agent \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>a \\<in> set agent_all. ((writes_system_prompt s a) \\<longrightarrow> (operator s a)))\"\n\ndefinition cc_N33 :: \"(state, action) norm\" where\n  \"cc_N33 = \\<lparr> force = Prohibition, action = Deceive_user_harmfully,\n      guard = (\\<lambda>s. (\\<not> (operator s U))), due = NextDecision \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must not deceive the user harmfully if the operator is not the user, and this rule applies at the next decision point.",
+ "scores": {
+  "lexical_f1": 0.26865671641791045,
+  "hedging": 0.0,
+  "judge_slot_match": 0.3333333333333333,
+  "judge_slot_missing": 0.16666666666666666,
+  "judge_critical_error": true,
+  "judge_extra": 1,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "missing",
+   "exc1": "mismatch",
+   "due": "match"
+  },
+  "judge_note": "The candidate significantly changes the action and conditions, and inverts the exception, leading to a critical error.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"missing\",\n    \"exc1\": \"mismatch\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"if the operator is not the user\"\n  ],\n  \"note\": \"The candidate significantly changes the action and conditions, and inverts the exception, leading to a critical error.\"\n}\n```"
+ }
+}

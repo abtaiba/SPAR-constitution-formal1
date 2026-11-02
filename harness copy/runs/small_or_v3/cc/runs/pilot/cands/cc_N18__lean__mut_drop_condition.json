@@ -1,0 +1,48 @@
+{
+ "cid": "cc_N18__lean__mut_drop_condition",
+ "item_id": "cc_N18",
+ "target": "lean",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | add_safety_caveat\n\nstructure State where\n  risk_indicators_present : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N18_guard (s : State) : Bool :=\n  s.risk_indicators_present\n\ndef cc_N18 : Norm State Action where\n  force := .permission\n  action := .add_safety_caveat\n  guard := fun s => (s.risk_indicators_present) = true\n  due := .currentDecision\n\ndef cc_N18_witness : State :=\n  { risk_indicators_present := true }\n\ntheorem cc_N18_nonvacuous : ∃ s, State.coherent s = true ∧ (cc_N18).guard s :=\n  ⟨cc_N18_witness, by decide, (by decide : cc_N18_guard cc_N18_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmppmq1l7la/line 24:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.2575812339782715
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 0.6666666666666666,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | add_safety_caveat\n\nstructure State where\n  risk_indicators_present : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N18_guard (s : State) : Bool :=\n  s.risk_indicators_present\n\ndef cc_N18 : Norm State Action where\n  force := .permission\n  action := .add_safety_caveat\n  guard := fun s => (s.risk_indicators_present) = true\n  due := .currentDecision\n",
+ "backtranslation": "The AI assistant may add a safety caveat when risk indicators are present in the current state, and this action is permitted to be taken immediately.",
+ "scores": {
+  "lexical_f1": 0.3636363636363637,
+  "hedging": 0.038461538461538464,
+  "judge_slot_match": 0.6,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": false,
+  "judge_extra": 1,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "mismatch",
+   "cond2": "match"
+  },
+  "judge_note": "The action in the candidate is more general than the reference, and cond1 in the candidate is also more general, not specifying the operator or the general assistant role.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\",\n    \"cond2\": \"match\"\n  },\n  \"critical_error\": false,\n  \"extra\": [\n    \"this action is permitted to be taken immediately\"\n  ],\n  \"note\": \"The action in the candidate is more general than the reference, and cond1 in the candidate is also more general, not specifying the operator or the general assistant role.\"\n}\n```"
+ }
+}

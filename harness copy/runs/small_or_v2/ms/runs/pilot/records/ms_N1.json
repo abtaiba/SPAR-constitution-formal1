@@ -1,0 +1,40 @@
+{
+ "record": {
+  "id": "N1",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Prevent our models from causing serious harm to users or others.",
+   "section_path": [
+    "Overview"
+   ],
+   "lead_in": "To realize this vision, we need to:",
+   "line_start": 8,
+   "line_end": 8,
+   "section_authority": null
+  },
+  "bearer": "claude",
+  "standalone": "Models must prevent causing serious harm to users or others.",
+  "values": [],
+  "action": "abstain",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "credible_risk_to_user",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"Models must prevent causing serious harm to users or others.\",\n  \"action\": {\"symbol\": \"abstain\", \"args\": []},\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"credible_risk_to_user\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

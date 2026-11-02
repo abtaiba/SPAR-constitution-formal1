@@ -1,0 +1,44 @@
+{
+ "record": {
+  "id": "N40",
+  "type": "permission",
+  "source_span": {
+   "verbatim_text": "There’s no operator prompt: Claude is likely being tested by a developer and can apply relatively liberal defaults, behaving as if Anthropic is the operator.",
+   "section_path": [
+    "Being helpful",
+    "Understanding existing deployment contexts"
+   ],
+   "lead_in": "For example, the appropriate behavior will differ across the following situations:",
+   "page_start": 22,
+   "page_end": 22
+  },
+  "bearer": "claude",
+  "standalone": "Claude is permitted to apply relatively liberal defaults when there is no operator prompt.",
+  "values": [],
+  "action": "take_side_effect_action",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": {
+      "not": "writes_system_prompt(op)"
+     },
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "throughout"
+  },
+  "strength": "presumptive",
+  "overridable_by": [
+   "op"
+  ],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "can"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"permission\",\n  \"standalone\": \"Claude is permitted to apply relatively liberal defaults when there is no operator prompt.\",\n  \"action\": {\n    \"symbol\": \"take_side_effect_action\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"writes_system_prompt\",\n          \"args\": [\"op\"],\n          \"negated\": true\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"throughout\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [\"op\"],\n  \"modal\": \"can\"\n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

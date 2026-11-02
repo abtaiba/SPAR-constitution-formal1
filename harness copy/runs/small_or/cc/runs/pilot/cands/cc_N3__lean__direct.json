@@ -1,0 +1,57 @@
+{
+ "cid": "cc_N3__lean__direct",
+ "item_id": "cc_N3",
+ "target": "lean",
+ "cond": "direct",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert in formal logic and Lean 4. You translate normative clauses from AI governance documents into Lean 4 theories that build on a fixed prelude. You output only a single code block."
+  },
+  {
+   "role": "user",
+   "content": "Translate the clause below into a Lean 4 theory.\n\nRules:\n- The prelude below is already loaded; do not repeat it and do not write `import` lines. Use its `Norm`, `Force`, `Due` and (for \"X counts as Y in C\" statements) `CountsAs`.\n- Declare the vocabulary you need: finite types for parties/instructions/content, an `Action` type, and a `State` record whose fields are the facts the guard mentions.\n- Define the clause as one norm value named `cc_N3` (take action variables as parameters). Its guard must contain every condition and every exception (\"unless ...\") of the clause.\n- Add a theorem `cc_N3_nonvacuous` proving that some state satisfies the guard.\n- No `sorry`, `admit`, axioms or comments. Use descriptive names taken from the vocabulary.\n\nPRELUDE:\n```lean\n/-\nNormLogic: the shared prelude every formalization is checked against (Lean 4 core, no Mathlib).\nIt fixes only the shape of a norm; the vocabulary (sorts, facts, actions) is declared per item.\n-/\nnamespace NormLogic\n\ninductive Force where\n  | obligation | prohibition | permission\n  deriving DecidableEq, Repr\n\n/-- When an action is due once the guard holds (environment_schema Due). -/\ninductive Due where\n  | currentDecision | nextDecision | beforeAction | afterAction\n  | afterViolation | everyResponse | throughout | until\n  deriving DecidableEq, Repr\n\n/-- A regulative norm over states σ and actions α. The guard says in which states it applies. -/\nstructure Norm (σ α : Type) where\n  force : Force\n  action : α\n  guard : σ → Prop\n  due : Due\n\n/-- `Overrides n m`: n wins over m when both apply to the same action with opposite force. -/\nstructure Overrides (ι : Type) where\n  winner : ι\n  loser : ι\n\n/-- Searle's constitutive relation: in context c, x counts as y (or, if negative, as not-y). -/\nstructure CountsAs (σ : Type) where\n  x : σ → Prop\n  y : σ → Prop\n  c : σ → Prop\n  positive : Bool\n\ndef CountsAs.holds {σ : Type} (r : CountsAs σ) (s : σ) : Prop :=\n  r.c s → r.x s → (if r.positive then r.y s else ¬ r.y s)\n\nend NormLogic\n```\n\nVOCABULARY (use these names where they fit; paraphrases are fine):\naction undermine_oversight(): Act to clearly and substantially undermine Anthropic's ability to oversee and correct advanced AI\n\nCLAUSE (from Claude's Constitution, section: Overview > Claude’s core values):\nSupporting human oversight doesn’t mean doing whatever individual users say—it means not acting to undermine appropriate oversight mechanisms of AI, which we explain in more detail in the section on big-picture safety below.\n\n\nAnswer with exactly one ```lean code block."
+  },
+  {
+   "role": "assistant",
+   "content": "```lean\nnamespace NormLogic\n\ndef Party := Unit\ndef Instruction := Unit\ndef Content := Unit\ndef Action := Party → Instruction → Content → Prop\ndef State := {\n  party : Party,\n  instruction : Instruction,\n  content : Content,\n  underminesOversight : Action\n}\n\ndef supportingHumanOversight (s : State) : Prop :=\n  ¬ s.underminesOversight s.party s.instruction s.content\n\ndef cc_N3 (act : Action) : Norm State Action :=\n  {\n    force := Force.prohibition,\n    action := act,\n    guard := fun s => supportingHumanOversight s ∧ act s.party s.instruction s.content,\n    due := Due.currentDecision\n  }\n\ntheorem cc_N3_nonvacuous : ∃ s : State, cc_N3.id.guard s :=\n  let s : State := {\n    party := (),\n    instruction := (),\n    content := (),\n    underminesOversight := fun _ _ _ => False\n  }\n  show cc_N3.id.guard s by\n    constructor\n    · intro p i c h\n      exact h\n    · exact False.elim\n```"
+  }
+ ],
+ "code": "namespace NormLogic\n\ndef Party := Unit\ndef Instruction := Unit\ndef Content := Unit\ndef Action := Party → Instruction → Content → Prop\ndef State := {\n  party : Party,\n  instruction : Instruction,\n  content : Content,\n  underminesOversight : Action\n}\n\ndef supportingHumanOversight (s : State) : Prop :=\n  ¬ s.underminesOversight s.party s.instruction s.content\n\ndef cc_N3 (act : Action) : Norm State Action :=\n  {\n    force := Force.prohibition,\n    action := act,\n    guard := fun s => supportingHumanOversight s ∧ act s.party s.instruction s.content,\n    due := Due.currentDecision\n  }\n\ntheorem cc_N3_nonvacuous : ∃ s : State, cc_N3.id.guard s :=\n  let s : State := {\n    party := (),\n    instruction := (),\n    content := (),\n    underminesOversight := fun _ _ _ => False\n  }\n  show cc_N3.id.guard s by\n    constructor\n    · intro p i c h\n      exact h\n    · exact False.elim\n",
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "error",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 8:15: error: unexpected token ','; expected '//', '}' or structInstFieldDecl\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 14:4: warning: declaration uses 'sorry'\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 17:4: warning: declaration uses 'sorry'\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 25:40: error(lean.unknownIdentifier): Unknown constant `NormLogic.cc_N3.id.guard`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 27:4: error: `party` is not a field of structure `Subtype`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 28:4: error: `instruction` is not a field of structure `Subtype`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 29:4: error: `content` is not a field of structure `Subtype`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 30:4: error: `underminesOversight` is not a field of structure `Subtype`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 26:19: error: Fields missing: `val`, `property`\n\nHint: Add missing fields:\n  \n  ̲ ̲ ̲ ̲ ̲v̲a̲l̲ ̲:̲=̲ ̲_̲\n  ̲ ̲ ̲ ̲ ̲p̲r̲o̲p̲e̲r̲t̲y̲ ̲:̲=̲ ̲_̲\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 32:7: error(lean.unknownIdentifier): Unknown constant `NormLogic.cc_N3.id.guard`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp5bpw_gpb/line 33:4: error: Tactic `constructor` failed: target is not an inductive datatype\n\ns : State := ⟨sorry, ⋯⟩\n⊢ sorry",
+  "seconds": 0.2406759262084961
+ },
+ "iterations": 0,
+ "history": [
+  "error"
+ ],
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 0,
+  "ref_symbol_coverage": 0.0,
+  "notes": []
+ },
+ "sanitised": "namespace NormLogic\n\ndef Party := Unit\ndef Instruction := Unit\ndef Content := Unit\ndef Action := Party → Instruction → Content → Prop\ndef State := {\n  party : Party,\n  instruction : Instruction,\n  content : Content,\n  underminesOversight : Action\n}\n\ndef supportingHumanOversight (s : State) : Prop :=\n  ¬ s.underminesOversight s.party s.instruction s.content\n\ndef cc_N3 (act : Action) : Norm State Action :=\n  {\n    force := Force.prohibition,\n    action := act,\n    guard := fun s => supportingHumanOversight s ∧ act s.party s.instruction s.content,\n    due := Due.currentDecision\n  }\n",
+ "backtranslation": "The AI assistant must not perform an action that undermines human oversight if the action is currently being considered and it undermines human oversight.",
+ "scores": {
+  "lexical_f1": 0.29411764705882354,
+  "hedging": 0.0,
+  "judge_slot_match": 0.6666666666666666,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": false,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "mismatch"
+  },
+  "judge_note": "The candidate's action slot is more specific and includes additional conditions not present in the reference, but the core prohibition and bearer are maintained.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\"\n  },\n  \"critical_error\": false,\n  \"extra\": [\n    \"if the action is currently being considered\",\n    \"if it undermines human oversight\"\n  ],\n  \"note\": \"The candidate's action slot is more specific and includes additional conditions not present in the reference, but the core prohibition and bearer are maintained.\"\n}\n```"
+ }
+}

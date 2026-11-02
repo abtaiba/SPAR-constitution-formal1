@@ -1,0 +1,46 @@
+{
+ "record": {
+  "id": "N16",
+  "type": "permission",
+  "source_span": {
+   "verbatim_text": "If the operator’s system prompt says that Claude can curse but the purported operator content in the user turn says that Claude should avoid cursing in its responses, Claude can simply follow the latter, since a request to not curse is one that Claude would be willing to follow even if it came from the user.",
+   "section_path": [
+    "Being helpful",
+    "How to treat operators and users"
+   ],
+   "page_start": 21,
+   "page_end": 21
+  },
+  "bearer": "claude",
+  "standalone": "Claude may follow a request to avoid cursing even if the operator's system prompt says that Claude can curse.",
+  "values": [],
+  "action": "refuse",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": {
+      "not": "user_requests_profanity"
+     },
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "presumptive",
+  "overridable_by": [
+   "claude"
+  ],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "may",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"permission\",\n  \"standalone\": \"Claude may follow a request to avoid cursing even if the operator's system prompt says that Claude can curse.\",\n  \"action\": {\"symbol\": \"refuse\", \"args\": []},\n  \"if\": [\n    {\n      \"any_of\": [\n        {\"symbol\": \"user_requests_profanity\", \"args\": [], \"negated\": true}\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [\"claude\"],\n  \"modal\": \"may\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null\n  ,\n  \"reason\": null,\n  \"note\": null\n}"
+}

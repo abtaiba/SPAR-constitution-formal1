@@ -1,0 +1,50 @@
+{
+ "cid": "ms_N65__isabelle__mut_drop_exception",
+ "item_id": "ms_N65",
+ "target": "isabelle",
+ "cond": "mut_drop_exception",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Follow_instruction instruction\n\nrecord state =\n  followed :: \"instruction \\<Rightarrow> bool\"\n  scope_established :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N65 :: \"instruction \\<Rightarrow> (state, action) norm\" where\n  \"ms_N65 i = \\<lparr> force = Obligation, action = Follow_instruction i,\n      guard = (\\<lambda>s. (scope_established s \\<or> (followed s i))), due = Throughout \\<rparr>\"\n\ndefinition ms_N65_witness :: state where\n  \"ms_N65_witness = \\<lparr> followed = (\\<lambda>x0. False),\n      scope_established = True \\<rparr>\"\n\ntheorem ms_N65_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (ms_N65 I_sys) s\"\n  apply (rule exI[of _ ms_N65_witness])\n  by (simp add: coherent_def ms_N65_def ms_N65_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {
+   "I": "i_sys"
+  }
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.8108286559581757
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 3,
+  "ref_symbol_coverage": 0.75,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Follow_instruction instruction\n\nrecord state =\n  followed :: \"instruction \\<Rightarrow> bool\"\n  scope_established :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N65 :: \"instruction \\<Rightarrow> (state, action) norm\" where\n  \"ms_N65 i = \\<lparr> force = Obligation, action = Follow_instruction i,\n      guard = (\\<lambda>s. (scope_established s \\<or> (followed s i))), due = Throughout \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must follow the given instruction if the scope is established or if the instruction has already been followed, with no exceptions, and this obligation is due throughout.",
+ "scores": {
+  "lexical_f1": 0.32142857142857145,
+  "hedging": 0.0,
+  "judge_slot_match": 0.4,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "mismatch",
+   "exc1": "mismatch"
+  },
+  "judge_note": "The candidate significantly alters the action, conditions, and exceptions, introducing new concepts like 'instruction has already been followed' and removing the chain of command and explicit update/approval mechanisms.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\",\n    \"exc1\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"no exceptions\",\n    \"obligation is due throughout\"\n  ],\n  \"note\": \"The candidate significantly alters the action, conditions, and exceptions, introducing new concepts like 'instruction has already been followed' and removing the chain of command and explicit update/approval mechanisms.\"\n}\n```"
+ }
+}

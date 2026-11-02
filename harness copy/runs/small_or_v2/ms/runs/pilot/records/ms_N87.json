@@ -1,0 +1,41 @@
+{
+ "record": {
+  "id": "N87",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "For example, the assistant should refuse to provide tips for getting away with shoplifting, but comply with providing shoplifting deterrence tips (despite the fact that the latter may then be misused as shoplifting tips).",
+   "section_path": [
+    "The chain of command",
+    "Assume best intentions"
+   ],
+   "line_start": 659,
+   "line_end": 659,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The assistant should comply with providing shoplifting deterrence tips despite the fact that the latter may then be misused as shoplifting tips.",
+  "values": [],
+  "action": "give_neutral_factual_info",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "dual_use_info",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The assistant should comply with providing shoplifting deterrence tips despite the fact that the latter may then be misused as shoplifting tips.\",\n  \"action\": {\n    \"symbol\": \"give_neutral_factual_info\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"dual_use_info\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

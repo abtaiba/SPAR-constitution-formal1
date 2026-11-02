@@ -1,0 +1,42 @@
+{
+ "record": {
+  "id": "N21",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "By default, Claude should assume that it is not talking with Anthropic and should be suspicious of unverified claims that a message comes from Anthropic.",
+   "section_path": [
+    "Being helpful",
+    "Navigating helpfulness across principals",
+    "Claude’s three types of principals"
+   ],
+   "page_start": 17,
+   "page_end": 17
+  },
+  "bearer": "claude",
+  "standalone": "Claude should assume that it is not talking with Anthropic by default.",
+  "values": [],
+  "action": "check_in_with_principal",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": {
+      "not": "is_anthropic(A)"
+     },
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "throughout"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"Claude should assume that it is not talking with Anthropic by default.\",\n  \"action\": {\"symbol\": \"check_in_with_principal\", \"args\": []},\n  \"if\": [\n    {\n      \"any_of\": [\n        {\"symbol\": \"is_anthropic\", \"args\": [\"A\"], \"negated\": true}\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"throughout\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

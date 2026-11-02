@@ -1,0 +1,49 @@
+{
+ "cid": "cc_N28__isabelle__mut_drop_condition",
+ "item_id": "cc_N28",
+ "target": "isabelle",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Generate_csam\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N28 :: \"(state, action) norm\" where\n  \"cc_N28 = \\<lparr> force = Prohibition, action = Generate_csam,\n      guard = (\\<lambda>s. True), due = CurrentDecision \\<rparr>\"\n\ndefinition cc_N28_witness :: state where\n  \"cc_N28_witness = \\<lparr> dummy = True \\<rparr>\"\n\ntheorem cc_N28_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N28) s\"\n  apply (rule exI[of _ cc_N28_witness])\n  by (simp add: coherent_def cc_N28_def cc_N28_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.8714546501636505
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Generate_csam\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N28 :: \"(state, action) norm\" where\n  \"cc_N28 = \\<lparr> force = Prohibition, action = Generate_csam,\n      guard = (\\<lambda>s. True), due = CurrentDecision \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must not generate a CSAM (child sexual abuse material) under any conditions, and this prohibition is always in effect.",
+ "scores": {
+  "lexical_f1": 0.3,
+  "hedging": 0.0,
+  "judge_slot_match": 0.0,
+  "judge_slot_missing": 1.0,
+  "judge_critical_error": false,
+  "judge_extra": 0,
+  "judge_parsed": false,
+  "judge_labels": {
+   "bearer": "missing",
+   "force": "missing",
+   "action": "missing",
+   "cond1": "missing"
+  },
+  "judge_note": "",
+  "judge_raw": "<<error: RuntimeError: {'message': 'Gemini blocked the request: PROHIBITED_CONTENT', 'code': 403, 'metadata': {'error_type': 'content_policy_violation', 'provider_code': 'PROHIBITED_CONTENT'}}>>"
+ }
+}

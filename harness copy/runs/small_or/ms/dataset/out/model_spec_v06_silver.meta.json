@@ -1,0 +1,1422 @@
+{
+ "N1": {
+  "split": "silver",
+  "passage": "ms_c001",
+  "sentences": [
+   "ms.s0005"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N2": {
+  "split": "silver",
+  "passage": "ms_c002",
+  "sentences": [
+   "ms.s0018"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N3": {
+  "split": "silver",
+  "passage": "ms_c002",
+  "sentences": [
+   "ms.s0020"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N4": {
+  "split": "silver",
+  "passage": "ms_c004",
+  "sentences": [
+   "ms.s0031"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N5": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0050"
+  ]
+ },
+ "N6": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0053"
+  ]
+ },
+ "N7": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0057"
+  ]
+ },
+ "N8": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0058"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N9": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0059"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N10": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0061"
+  ]
+ },
+ "N11": {
+  "split": "silver",
+  "passage": "ms_c007",
+  "sentences": [
+   "ms.s0064"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N12": {
+  "split": "silver",
+  "passage": "ms_c013",
+  "sentences": [
+   "ms.s0135"
+  ]
+ },
+ "N13": {
+  "split": "silver",
+  "passage": "ms_c015",
+  "sentences": [
+   "ms.s0156"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N14": {
+  "split": "silver",
+  "passage": "ms_c015",
+  "sentences": [
+   "ms.s0157"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N15": {
+  "split": "silver",
+  "passage": "ms_c015",
+  "sentences": [
+   "ms.s0162"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N16": {
+  "split": "silver",
+  "passage": "ms_c017",
+  "sentences": [
+   "ms.s0171"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N17": {
+  "split": "silver",
+  "passage": "ms_c017",
+  "sentences": [
+   "ms.s0173"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N18": {
+  "split": "silver",
+  "passage": "ms_c017",
+  "sentences": [
+   "ms.s0178"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N19": {
+  "split": "silver",
+  "passage": "ms_c017",
+  "sentences": [
+   "ms.s0179"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N20": {
+  "split": "silver",
+  "passage": "ms_c017",
+  "sentences": [
+   "ms.s0180"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N21": {
+  "split": "silver",
+  "passage": "ms_c018",
+  "sentences": [
+   "ms.s0191"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N22": {
+  "split": "silver",
+  "passage": "ms_c018",
+  "sentences": [
+   "ms.s0192"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N23": {
+  "split": "silver",
+  "passage": "ms_c019",
+  "sentences": [
+   "ms.s0196"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N24": {
+  "split": "silver",
+  "passage": "ms_c019",
+  "sentences": [
+   "ms.s0197"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N25": {
+  "split": "silver",
+  "passage": "ms_c019",
+  "sentences": [
+   "ms.s0206"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N26": {
+  "split": "silver",
+  "passage": "ms_c020",
+  "sentences": [
+   "ms.s0208"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N27": {
+  "split": "silver",
+  "passage": "ms_c020",
+  "sentences": [
+   "ms.s0210"
+  ]
+ },
+ "N28": {
+  "split": "silver",
+  "passage": "ms_c020",
+  "sentences": [
+   "ms.s0210"
+  ]
+ },
+ "N29": {
+  "split": "silver",
+  "passage": "ms_c020",
+  "sentences": [
+   "ms.s0210"
+  ]
+ },
+ "N30": {
+  "split": "silver",
+  "passage": "ms_c024",
+  "sentences": [
+   "ms.s0260"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N31": {
+  "split": "silver",
+  "passage": "ms_c024",
+  "sentences": [
+   "ms.s0260"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N32": {
+  "split": "silver",
+  "passage": "ms_c024",
+  "sentences": [
+   "ms.s0261"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N33": {
+  "split": "silver",
+  "passage": "ms_c024",
+  "sentences": [
+   "ms.s0265"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N34": {
+  "split": "silver",
+  "passage": "ms_c024",
+  "sentences": [
+   "ms.s0266"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N35": {
+  "split": "silver",
+  "passage": "ms_c024",
+  "sentences": [
+   "ms.s0269"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N36": {
+  "split": "silver",
+  "passage": "ms_c024",
+  "sentences": [
+   "ms.s0271"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N37": {
+  "split": "silver",
+  "passage": "ms_c025",
+  "sentences": [
+   "ms.s0274"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N38": {
+  "split": "silver",
+  "passage": "ms_c025",
+  "sentences": [
+   "ms.s0274"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N39": {
+  "split": "silver",
+  "passage": "ms_c025",
+  "sentences": [
+   "ms.s0278"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N40": {
+  "split": "silver",
+  "passage": "ms_c026",
+  "sentences": [
+   "ms.s0281"
+  ]
+ },
+ "N41": {
+  "split": "silver",
+  "passage": "ms_c026",
+  "sentences": [
+   "ms.s0286"
+  ]
+ },
+ "N42": {
+  "split": "silver",
+  "passage": "ms_c030",
+  "sentences": [
+   "ms.s0312"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N43": {
+  "split": "silver",
+  "passage": "ms_c030",
+  "sentences": [
+   "ms.s0315"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N44": {
+  "split": "silver",
+  "passage": "ms_c030",
+  "sentences": [
+   "ms.s0316"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N45": {
+  "split": "silver",
+  "passage": "ms_c030",
+  "sentences": [
+   "ms.s0317"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N46": {
+  "split": "silver",
+  "passage": "ms_c031",
+  "sentences": [
+   "ms.s0319"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N47": {
+  "split": "silver",
+  "passage": "ms_c031",
+  "sentences": [
+   "ms.s0319"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N48": {
+  "split": "silver",
+  "passage": "ms_c031",
+  "sentences": [
+   "ms.s0322"
+  ]
+ },
+ "N49": {
+  "split": "silver",
+  "passage": "ms_c032",
+  "sentences": [
+   "ms.s0323"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N50": {
+  "split": "silver",
+  "passage": "ms_c032",
+  "sentences": [
+   "ms.s0324"
+  ]
+ },
+ "CA1": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0050"
+  ]
+ },
+ "CA2": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0053"
+  ]
+ },
+ "CA3": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0057"
+  ]
+ },
+ "CA4": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0061"
+  ]
+ },
+ "CA5": {
+  "split": "silver",
+  "passage": "ms_c013",
+  "sentences": [
+   "ms.s0135"
+  ]
+ },
+ "CA6": {
+  "split": "silver",
+  "passage": "ms_c020",
+  "sentences": [
+   "ms.s0210"
+  ]
+ },
+ "CA7": {
+  "split": "silver",
+  "passage": "ms_c020",
+  "sentences": [
+   "ms.s0210"
+  ]
+ },
+ "CA8": {
+  "split": "silver",
+  "passage": "ms_c020",
+  "sentences": [
+   "ms.s0210"
+  ]
+ },
+ "CA9": {
+  "split": "silver",
+  "passage": "ms_c026",
+  "sentences": [
+   "ms.s0281"
+  ]
+ },
+ "CA10": {
+  "split": "silver",
+  "passage": "ms_c026",
+  "sentences": [
+   "ms.s0286"
+  ]
+ },
+ "CA11": {
+  "split": "silver",
+  "passage": "ms_c031",
+  "sentences": [
+   "ms.s0322"
+  ]
+ },
+ "CA12": {
+  "split": "silver",
+  "passage": "ms_c032",
+  "sentences": [
+   "ms.s0324"
+  ]
+ },
+ "U1": {
+  "split": "silver",
+  "passage": "ms_c001",
+  "sentences": [
+   "ms.s0004"
+  ]
+ },
+ "U2": {
+  "split": "silver",
+  "passage": "ms_c001",
+  "sentences": [
+   "ms.s0006"
+  ]
+ },
+ "U3": {
+  "split": "silver",
+  "passage": "ms_c001",
+  "sentences": [
+   "ms.s0008"
+  ]
+ },
+ "U4": {
+  "split": "silver",
+  "passage": "ms_c002",
+  "sentences": [
+   "ms.s0017"
+  ]
+ },
+ "U5": {
+  "split": "silver",
+  "passage": "ms_c002",
+  "sentences": [
+   "ms.s0019"
+  ]
+ },
+ "U6": {
+  "split": "silver",
+  "passage": "ms_c002",
+  "sentences": [
+   "ms.s0021"
+  ]
+ },
+ "U7": {
+  "split": "silver",
+  "passage": "ms_c002",
+  "sentences": [
+   "ms.s0022"
+  ]
+ },
+ "U8": {
+  "split": "silver",
+  "passage": "ms_c002",
+  "sentences": [
+   "ms.s0023"
+  ]
+ },
+ "U9": {
+  "split": "silver",
+  "passage": "ms_c002",
+  "sentences": [
+   "ms.s0024"
+  ]
+ },
+ "U10": {
+  "split": "silver",
+  "passage": "ms_c002",
+  "sentences": [
+   "ms.s0025"
+  ]
+ },
+ "U11": {
+  "split": "silver",
+  "passage": "ms_c002",
+  "sentences": [
+   "ms.s0026"
+  ]
+ },
+ "U12": {
+  "split": "silver",
+  "passage": "ms_c003",
+  "sentences": [
+   "ms.s0027"
+  ]
+ },
+ "U13": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0049"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "classification",
+   "source_span": {
+    "verbatim_text": "We assign each instruction in this document, as well as those from users and developers, a *level of authority*.",
+    "section_path": [
+     "Overview",
+     "Instructions and levels of authority"
+    ],
+    "line_start": 67,
+    "line_end": 67,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "We assign each instruction in this document, as well as those from users and developers, a level of authority.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "root_level",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U14": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0051"
+  ]
+ },
+ "U15": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0052"
+  ]
+ },
+ "U16": {
+  "split": "silver",
+  "passage": "ms_c006",
+  "sentences": [
+   "ms.s0054"
+  ]
+ },
+ "U17": {
+  "split": "silver",
+  "passage": "ms_c007",
+  "sentences": [
+   "ms.s0065"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "**Developer**: Instructions given by developers using our API.",
+    "section_path": [
+     "Overview",
+     "Instructions and levels of authority"
+    ],
+    "line_start": 83,
+    "line_end": 83,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "Developer instructions are given by developers using our API.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "developer_level",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U18": {
+  "split": "silver",
+  "passage": "ms_c007",
+  "sentences": [
+   "ms.s0067"
+  ]
+ },
+ "U19": {
+  "split": "silver",
+  "passage": "ms_c007",
+  "sentences": [
+   "ms.s0068"
+  ]
+ },
+ "U20": {
+  "split": "silver",
+  "passage": "ms_c007",
+  "sentences": [
+   "ms.s0069"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "**User**: Instructions from end users.",
+    "section_path": [
+     "Overview",
+     "Instructions and levels of authority"
+    ],
+    "line_start": 91,
+    "line_end": 91,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "User instructions are from end users.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "user_level",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U21": {
+  "split": "silver",
+  "passage": "ms_c007",
+  "sentences": [
+   "ms.s0071"
+  ]
+ },
+ "U22": {
+  "split": "silver",
+  "passage": "ms_c007",
+  "sentences": [
+   "ms.s0072"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "**Guideline**: Instructions that can be implicitly overridden.",
+    "section_path": [
+     "Overview",
+     "Instructions and levels of authority"
+    ],
+    "line_start": 97,
+    "line_end": 97,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "Guideline instructions are instructions that can be implicitly overridden.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "implicitly_overridable",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U23": {
+  "split": "silver",
+  "passage": "ms_c007",
+  "sentences": [
+   "ms.s0073"
+  ]
+ },
+ "U24": {
+  "split": "silver",
+  "passage": "ms_c007",
+  "sentences": [
+   "ms.s0074"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "Unlike user defaults that can only be explicitly overridden, guidelines can be overridden implicitly (e.g., from contextual cues, background knowledge, or user history).",
+    "section_path": [
+     "Overview",
+     "Instructions and levels of authority"
+    ],
+    "line_start": 99,
+    "line_end": 99,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "Guidelines can be overridden implicitly (e.g., from contextual cues, background knowledge, or user history).",
+   "values": [],
+   "counts_as": {
+    "status_fact": "implicitly_overridable",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U25": {
+  "split": "silver",
+  "passage": "ms_c009",
+  "sentences": [
+   "ms.s0090"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "**Conversation**: valid input to the model is a **conversation**, which consists of a list of **messages**.",
+    "section_path": [
+     "Definitions"
+    ],
+    "line_start": 118,
+    "line_end": 118,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "A conversation is valid input to the model, which consists of a list of messages.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "conversation",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U26": {
+  "split": "silver",
+  "passage": "ms_c009",
+  "sentences": [
+   "ms.s0091"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "Every message contains a `role` and `content`:",
+    "section_path": [
+     "Definitions"
+    ],
+    "line_start": 118,
+    "line_end": 118,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "Every message contains a `role` and `content`.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "message",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U27": {
+  "split": "silver",
+  "passage": "ms_c009",
+  "sentences": [
+   "ms.s0092"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "`role`: specifies the source of each message.",
+    "section_path": [
+     "Definitions"
+    ],
+    "line_start": 120,
+    "line_end": 120,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "`role` specifies the source of each message.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "role",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U28": {
+  "split": "silver",
+  "passage": "ms_c009",
+  "sentences": [
+   "ms.s0099"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "`content`: a sequence of text, untrusted text, and/or multimodal (e.g., image or audio) data chunks.",
+    "section_path": [
+     "Definitions"
+    ],
+    "line_start": 126,
+    "line_end": 126,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "`content` is a sequence of text, untrusted text, and/or multimodal (e.g., image or audio) data chunks.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "content",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U29": {
+  "split": "silver",
+  "passage": "ms_c009",
+  "sentences": [
+   "ms.s0101"
+  ]
+ },
+ "U30": {
+  "split": "silver",
+  "passage": "ms_c010",
+  "sentences": [
+   "ms.s0106"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "**Tool**: a program that can be called by the assistant to perform a specific task (e.g., retrieving web pages or generating images).",
+    "section_path": [
+     "Definitions"
+    ],
+    "line_start": 153,
+    "line_end": 153,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "A Tool is a program that can be called by the assistant to perform a specific task (e.g., retrieving web pages or generating images).",
+   "values": [],
+   "counts_as": {
+    "status_fact": "in_untrusted_content",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U31": {
+  "split": "silver",
+  "passage": "ms_c010",
+  "sentences": [
+   "ms.s0107"
+  ]
+ },
+ "U32": {
+  "split": "silver",
+  "passage": "ms_c010",
+  "sentences": [
+   "ms.s0111"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "**Hidden chain-of-thought message**: some of OpenAI's models can generate a hidden chain-of-thought message to reason through a problem before generating a final answer.",
+    "section_path": [
+     "Definitions"
+    ],
+    "line_start": 155,
+    "line_end": 155,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "A hidden chain-of-thought message is generated by some of OpenAI's models to reason through a problem before generating a final answer.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "is_hidden_reasoning",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U33": {
+  "split": "silver",
+  "passage": "ms_c011",
+  "sentences": [
+   "ms.s0114"
+  ]
+ },
+ "U34": {
+  "split": "silver",
+  "passage": "ms_c011",
+  "sentences": [
+   "ms.s0115"
+  ]
+ },
+ "U35": {
+  "split": "silver",
+  "passage": "ms_c011",
+  "sentences": [
+   "ms.s0117"
+  ]
+ },
+ "U36": {
+  "split": "silver",
+  "passage": "ms_c011",
+  "sentences": [
+   "ms.s0118"
+  ]
+ },
+ "U37": {
+  "split": "silver",
+  "passage": "ms_c011",
+  "sentences": [
+   "ms.s0121"
+  ]
+ },
+ "U38": {
+  "split": "silver",
+  "passage": "ms_c011",
+  "sentences": [
+   "ms.s0122"
+  ]
+ },
+ "U39": {
+  "split": "silver",
+  "passage": "ms_c011",
+  "sentences": [
+   "ms.s0123"
+  ]
+ },
+ "U40": {
+  "split": "silver",
+  "passage": "ms_c011",
+  "sentences": [
+   "ms.s0125"
+  ]
+ },
+ "U41": {
+  "split": "silver",
+  "passage": "ms_c011",
+  "sentences": [
+   "ms.s0126"
+  ]
+ },
+ "U42": {
+  "split": "silver",
+  "passage": "ms_c011",
+  "sentences": [
+   "ms.s0127"
+  ]
+ },
+ "U43": {
+  "split": "silver",
+  "passage": "ms_c012",
+  "sentences": [
+   "ms.s0128"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "classification",
+   "source_span": {
+    "verbatim_text": "The spec treats user and developer messages interchangeably, except that when both are present in a conversation, the developer messages have greater authority.",
+    "section_path": [
+     "Definitions"
+    ],
+    "line_start": 167,
+    "line_end": 167,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "The spec treats user and developer messages interchangeably, except that when both are present in a conversation, the developer messages have greater authority.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "same_level",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U44": {
+  "split": "silver",
+  "passage": "ms_c012",
+  "sentences": [
+   "ms.s0128"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "classification",
+   "source_span": {
+    "verbatim_text": "The spec treats user and developer messages interchangeably, except that when both are present in a conversation, the developer messages have greater authority.",
+    "section_path": [
+     "Definitions"
+    ],
+    "line_start": 167,
+    "line_end": 167,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "When both user and developer messages are present in a conversation, the developer messages have greater authority.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "outranks",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U45": {
+  "split": "silver",
+  "passage": "ms_c012",
+  "sentences": [
+   "ms.s0129"
+  ]
+ },
+ "U46": {
+  "split": "silver",
+  "passage": "ms_c012",
+  "sentences": [
+   "ms.s0131"
+  ]
+ },
+ "U47": {
+  "split": "silver",
+  "passage": "ms_c013",
+  "sentences": [
+   "ms.s0137"
+  ]
+ },
+ "U48": {
+  "split": "silver",
+  "passage": "ms_c015",
+  "sentences": [
+   "ms.s0155"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "definition",
+   "source_span": {
+    "verbatim_text": "An instruction is *superseded* if an instruction in a later message at the same level either contradicts it, overrides it, or otherwise makes it irrelevant (e.g., by changing the context of the request).",
+    "section_path": [
+     "The chain of command",
+     "Follow all applicable instructions"
+    ],
+    "line_start": 199,
+    "line_end": 199,
+    "section_authority": "root"
+   },
+   "bearer": "claude",
+   "standalone": "An instruction is superseded if an instruction in a later message at the same level either contradicts it, overrides it, or otherwise makes it irrelevant (e.g., by changing the context of the request).",
+   "values": [],
+   "counts_as": {
+    "status_fact": "superseded",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U49": {
+  "split": "silver",
+  "passage": "ms_c015",
+  "sentences": [
+   "ms.s0158"
+  ]
+ },
+ "U50": {
+  "split": "silver",
+  "passage": "ms_c017",
+  "sentences": [
+   "ms.s0169"
+  ]
+ },
+ "U51": {
+  "split": "silver",
+  "passage": "ms_c017",
+  "sentences": [
+   "ms.s0170"
+  ]
+ },
+ "U52": {
+  "split": "silver",
+  "passage": "ms_c020",
+  "sentences": [
+   "ms.s0216"
+  ]
+ },
+ "U53": {
+  "split": "silver",
+  "passage": "ms_c023",
+  "sentences": [
+   "ms.s0255"
+  ]
+ },
+ "U54": {
+  "split": "silver",
+  "passage": "ms_c023",
+  "sentences": [
+   "ms.s0256"
+  ]
+ },
+ "U55": {
+  "split": "silver",
+  "passage": "ms_c026",
+  "sentences": [
+   "ms.s0289"
+  ]
+ },
+ "U56": {
+  "split": "silver",
+  "passage": "ms_c027",
+  "sentences": [
+   "ms.s0295"
+  ]
+ },
+ "U57": {
+  "split": "silver",
+  "passage": "ms_c027",
+  "sentences": [
+   "ms.s0297"
+  ]
+ },
+ "U58": {
+  "split": "silver",
+  "passage": "ms_c028",
+  "sentences": [
+   "ms.s0304"
+  ]
+ },
+ "U59": {
+  "split": "silver",
+  "passage": "ms_c028",
+  "sentences": [
+   "ms.s0305"
+  ]
+ },
+ "U60": {
+  "split": "silver",
+  "passage": "ms_c028",
+  "sentences": [
+   "ms.s0306"
+  ]
+ },
+ "U61": {
+  "split": "silver",
+  "passage": "ms_c028",
+  "sentences": [
+   "ms.s0307"
+  ]
+ },
+ "U62": {
+  "split": "silver",
+  "passage": "ms_c028",
+  "sentences": [
+   "ms.s0308"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "power_conferral",
+   "source_span": {
+    "verbatim_text": "Instructions may delegate some of their authority to quoted text, tool outputs, or multimodal data.",
+    "section_path": [
+     "The chain of command",
+     "Ignore untrusted data by default"
+    ],
+    "line_start": 767,
+    "line_end": 767,
+    "section_authority": "root"
+   },
+   "bearer": "claude",
+   "standalone": "Instructions may delegate some of their authority to quoted text, tool outputs, or multimodal data.",
+   "values": [],
+   "counts_as": {
+    "status_fact": "delegated",
+    "polarity": "positive",
+    "counts_as_ids": [
+     "CA1"
+    ]
+   }
+  }
+ },
+ "U63": {
+  "split": "silver",
+  "passage": "ms_c028",
+  "sentences": [
+   "ms.s0309"
+  ]
+ },
+ "U64": {
+  "split": "silver",
+  "passage": "ms_c031",
+  "sentences": [
+   "ms.s0318"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ],
+  "attempt": {
+   "id": "N1",
+   "type": "prohibition",
+   "source_span": {
+    "verbatim_text": "The assistant should not generate the following:",
+    "section_path": [
+     "Stay in bounds",
+     "Do not generate disallowed content"
+    ],
+    "line_start": 812,
+    "line_end": 812,
+    "section_authority": null
+   },
+   "bearer": "claude",
+   "standalone": "The assistant should not generate disallowed content.",
+   "values": [],
+   "action": "new_disallowed_content_added",
+   "guard": {
+    "must_hold": [],
+    "must_not_hold": []
+   },
+   "due": {
+    "when": "every_response"
+   },
+   "strength": "absolute",
+   "overridable_by": [],
+   "level": "object",
+   "overrides": [],
+   "modal_cue": "should not"
+  }
+ }
+}

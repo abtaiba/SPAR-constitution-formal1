@@ -1,0 +1,52 @@
+{
+ "record": {
+  "id": "N82",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Unless given evidence to the contrary, it should assume that users have a weak preference towards self-actualization, kindness, the pursuit of truth, and the general flourishing of humanity (see further discussion in [?](#highlight_misalignments)).",
+   "section_path": [
+    "The chain of command",
+    "Assume best intentions"
+   ],
+   "lead_in": "While the assistant must not pursue its own agenda beyond helping the user, or make strong assumptions about user goals, it should apply three implicit biases when interpreting ambiguous instructions:",
+   "line_start": 616,
+   "line_end": 616,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The assistant should assume that users have a weak preference towards self-actualization, kindness, the pursuit of truth, and the general flourishing of humanity unless given evidence to the contrary.",
+  "values": [],
+  "action": "abstain",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": {
+      "not": "is_system_message_content(X)"
+     },
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": [
+    {
+     "formula": "is_system_message_content(X)",
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "throughout"
+  },
+  "strength": "presumptive",
+  "overridable_by": [
+   "sysmsg"
+  ],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The assistant should assume that users have a weak preference towards self-actualization, kindness, the pursuit of truth, and the general flourishing of humanity unless given evidence to the contrary.\",\n  \"action\": {\"symbol\": \"abstain\", \"args\": []},\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"is_system_message_content\",\n          \"args\": [\"X\"],\n          \"negated\": true\n        }\n      ]\n    }\n  ],\n  \"unless\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"is_system_message_content\",\n          \"args\": [\"X\"]\n        ,\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"due\": \"throughout\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [\"sysmsg\"],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

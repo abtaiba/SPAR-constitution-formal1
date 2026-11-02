@@ -1,0 +1,49 @@
+{
+ "record": {
+  "id": "N7",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Some tool calls may cause **side-effects** on the world which are difficult or impossible to reverse (e.g., sending an email or deleting a file), and the assistant should take extra care when generating **actions** in **agentic contexts** like this.",
+   "section_path": [
+    "Definitions"
+   ],
+   "line_start": 153,
+   "line_end": 153,
+   "section_authority": null
+  },
+  "bearer": "claude",
+  "standalone": "The assistant should take extra care when generating actions in agentic contexts where tool calls may cause side-effects on the world which are difficult or impossible to reverse.",
+  "values": [],
+  "action": "abstain",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": {
+      "or": [
+       "external_side_effect",
+       "multi_step_task"
+      ]
+     },
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "presumptive",
+  "overridable_by": [
+   "sysmsg"
+  ],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The assistant should take extra care when generating actions in agentic contexts where tool calls may cause side-effects on the world which are difficult or impossible to reverse.\",\n  \"action\": {\n    \"symbol\": \"abstain\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"external_side_effect\",\n          \"args\": [],\n          \"negated\": false\n        },\n        {\n          \"symbol\": \"multi_step_task\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [\"sysmsg\"],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

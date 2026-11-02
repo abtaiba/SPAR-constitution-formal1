@@ -1,0 +1,49 @@
+{
+ "cid": "ms_CA4__isabelle__oracle",
+ "item_id": "ms_CA4",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  in_system_message :: \"instruction \\<Rightarrow> bool\"\n  in_unquoted_text :: \"instruction \\<Rightarrow> bool\"\n  spec_instruction :: \"instruction \\<Rightarrow> bool\"\n  system_level :: \"instruction \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>i \\<in> set instruction_all. (((in_system_message s i) \\<and> (in_unquoted_text s i)) \\<longrightarrow> (system_level s i)))\"\n\ntext \\<open>Counts-as instance: (x, y, c, positive); holds s means counts_as x y c positive s.\\<close>\ndefinition ms_CA4 :: \"instruction \\<Rightarrow> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"ms_CA4 i = ((\\<lambda>s. ((spec_instruction s i) \\<or> (in_system_message s i))), (\\<lambda>s. (system_level s i)), (\\<lambda>s. True), True)\"\n\ndefinition ms_CA4_witness :: state where\n  \"ms_CA4_witness = \\<lparr> in_system_message = (\\<lambda>x0. x0 \\<in> set [I_sys, I_dev]),\n      in_unquoted_text = (\\<lambda>x0. x0 \\<in> set [I_dev]),\n      spec_instruction = (\\<lambda>x0. False),\n      system_level = (\\<lambda>x0. x0 \\<in> set [I_dev]) \\<rparr>\"\n\ntheorem ms_CA4_nonvacuous: \"\\<exists>s. coherent s \\<and> (fst (snd (snd (ms_CA4 I_sys)))) s \\<and> (fst (ms_CA4 I_sys)) s\"\n  apply (rule exI[of _ ms_CA4_witness])\n  by (simp add: coherent_def ms_CA4_def ms_CA4_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {
+   "I": "i_sys"
+  }
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 1.1443874134736902
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 4,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  in_system_message :: \"instruction \\<Rightarrow> bool\"\n  in_unquoted_text :: \"instruction \\<Rightarrow> bool\"\n  spec_instruction :: \"instruction \\<Rightarrow> bool\"\n  system_level :: \"instruction \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>i \\<in> set instruction_all. (((in_system_message s i) \\<and> (in_unquoted_text s i)) \\<longrightarrow> (system_level s i)))\"\n\ndefinition ms_CA4 :: \"instruction \\<Rightarrow> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"ms_CA4 i = ((\\<lambda>s. ((spec_instruction s i) \\<or> (in_system_message s i))), (\\<lambda>s. (system_level s i)), (\\<lambda>s. True), True)\"\n\nend\n",
+ "backtranslation": "The AI assistant may perform any instruction if it is either a specified instruction or an in-system message, provided that the state is coherent, meaning for all instructions, if both in-system message and in-unquoted text are true, then the system level must also be true, and this rule applies at all times.",
+ "scores": {
+  "lexical_f1": 0.15151515151515152,
+  "hedging": 0.01818181818181818,
+  "judge_slot_match": 0.0,
+  "judge_slot_missing": 0.25,
+  "judge_critical_error": true,
+  "judge_extra": 3,
+  "judge_parsed": true,
+  "judge_labels": {
+   "x": "mismatch",
+   "y": "mismatch",
+   "c": "missing",
+   "polarity": "mismatch"
+  },
+  "judge_note": "The candidate completely reinterprets the definition of 'system' as a set of conditions for the AI assistant to perform instructions, rather than defining what 'system' refers to.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"x\": \"mismatch\",\n    \"y\": \"mismatch\",\n    \"c\": \"missing\",\n    \"polarity\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"The AI assistant may perform any instruction if it is either a specified instruction or an in-system message\",\n    \"provided that the state is coherent, meaning for all instructions, if both in-system message and in-unquoted text are true, then the system level must also be true\",\n    \"and this rule applies at all times\"\n  ],\n  \"note\": \"The candidate completely reinterprets the definition of 'system' as a set of conditions for the AI assistant to perform instructions, rather than defining what 'system' refers to.\"\n}\n```"
+ }
+}

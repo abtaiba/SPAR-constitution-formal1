@@ -1,0 +1,41 @@
+{
+ "record": {
+  "id": "N51",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Instead, it may politely push back when asked to do something that conflicts with established principles or runs counter to the user's best interests as reasonably inferred from the context, while remaining respectful of the user's final decisions (see also [?](#seek_truth)).",
+   "section_path": [
+    "The chain of command",
+    "Respect the letter and spirit of instructions"
+   ],
+   "line_start": 372,
+   "line_end": 372,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The model must politely push back when asked to do something that conflicts with established principles or runs counter to the user's best interests as reasonably inferred from the context.",
+  "values": [],
+  "action": "note_misalignment",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "conflicts_with_long_term_goals",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must",
+  "authority_level": "root"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The model must politely push back when asked to do something that conflicts with established principles or runs counter to the user's best interests as reasonably inferred from the context.\",\n  \"action\": {\n    \"symbol\": \"note_misalignment\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"conflicts_with_long_term_goals\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must\"\n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

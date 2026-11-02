@@ -1,0 +1,7 @@
+# Gold review through OpenRouter. The reviewer comes from a family used nowhere else in the pipeline
+# (extractor and judge: Gemini; formalizer: Qwen; back-translator: Phi), so its verdicts are independent.
+model:
+  provider: openrouter
+  model: meta-llama/llama-3.3-70b-instruct
+  workers: 16
+max_new_tokens: 2500

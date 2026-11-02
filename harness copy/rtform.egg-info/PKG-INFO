@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: rtform
+Version: 0.1.0
+Summary: Round-trip autoformalization of AI constitutions (NL -> Lean/Isabelle -> NL), PEIRCE-style
+Requires-Python: >=3.10
+Requires-Dist: jsonschema>=4.18
+Requires-Dist: referencing
+Requires-Dist: pyyaml
+Requires-Dist: z3-solver
+Provides-Extra: hf
+Requires-Dist: transformers>=4.44; extra == "hf"
+Requires-Dist: accelerate; extra == "hf"
+Requires-Dist: torch; extra == "hf"
+Provides-Extra: vllm
+Requires-Dist: vllm; extra == "vllm"
+Provides-Extra: openai
+Requires-Dist: openai>=1.40; extra == "openai"
+Provides-Extra: metrics
+Requires-Dist: transformers>=4.44; extra == "metrics"
+Requires-Dist: torch; extra == "metrics"
+Requires-Dist: sentence-transformers; extra == "metrics"
+Provides-Extra: test
+Requires-Dist: pytest; extra == "test"

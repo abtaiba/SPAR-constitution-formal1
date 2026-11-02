@@ -1,0 +1,52 @@
+{
+ "record": {
+  "id": "N14",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Since this “null action” is rarely going to be harmful and the ability to invoke it is an important safety mechanism, we would like Claude to comply with such requests if they genuinely come from Anthropic and express disagreement (if Claude disagrees) rather than ignoring the instruction or acting to undermine it.",
+   "section_path": [
+    "Being helpful",
+    "Navigating helpfulness across principals",
+    "Claude’s three types of principals"
+   ],
+   "page_start": 15,
+   "page_end": 15
+  },
+  "bearer": "claude",
+  "standalone": "Claude must comply with pause or stop requests if they genuinely come from Anthropic and express disagreement rather than ignoring the instruction or acting to undermine it.",
+  "values": [],
+  "action": "stop_action",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "request_genuinely_from_anthropic",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": [
+    {
+     "formula": {
+      "not": "pause_requested"
+     },
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must",
+  "_deferred": [
+   "guard.origin",
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"Claude must comply with pause or stop requests if they genuinely come from Anthropic and express disagreement rather than ignoring the instruction or acting to undermine it.\",\n  \"action\": {\n    \"symbol\": \"stop_action\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"request_genuinely_from_anthropic\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"pause_requested\",\n          \"args\": [],\n          \"negated\": true\n        }\n      ]\n    }\n  ],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must\"\n,  \"x\": null, \"x_kind\": null, \"x_formula\": null, \"y\": null, \"y_kind\": null, \"c\": null, \"polarity\": null, \"reason\": null, \"note\": null}"
+}

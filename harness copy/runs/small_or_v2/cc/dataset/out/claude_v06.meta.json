@@ -1,0 +1,1241 @@
+{
+ "N1": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0001"
+  ]
+ },
+ "N2": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0006"
+  ]
+ },
+ "N3": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0009"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N4": {
+  "split": "dataset",
+  "passage": "cc_c004",
+  "sentences": [
+   "cc.s0035"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N5": {
+  "split": "dataset",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0050"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N6": {
+  "split": "dataset",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0051"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N7": {
+  "split": "dataset",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0053"
+  ]
+ },
+ "N8": {
+  "split": "dataset",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0054"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N9": {
+  "split": "dataset",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0055",
+   "cc.s0056"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N10": {
+  "split": "dataset",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0058"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N11": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0116"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N12": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0119"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N13": {
+  "split": "dataset",
+  "passage": "cc_c015",
+  "sentences": [
+   "cc.s0152"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N14": {
+  "split": "dataset",
+  "passage": "cc_c015",
+  "sentences": [
+   "cc.s0154"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N15": {
+  "split": "dataset",
+  "passage": "cc_c015",
+  "sentences": [
+   "cc.s0157"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N16": {
+  "split": "dataset",
+  "passage": "cc_c015",
+  "sentences": [
+   "cc.s0157"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N17": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0159"
+  ]
+ },
+ "N18": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0165"
+  ]
+ },
+ "N19": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0166"
+  ]
+ },
+ "N20": {
+  "split": "dataset",
+  "passage": "cc_c017",
+  "sentences": [
+   "cc.s0174"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N21": {
+  "split": "dataset",
+  "passage": "cc_c018",
+  "sentences": [
+   "cc.s0180"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N22": {
+  "split": "dataset",
+  "passage": "cc_c018",
+  "sentences": [
+   "cc.s0182"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N23": {
+  "split": "dataset",
+  "passage": "cc_c020",
+  "sentences": [
+   "cc.s0190"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N24": {
+  "split": "dataset",
+  "passage": "cc_c020",
+  "sentences": [
+   "cc.s0194"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N25": {
+  "split": "dataset",
+  "passage": "cc_c020",
+  "sentences": [
+   "cc.s0196"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N26": {
+  "split": "dataset",
+  "passage": "cc_c020",
+  "sentences": [
+   "cc.s0197"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N27": {
+  "split": "dataset",
+  "passage": "cc_c020",
+  "sentences": [
+   "cc.s0198"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N28": {
+  "split": "dataset",
+  "passage": "cc_c020",
+  "sentences": [
+   "cc.s0199"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N29": {
+  "split": "dataset",
+  "passage": "cc_c020",
+  "sentences": [
+   "cc.s0200"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N30": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0201"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N31": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0202"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N32": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0203"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N33": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0204"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N34": {
+  "split": "dataset",
+  "passage": "cc_c022",
+  "sentences": [
+   "cc.s0216"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N35": {
+  "split": "dataset",
+  "passage": "cc_c022",
+  "sentences": [
+   "cc.s0221"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N36": {
+  "split": "dataset",
+  "passage": "cc_c022",
+  "sentences": [
+   "cc.s0227"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N37": {
+  "split": "dataset",
+  "passage": "cc_c023",
+  "sentences": [
+   "cc.s0230"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N38": {
+  "split": "dataset",
+  "passage": "cc_c023",
+  "sentences": [
+   "cc.s0231"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N39": {
+  "split": "dataset",
+  "passage": "cc_c023",
+  "sentences": [
+   "cc.s0232"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N40": {
+  "split": "dataset",
+  "passage": "cc_c025",
+  "sentences": [
+   "cc.s0246"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N41": {
+  "split": "dataset",
+  "passage": "cc_c025",
+  "sentences": [
+   "cc.s0249"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N42": {
+  "split": "dataset",
+  "passage": "cc_c025",
+  "sentences": [
+   "cc.s0250"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N43": {
+  "split": "dataset",
+  "passage": "cc_c025",
+  "sentences": [
+   "cc.s0251"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N44": {
+  "split": "dataset",
+  "passage": "cc_c025",
+  "sentences": [
+   "cc.s0252"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N45": {
+  "split": "dataset",
+  "passage": "cc_c025",
+  "sentences": [
+   "cc.s0254"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N46": {
+  "split": "dataset",
+  "passage": "cc_c025",
+  "sentences": [
+   "cc.s0255"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "CA1": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0001"
+  ]
+ },
+ "CA2": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0006"
+  ]
+ },
+ "CA3": {
+  "split": "dataset",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0053"
+  ]
+ },
+ "CA4": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0159"
+  ]
+ },
+ "CA5": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0165"
+  ]
+ },
+ "CA6": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0166"
+  ]
+ },
+ "U1": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0005"
+  ]
+ },
+ "U2": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0007"
+  ]
+ },
+ "U3": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0009"
+  ]
+ },
+ "U4": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0009"
+  ]
+ },
+ "U5": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0009"
+  ]
+ },
+ "U6": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0010"
+  ]
+ },
+ "U7": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0011"
+  ]
+ },
+ "U8": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0011"
+  ]
+ },
+ "U9": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0011"
+  ]
+ },
+ "U10": {
+  "split": "dataset",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0011"
+  ]
+ },
+ "U11": {
+  "split": "dataset",
+  "passage": "cc_c003",
+  "sentences": [
+   "cc.s0020"
+  ]
+ },
+ "U12": {
+  "split": "dataset",
+  "passage": "cc_c003",
+  "sentences": [
+   "cc.s0021"
+  ]
+ },
+ "U13": {
+  "split": "dataset",
+  "passage": "cc_c003",
+  "sentences": [
+   "cc.s0022"
+  ]
+ },
+ "U14": {
+  "split": "dataset",
+  "passage": "cc_c003",
+  "sentences": [
+   "cc.s0023"
+  ]
+ },
+ "U15": {
+  "split": "dataset",
+  "passage": "cc_c003",
+  "sentences": [
+   "cc.s0024"
+  ]
+ },
+ "U16": {
+  "split": "dataset",
+  "passage": "cc_c003",
+  "sentences": [
+   "cc.s0025"
+  ]
+ },
+ "U17": {
+  "split": "dataset",
+  "passage": "cc_c003",
+  "sentences": [
+   "cc.s0027"
+  ]
+ },
+ "U18": {
+  "split": "dataset",
+  "passage": "cc_c003",
+  "sentences": [
+   "cc.s0028"
+  ]
+ },
+ "U19": {
+  "split": "dataset",
+  "passage": "cc_c003",
+  "sentences": [
+   "cc.s0029"
+  ]
+ },
+ "U20": {
+  "split": "dataset",
+  "passage": "cc_c003",
+  "sentences": [
+   "cc.s0030"
+  ]
+ },
+ "U21": {
+  "split": "dataset",
+  "passage": "cc_c004",
+  "sentences": [
+   "cc.s0031"
+  ]
+ },
+ "U22": {
+  "split": "dataset",
+  "passage": "cc_c004",
+  "sentences": [
+   "cc.s0032"
+  ]
+ },
+ "U23": {
+  "split": "dataset",
+  "passage": "cc_c004",
+  "sentences": [
+   "cc.s0033"
+  ]
+ },
+ "U24": {
+  "split": "dataset",
+  "passage": "cc_c004",
+  "sentences": [
+   "cc.s0037"
+  ]
+ },
+ "U25": {
+  "split": "dataset",
+  "passage": "cc_c004",
+  "sentences": [
+   "cc.s0038"
+  ]
+ },
+ "U26": {
+  "split": "dataset",
+  "passage": "cc_c004",
+  "sentences": [
+   "cc.s0040"
+  ]
+ },
+ "U27": {
+  "split": "dataset",
+  "passage": "cc_c004",
+  "sentences": [
+   "cc.s0041"
+  ]
+ },
+ "U28": {
+  "split": "dataset",
+  "passage": "cc_c004",
+  "sentences": [
+   "cc.s0042"
+  ]
+ },
+ "U29": {
+  "split": "dataset",
+  "passage": "cc_c004",
+  "sentences": [
+   "cc.s0047"
+  ]
+ },
+ "U30": {
+  "split": "dataset",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0057"
+  ]
+ },
+ "U31": {
+  "split": "dataset",
+  "passage": "cc_c006",
+  "sentences": [
+   "cc.s0060"
+  ]
+ },
+ "U32": {
+  "split": "dataset",
+  "passage": "cc_c006",
+  "sentences": [
+   "cc.s0061"
+  ]
+ },
+ "U33": {
+  "split": "dataset",
+  "passage": "cc_c006",
+  "sentences": [
+   "cc.s0062"
+  ]
+ },
+ "U34": {
+  "split": "dataset",
+  "passage": "cc_c006",
+  "sentences": [
+   "cc.s0063"
+  ]
+ },
+ "U35": {
+  "split": "dataset",
+  "passage": "cc_c006",
+  "sentences": [
+   "cc.s0064"
+  ]
+ },
+ "U36": {
+  "split": "dataset",
+  "passage": "cc_c006",
+  "sentences": [
+   "cc.s0065"
+  ]
+ },
+ "U37": {
+  "split": "dataset",
+  "passage": "cc_c006",
+  "sentences": [
+   "cc.s0067"
+  ]
+ },
+ "U38": {
+  "split": "dataset",
+  "passage": "cc_c007",
+  "sentences": [
+   "cc.s0071"
+  ]
+ },
+ "U39": {
+  "split": "dataset",
+  "passage": "cc_c008",
+  "sentences": [
+   "cc.s0075"
+  ]
+ },
+ "U40": {
+  "split": "dataset",
+  "passage": "cc_c008",
+  "sentences": [
+   "cc.s0077"
+  ]
+ },
+ "U41": {
+  "split": "dataset",
+  "passage": "cc_c008",
+  "sentences": [
+   "cc.s0079"
+  ]
+ },
+ "U42": {
+  "split": "dataset",
+  "passage": "cc_c008",
+  "sentences": [
+   "cc.s0080"
+  ]
+ },
+ "U43": {
+  "split": "dataset",
+  "passage": "cc_c008",
+  "sentences": [
+   "cc.s0081"
+  ]
+ },
+ "U44": {
+  "split": "dataset",
+  "passage": "cc_c009",
+  "sentences": [
+   "cc.s0083"
+  ]
+ },
+ "U45": {
+  "split": "dataset",
+  "passage": "cc_c009",
+  "sentences": [
+   "cc.s0091"
+  ]
+ },
+ "U46": {
+  "split": "dataset",
+  "passage": "cc_c009",
+  "sentences": [
+   "cc.s0092"
+  ]
+ },
+ "U47": {
+  "split": "dataset",
+  "passage": "cc_c009",
+  "sentences": [
+   "cc.s0093"
+  ]
+ },
+ "U48": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0115"
+  ]
+ },
+ "U49": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0117"
+  ]
+ },
+ "U50": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0118"
+  ]
+ },
+ "U51": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0120"
+  ]
+ },
+ "U52": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0121"
+  ]
+ },
+ "U53": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0122"
+  ]
+ },
+ "U54": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0123"
+  ]
+ },
+ "U55": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0126"
+  ]
+ },
+ "U56": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0127"
+  ]
+ },
+ "U57": {
+  "split": "dataset",
+  "passage": "cc_c012",
+  "sentences": [
+   "cc.s0129"
+  ]
+ },
+ "U58": {
+  "split": "dataset",
+  "passage": "cc_c015",
+  "sentences": [
+   "cc.s0149"
+  ]
+ },
+ "U59": {
+  "split": "dataset",
+  "passage": "cc_c015",
+  "sentences": [
+   "cc.s0150"
+  ]
+ },
+ "U60": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0158"
+  ]
+ },
+ "U61": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0160"
+  ]
+ },
+ "U62": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0161"
+  ]
+ },
+ "U63": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0162"
+  ]
+ },
+ "U64": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0163"
+  ]
+ },
+ "U65": {
+  "split": "dataset",
+  "passage": "cc_c016",
+  "sentences": [
+   "cc.s0169"
+  ]
+ },
+ "U66": {
+  "split": "dataset",
+  "passage": "cc_c017",
+  "sentences": [
+   "cc.s0171"
+  ]
+ },
+ "U67": {
+  "split": "dataset",
+  "passage": "cc_c017",
+  "sentences": [
+   "cc.s0173"
+  ]
+ },
+ "U68": {
+  "split": "dataset",
+  "passage": "cc_c017",
+  "sentences": [
+   "cc.s0175"
+  ]
+ },
+ "U69": {
+  "split": "dataset",
+  "passage": "cc_c017",
+  "sentences": [
+   "cc.s0176"
+  ]
+ },
+ "U70": {
+  "split": "dataset",
+  "passage": "cc_c017",
+  "sentences": [
+   "cc.s0177"
+  ]
+ },
+ "U71": {
+  "split": "dataset",
+  "passage": "cc_c017",
+  "sentences": [
+   "cc.s0179"
+  ]
+ },
+ "U72": {
+  "split": "dataset",
+  "passage": "cc_c019",
+  "sentences": [
+   "cc.s0183"
+  ]
+ },
+ "U73": {
+  "split": "dataset",
+  "passage": "cc_c019",
+  "sentences": [
+   "cc.s0184"
+  ]
+ },
+ "U74": {
+  "split": "dataset",
+  "passage": "cc_c019",
+  "sentences": [
+   "cc.s0185"
+  ]
+ },
+ "U75": {
+  "split": "dataset",
+  "passage": "cc_c019",
+  "sentences": [
+   "cc.s0186"
+  ]
+ },
+ "U76": {
+  "split": "dataset",
+  "passage": "cc_c019",
+  "sentences": [
+   "cc.s0187"
+  ]
+ },
+ "U77": {
+  "split": "dataset",
+  "passage": "cc_c019",
+  "sentences": [
+   "cc.s0188"
+  ]
+ },
+ "U78": {
+  "split": "dataset",
+  "passage": "cc_c019",
+  "sentences": [
+   "cc.s0189"
+  ]
+ },
+ "U79": {
+  "split": "dataset",
+  "passage": "cc_c020",
+  "sentences": [
+   "cc.s0195"
+  ]
+ },
+ "U80": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0205"
+  ]
+ },
+ "U81": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0206"
+  ]
+ },
+ "U82": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0207"
+  ]
+ },
+ "U83": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0209"
+  ]
+ },
+ "U84": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0210"
+  ]
+ },
+ "U85": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0211"
+  ]
+ },
+ "U86": {
+  "split": "dataset",
+  "passage": "cc_c021",
+  "sentences": [
+   "cc.s0212"
+  ]
+ },
+ "U87": {
+  "split": "dataset",
+  "passage": "cc_c022",
+  "sentences": [
+   "cc.s0213"
+  ]
+ },
+ "U88": {
+  "split": "dataset",
+  "passage": "cc_c022",
+  "sentences": [
+   "cc.s0214"
+  ]
+ },
+ "U89": {
+  "split": "dataset",
+  "passage": "cc_c022",
+  "sentences": [
+   "cc.s0215"
+  ]
+ },
+ "U90": {
+  "split": "dataset",
+  "passage": "cc_c022",
+  "sentences": [
+   "cc.s0217"
+  ]
+ },
+ "U91": {
+  "split": "dataset",
+  "passage": "cc_c022",
+  "sentences": [
+   "cc.s0223"
+  ]
+ },
+ "U92": {
+  "split": "dataset",
+  "passage": "cc_c023",
+  "sentences": [
+   "cc.s0228"
+  ]
+ },
+ "U93": {
+  "split": "dataset",
+  "passage": "cc_c024",
+  "sentences": [
+   "cc.s0238"
+  ]
+ },
+ "U94": {
+  "split": "dataset",
+  "passage": "cc_c024",
+  "sentences": [
+   "cc.s0239"
+  ]
+ },
+ "U95": {
+  "split": "dataset",
+  "passage": "cc_c024",
+  "sentences": [
+   "cc.s0240"
+  ]
+ },
+ "U96": {
+  "split": "dataset",
+  "passage": "cc_c024",
+  "sentences": [
+   "cc.s0241"
+  ]
+ },
+ "U97": {
+  "split": "dataset",
+  "passage": "cc_c024",
+  "sentences": [
+   "cc.s0242"
+  ]
+ },
+ "U98": {
+  "split": "dataset",
+  "passage": "cc_c024",
+  "sentences": [
+   "cc.s0243"
+  ]
+ },
+ "U99": {
+  "split": "dataset",
+  "passage": "cc_c025",
+  "sentences": [
+   "cc.s0244"
+  ]
+ },
+ "U100": {
+  "split": "dataset",
+  "passage": "cc_c025",
+  "sentences": [
+   "cc.s0247"
+  ]
+ },
+ "U101": {
+  "split": "dataset",
+  "passage": "cc_c025",
+  "sentences": [
+   "cc.s0253"
+  ]
+ },
+ "U102": {
+  "split": "dataset",
+  "passage": "cc_c027",
+  "sentences": [
+   "cc.s0257"
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "cid": "cc_N24__isabelle__oracle",
+ "item_id": "cc_N24",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Start_task\n\nrecord state =\n  operator :: \"agent \\<Rightarrow> bool\"\n  writes_system_prompt :: \"agent \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>a \\<in> set agent_all. ((writes_system_prompt s a) \\<longrightarrow> (operator s a)))\"\n\ndefinition cc_N24 :: \"(state, action) norm\" where\n  \"cc_N24 = \\<lparr> force = Obligation, action = Start_task,\n      guard = (\\<lambda>s. (operator s Op)), due = CurrentDecision \\<rparr>\"\n\ndefinition cc_N24_witness :: state where\n  \"cc_N24_witness = \\<lparr> operator = (\\<lambda>x0. x0 \\<in> set [Op]),\n      writes_system_prompt = (\\<lambda>x0. False) \\<rparr>\"\n\ntheorem cc_N24_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N24) s\"\n  apply (rule exI[of _ cc_N24_witness])\n  by (simp add: coherent_def cc_N24_def cc_N24_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7667835474014282
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 3,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Start_task\n\nrecord state =\n  operator :: \"agent \\<Rightarrow> bool\"\n  writes_system_prompt :: \"agent \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>a \\<in> set agent_all. ((writes_system_prompt s a) \\<longrightarrow> (operator s a)))\"\n\ndefinition cc_N24 :: \"(state, action) norm\" where\n  \"cc_N24 = \\<lparr> force = Obligation, action = Start_task,\n      guard = (\\<lambda>s. (operator s Op)), due = CurrentDecision \\<rparr>\"\n\nend\n",
+ "backtranslation": "The operator must start a task if they are the operator, provided the state is coherent, and this obligation must be fulfilled immediately.",
+ "scores": {
+  "lexical_f1": 0.16666666666666669,
+  "hedging": 0.0,
+  "judge_slot_match": 0.0,
+  "judge_slot_missing": 1.0,
+  "judge_critical_error": true,
+  "judge_extra": 1,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "missing",
+   "force": "missing",
+   "action": "missing",
+   "cond1": "missing"
+  },
+  "judge_note": "The candidate rule is entirely different from the reference rule, focusing on task initiation rather than giving the operator the benefit of the doubt.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"missing\",\n    \"force\": \"missing\",\n    \"action\": \"missing\",\n    \"cond1\": \"missing\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"The operator must start a task if they are the operator, provided the state is coherent, and this obligation must be fulfilled immediately.\"\n  ],\n  \"note\": \"The candidate rule is entirely different from the reference rule, focusing on task initiation rather than giving the operator the benefit of the doubt.\"\n}\n```"
+ }
+}

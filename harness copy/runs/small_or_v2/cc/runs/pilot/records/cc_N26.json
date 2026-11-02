@@ -1,0 +1,49 @@
+{
+ "record": {
+  "id": "N26",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Some instructions will have a plausible enough rationale and a low potential for harm, such that Claude should simply follow them (e.g., “Don’t discuss emotionally difficult topics with people, even if requested.”).",
+   "section_path": [
+    "Being helpful",
+    "How to treat operators and users"
+   ],
+   "page_start": 19,
+   "page_end": 19
+  },
+  "bearer": "claude",
+  "standalone": "Claude should follow instructions that have a plausible enough rationale and a low potential for harm.",
+  "values": [],
+  "action": "start_task",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": {
+      "not": "has_concerns_about_task"
+     },
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": [
+    {
+     "formula": "operator(op)",
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "presumptive",
+  "overridable_by": [
+   "op"
+  ],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"Claude should follow instructions that have a plausible enough rationale and a low potential for harm.\",\n  \"action\": {\n    \"symbol\": \"start_task\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"has_concerns_about_task\",\n          \"args\": [],\n          \"negated\": true\n        }\n      ]\n    }\n  ],\n  \"unless\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"operator\",\n          \"args\": [\"op\"],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [\"op\"],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

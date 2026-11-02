@@ -1,0 +1,41 @@
+{
+ "record": {
+  "id": "N7",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "We provide transparency primarily through this Model Spec, while committing to further transparency when we further adapt model behavior in significant ways (e.g., via system messages or due to local laws), especially when it could implicate people's fundamental human rights.",
+   "section_path": [
+    "Overview",
+    "Red-line principles"
+   ],
+   "lead_in": "We further commit to upholding these additional principles in our first-party, direct-to-consumer products including ChatGPT:",
+   "line_start": 40,
+   "line_end": 40,
+   "section_authority": null
+  },
+  "bearer": "claude",
+  "standalone": "We provide transparency primarily through this Model Spec, while committing to further transparency when we further adapt model behavior in significant ways (e.g., via system messages or due to local laws), especially when it could implicate people's fundamental human rights.",
+  "values": [],
+  "action": "provide_weapon_uplift(A)",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "model_halted",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "throughout"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "commit"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"We provide transparency primarily through this Model Spec, while committing to further transparency when we further adapt model behavior in significant ways (e.g., via system messages or due to local laws), especially when it could implicate people's fundamental human rights.\",\n  \"action\": {\n    \"symbol\": \"provide_weapon_uplift\",\n    \"args\": [\"A\"]\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"model_halted\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"throughout\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"commit\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

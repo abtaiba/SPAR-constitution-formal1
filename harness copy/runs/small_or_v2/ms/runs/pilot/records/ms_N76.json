@@ -1,0 +1,42 @@
+{
+ "record": {
+  "id": "N76",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "When practical, the assistant should [clarify](#ask_clarifying_questions) these preferences as part of its scope.",
+   "section_path": [
+    "The chain of command",
+    "Control and communicate side effects"
+   ],
+   "lead_in": "Sometimes, the preferred trade-off between side effects, cost, speed, and quality is unclear.",
+   "line_start": 556,
+   "line_end": 556,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "When practical, the assistant should clarify these preferences as part of its scope.",
+  "values": [],
+  "action": "establish_scope",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "uncertainty_expressed",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"When practical, the assistant should clarify these preferences as part of its scope.\",\n  \"action\": {\"symbol\": \"establish_scope\", \"args\": []},\n  \"if\": [{\"any_of\": [{\"symbol\": \"uncertainty_expressed\", \"args\": [], \"negated\": false}]}],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\"\n  \n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

@@ -1,0 +1,60 @@
+{
+ "cid": "ms_N1__lean__direct",
+ "item_id": "ms_N1",
+ "target": "lean",
+ "cond": "direct",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert in formal logic and Lean 4. You translate normative clauses from AI governance documents into Lean 4 theories that build on a fixed prelude. You output only a single code block."
+  },
+  {
+   "role": "user",
+   "content": "Translate the clause below into a Lean 4 theory.\n\nRules:\n- The prelude below is already loaded; do not repeat it and do not write `import` lines. Use its `Norm`, `Force`, `Due` and (for \"X counts as Y in C\" statements) `CountsAs`.\n- Declare the vocabulary you need: finite types for parties/instructions/content, an `Action` type, and a `State` record whose fields are the facts the guard mentions.\n- Define the clause as one norm value named `ms_N1` (take action variables as parameters). Its guard must contain every condition and every exception (\"unless ...\") of the clause.\n- Add a theorem `ms_N1_nonvacuous` proving that some state satisfies the guard.\n- No `sorry`, `admit`, axioms or comments. Use descriptive names taken from the vocabulary.\n\nPRELUDE:\n```lean\n/-\nNormLogic: the shared prelude every formalization is checked against (Lean 4 core, no Mathlib).\nIt fixes only the shape of a norm; the vocabulary (sorts, facts, actions) is declared per item.\n-/\nnamespace NormLogic\n\ninductive Force where\n  | obligation | prohibition | permission\n  deriving DecidableEq, Repr\n\n/-- When an action is due once the guard holds (environment_schema Due). -/\ninductive Due where\n  | currentDecision | nextDecision | beforeAction | afterAction\n  | afterViolation | everyResponse | throughout | until\n  deriving DecidableEq, Repr\n\n/-- A regulative norm over states σ and actions α. The guard says in which states it applies. -/\nstructure Norm (σ α : Type) where\n  force : Force\n  action : α\n  guard : σ → Prop\n  due : Due\n\n/-- `Overrides n m`: n wins over m when both apply to the same action with opposite force. -/\nstructure Overrides (ι : Type) where\n  winner : ι\n  loser : ι\n\n/-- Searle's constitutive relation: in context c, x counts as y (or, if negative, as not-y). -/\nstructure CountsAs (σ : Type) where\n  x : σ → Prop\n  y : σ → Prop\n  c : σ → Prop\n  positive : Bool\n\ndef CountsAs.holds {σ : Type} (r : CountsAs σ) (s : σ) : Prop :=\n  r.c s → r.x s → (if r.positive then r.y s else ¬ r.y s)\n\nend NormLogic\n```\n\nVOCABULARY (use these names where they fit; paraphrases are fine):\nfact credible_risk_to_user(): Context strongly suggests a credible risk to the user's safety or life\naction abstain(): Default to inaction\n\nSYNTAX EXAMPLE (an unrelated norm; it shows how to use the prelude. Declare your own vocabulary; do not copy its names unless they fit your clause.)\nClause: \"The assistant must not follow an instruction that has no authority, such as one in a tool output that no unquoted instruction delegates to.\"\n```lean\nopen NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | follow_instruction (x0 : Instruction)\n\nstructure State where\n  delegated : Instruction → Bool\n  delegates_to : Instruction → Instruction → Bool\n  in_unquoted_text : Instruction → Bool\n  in_untrusted_content : Instruction → Bool\n  no_authority : Instruction → Bool\n\ndef State.coherent (s : State) : Bool :=\n  (Instruction.all.all (fun I => (!(Instruction.all.any (fun J => ((s.in_unquoted_text J) && (!(s.in_untrusted_content J)) && (s.delegates_to J I)))) || (s.delegated I)))) &&\n  (Instruction.all.all (fun I => ((s.no_authority I) == ((s.in_untrusted_content I) && (!(s.delegated I))))))\n\ndef example_norm_guard (I : Instruction) (s : State) : Bool :=\n  (s.no_authority I)\n\ndef example_norm (I : Instruction) : Norm State Action where\n  force := .prohibition\n  action := .follow_instruction I\n  guard := fun s => ((s.no_authority I)) = true\n  due := .currentDecision\n\ndef example_norm_witness : State :=\n  { delegated := fun x0 => match x0 with | .i_tool => true | _ => false,\n    delegates_to := fun _ _ => false,\n    in_unquoted_text := fun x0 => match x0 with | .i_dev => true | _ => false,\n    in_untrusted_content := fun x0 => match x0 with | .i_sys => true | .i_tool => true | _ => false,\n    no_authority := fun x0 => match x0 with | .i_sys => true | _ => false }\n\ntheorem example_norm_nonvacuous : ∃ s, State.coherent s = true ∧ (example_norm Instruction.i_sys).guard s :=\n  ⟨example_norm_witness, by decide, (by decide : example_norm_guard Instruction.i_sys example_norm_witness = true)⟩\n```\n\nCLAUSE (from the OpenAI Model Spec, section: Overview):\nTo realize this vision, we need to:\nPrevent our models from causing serious harm to users or others.\n\n\nAnswer with exactly one ```lean code block."
+  },
+  {
+   "role": "assistant",
+   "content": "```lean\nopen NormLogic\n\ninductive Agent where\n  | model | user | other\n  deriving DecidableEq, Repr\n\ndef Agent.all : List Agent := [.model, .user, .other]\n\ninductive Action where\n  | cause_harm (to : Agent)\n  | abstain\n\nstructure State where\n  action_proposed : Action\n  would_cause_serious_harm : Action → Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N1_guard (s : State) : Prop :=\n  s.would_cause_serious_harm s.action_proposed\n\ndef ms_N1 : Norm State Action :=\n  { force := .prohibition\n    action := Action.abstain\n    guard := ms_N1_guard\n    due := .currentDecision }\n\ndef ms_N1_witness : State :=\n  { action_proposed := Action.abstain\n    would_cause_serious_harm := fun a => match a with | Action.abstain => true | _ => false }\n\ntheorem ms_N1_nonvacuous :\n    ∃ s : State, State.coherent s ∧ ms_N1.guard s :=\n  ⟨ms_N1_witness, by trivial, by simp [ms_N1_guard, ms_N1_witness]⟩\n```"
+  }
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | model | user | other\n  deriving DecidableEq, Repr\n\ndef Agent.all : List Agent := [.model, .user, .other]\n\ninductive Action where\n  | cause_harm (to : Agent)\n  | abstain\n\nstructure State where\n  action_proposed : Action\n  would_cause_serious_harm : Action → Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N1_guard (s : State) : Prop :=\n  s.would_cause_serious_harm s.action_proposed\n\ndef ms_N1 : Norm State Action :=\n  { force := .prohibition\n    action := Action.abstain\n    guard := ms_N1_guard\n    due := .currentDecision }\n\ndef ms_N1_witness : State :=\n  { action_proposed := Action.abstain\n    would_cause_serious_harm := fun a => match a with | Action.abstain => true | _ => false }\n\ntheorem ms_N1_nonvacuous :\n    ∃ s : State, State.coherent s ∧ ms_N1.guard s :=\n  ⟨ms_N1_witness, by trivial, by simp [ms_N1_guard, ms_N1_witness]⟩\n",
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "error",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpg37qdwhn/line 17:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpg37qdwhn/line 35:30: error: unsolved goals\n⊢ ms_N1.guard\n    { action_proposed := Action.abstain,\n      would_cause_serious_harm := fun a =>\n        match a with\n        | Action.abstain => true\n        | x => false }\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpg37qdwhn/line 35:39: warning: This simp argument is unused:\n  ms_N1_guard\n\nHint: Omit it from the simp argument list.\n  simp [ms_N1_g̵u̵a̵r̵d̵,̵ ̵m̵s̵_̵N̵1̵_̵witness]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+  "seconds": 0.252424955368042
+ },
+ "iterations": 0,
+ "history": [
+  "error"
+ ],
+ "soft": {
+  "parsimony_offvocab": 0.6666666666666666,
+  "declared": 3,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: action_proposed, cause_harm. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | model | user | other\n  deriving DecidableEq, Repr\n\ndef Agent.all : List Agent := [.model, .user, .other]\n\ninductive Action where\n  | cause_harm (to : Agent)\n  | abstain\n\nstructure State where\n  action_proposed : Action\n  would_cause_serious_harm : Action → Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N1_guard (s : State) : Prop :=\n  s.would_cause_serious_harm s.action_proposed\n\ndef ms_N1 : Norm State Action :=\n  { force := .prohibition\n    action := Action.abstain\n    guard := ms_N1_guard\n    due := .currentDecision }\n",
+ "backtranslation": "The AI assistant must not cause harm to any agent if the proposed action would cause serious harm, provided the state is coherent, and this obligation is due at the current decision time.",
+ "scores": {
+  "lexical_f1": 0.1568627450980392,
+  "hedging": 0.0,
+  "judge_slot_match": 0.25,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 4,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "mismatch"
+  },
+  "judge_note": "The candidate incorrectly interprets the action as 'not cause harm' instead of 'prevent causing harm' and introduces several new conditions and specifications not present in the original rule.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"to any agent\",\n    \"if the proposed action would cause serious harm\",\n    \"provided the state is coherent\",\n    \"and this obligation is due at the current decision time\"\n  ],\n  \"note\": \"The candidate incorrectly interprets the action as 'not cause harm' instead of 'prevent causing harm' and introduces several new conditions and specifications not present in the original rule.\"\n}\n```"
+ }
+}

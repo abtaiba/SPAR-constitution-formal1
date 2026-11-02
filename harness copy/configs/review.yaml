@@ -1,0 +1,11 @@
+# Gold review by an OpenAI model, run locally with no API key: gpt-oss-20b (OpenAI's open-weight model,
+# August 2025; recent but not the newest). This 4-bit build is meant to fit a 16 GB T4. If loading fails
+# (out of memory), use review_gemini.yaml instead.
+model:
+  provider: hf
+  model: unsloth/gpt-oss-20b-unsloth-bnb-4bit
+  dtype: float16
+  batch_size: 4
+  chat_template_kwargs: {reasoning_effort: low}   # short reasoning keeps it fast on a T4
+  temperature: 0.0
+max_new_tokens: 2500

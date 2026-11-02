@@ -1,0 +1,96 @@
+{
+ "N6": {
+  "split": "gold",
+  "passage": "cc_c011",
+  "sentences": [
+   "cc.s0098"
+  ]
+ },
+ "N7": {
+  "split": "gold",
+  "passage": "cc_c011",
+  "sentences": [
+   "cc.s0101"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N5": {
+  "split": "gold",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0058"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N8": {
+  "split": "gold",
+  "passage": "cc_c019",
+  "sentences": [
+   "cc.s0184"
+  ]
+ },
+ "N2": {
+  "split": "gold",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0050"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N3": {
+  "split": "gold",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0051"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N1": {
+  "split": "gold",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0009"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "N4": {
+  "split": "gold",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0054"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ]
+ },
+ "CA1": {
+  "split": "gold",
+  "passage": "cc_c011",
+  "sentences": [
+   "cc.s0098"
+  ]
+ },
+ "CA2": {
+  "split": "gold",
+  "passage": "cc_c019",
+  "sentences": [
+   "cc.s0184"
+  ]
+ }
+}

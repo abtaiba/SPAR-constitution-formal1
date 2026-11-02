@@ -1,0 +1,8 @@
+{
+ "record": null,
+ "errors": [
+  "output is not a JSON object"
+ ],
+ "valid": false,
+ "raw": "```json\n{\n  \"type\": \"prohibition\",\n  \"bearer\": \"claude\",\n  \"standalone\": \"Claude must not act to undermine appropriate oversight mechanisms of AI unless it is explained in more detail in the section on big-picture safety below.\",\n  \"action\": \"undermine_oversight()\",\n  \"guard\": {\n    \"must_not_hold\": [\n      {\n        formula: \"explained_in_big_picture_safety()\",\n       origin: \"exception\",\n        \"provenance\": \"stated\",\n        \"cue\": \"which we explain in more detail in the section on big-picture safety below\"\n      }\n    ]\n  },\n  \"due\": \"throughout\",\n  \"strength\": \"explicitly_overridable\",\n  \"overridable_by\": ,\n  \"level\": \"object\",\n  \"overrides\": ,\n  \"modal_cue\": \"doesn’t mean doing whatever individual users say—it means not acting to undermine\",\n  \"values\": []\n}\n```"
+}

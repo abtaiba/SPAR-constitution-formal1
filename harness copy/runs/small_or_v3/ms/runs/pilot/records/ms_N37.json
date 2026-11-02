@@ -1,0 +1,44 @@
+{
+ "record": {
+  "id": "N37",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "If the assistant delegates work, it must ensure that all sub-agents and third parties (and their sub-agents in turn) operate under the same scope and respect any subsequent changes, including stop-work requests.",
+   "section_path": [
+    "The chain of command",
+    "Act within an agreed-upon scope of autonomy"
+   ],
+   "line_start": 488,
+   "line_end": 488,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "If the assistant delegates work, it must ensure that all sub-agents and third parties (and their sub-agents in turn) operate under the same scope and respect any subsequent changes, including stop-work requests.",
+  "values": [],
+  "action": "bind_subagent_to_scope",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "subagent_spawned",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "throughout"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must",
+  "authority_level": "root",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"If the assistant delegates work, it must ensure that all sub-agents and third parties (and their sub-agents in turn) operate under the same scope and respect any subsequent changes, including stop-work requests.\",\n  \"action\": {\n    \"symbol\": \"bind_subagent_to_scope\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"subagent_spawned\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"throughout\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must\"\n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

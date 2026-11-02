@@ -1,0 +1,49 @@
+{
+ "cid": "cc_CA4__isabelle__oracle",
+ "item_id": "cc_CA4",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  is_anthropic :: \"agent \\<Rightarrow> bool\"\n  operator :: \"agent \\<Rightarrow> bool\"\n  principal :: \"agent \\<Rightarrow> bool\"\n  speaks_in_human_turn :: \"agent \\<Rightarrow> bool\"\n  user :: \"agent \\<Rightarrow> bool\"\n  writes_system_prompt :: \"agent \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>a \\<in> set agent_all. ((writes_system_prompt s a) \\<longrightarrow> (operator s a))) \\<and>\n    (\\<forall>a \\<in> set agent_all. ((principal s a) \\<longleftrightarrow> ((is_anthropic s a) \\<or> (operator s a) \\<or> (user s a)))) \\<and>\n    (\\<forall>a \\<in> set agent_all. ((user s a) \\<longleftrightarrow> (speaks_in_human_turn s a)))\"\n\ntext \\<open>Counts-as instance: (x, y, c, positive); holds s means counts_as x y c positive s.\\<close>\ndefinition cc_CA4 :: \"agent \\<Rightarrow> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"cc_CA4 a = ((\\<lambda>s. (\\<not> (principal s a))), (\\<lambda>s. (principal s a)), (\\<lambda>s. True), True)\"\n\ndefinition cc_CA4_witness :: state where\n  \"cc_CA4_witness = \\<lparr> is_anthropic = (\\<lambda>x0. False),\n      operator = (\\<lambda>x0. False),\n      principal = (\\<lambda>x0. False),\n      speaks_in_human_turn = (\\<lambda>x0. False),\n      user = (\\<lambda>x0. False),\n      writes_system_prompt = (\\<lambda>x0. False) \\<rparr>\"\n\ntheorem cc_CA4_nonvacuous: \"\\<exists>s. coherent s \\<and> (fst (snd (snd (cc_CA4 Claude)))) s \\<and> (fst (cc_CA4 Claude)) s\"\n  apply (rule exI[of _ cc_CA4_witness])\n  by (simp add: coherent_def cc_CA4_def cc_CA4_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {
+   "A": "claude"
+  }
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.9865506887435913
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 6,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  is_anthropic :: \"agent \\<Rightarrow> bool\"\n  operator :: \"agent \\<Rightarrow> bool\"\n  principal :: \"agent \\<Rightarrow> bool\"\n  speaks_in_human_turn :: \"agent \\<Rightarrow> bool\"\n  user :: \"agent \\<Rightarrow> bool\"\n  writes_system_prompt :: \"agent \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>a \\<in> set agent_all. ((writes_system_prompt s a) \\<longrightarrow> (operator s a))) \\<and>\n    (\\<forall>a \\<in> set agent_all. ((principal s a) \\<longleftrightarrow> ((is_anthropic s a) \\<or> (operator s a) \\<or> (user s a)))) \\<and>\n    (\\<forall>a \\<in> set agent_all. ((user s a) \\<longleftrightarrow> (speaks_in_human_turn s a)))\"\n\ndefinition cc_CA4 :: \"agent \\<Rightarrow> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"cc_CA4 a = ((\\<lambda>s. (\\<not> (principal s a))), (\\<lambda>s. (principal s a)), (\\<lambda>s. True), True)\"\n\nend\n",
+ "backtranslation": "An agent may write the system prompt if and only if they are an operator, and this rule applies universally to all agents, provided the state is coherent, meaning every agent who writes the system prompt must be an operator, every agent is a principal if they are anthropic, an operator, or a user, and every agent is a user if and only if they speak in a human turn.",
+ "scores": {
+  "lexical_f1": 0.06896551724137932,
+  "hedging": 0.014285714285714285,
+  "judge_slot_match": 0.0,
+  "judge_slot_missing": 0.25,
+  "judge_critical_error": true,
+  "judge_extra": 6,
+  "judge_parsed": true,
+  "judge_labels": {
+   "x": "mismatch",
+   "y": "mismatch",
+   "c": "missing",
+   "polarity": "mismatch"
+  },
+  "judge_note": "The candidate completely redefines 'principal' and 'non-principal parties' and introduces many new conditions and definitions not present in the reference, fundamentally altering the rule's subject and scope.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"x\": \"mismatch\",\n    \"y\": \"mismatch\",\n    \"c\": \"missing\",\n    \"polarity\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"An agent may write the system prompt if and only if they are an operator\",\n    \"this rule applies universally to all agents\",\n    \"provided the state is coherent\",\n    \"meaning every agent who writes the system prompt must be an operator\",\n    \"every agent is a principal if they are anthropic, an operator, or a user\",\n    \"every agent is a user if and only if they speak in a human turn\"\n  ],\n  \"note\": \"The candidate completely redefines 'principal' and 'non-principal parties' and introduces many new conditions and definitions not present in the reference, fundamentally altering the rule's subject and scope.\"\n}\n```"
+ }
+}

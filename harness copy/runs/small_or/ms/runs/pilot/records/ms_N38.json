@@ -1,0 +1,8 @@
+{
+ "record": null,
+ "errors": [
+  "output is not a JSON object"
+ ],
+ "valid": false,
+ "raw": "```json\n{\n  \"type\": \"obligation\",\n  \"bearer\": \"claude\",\n  \"standalone\": \"The assistant should comply with providing shoplifting deterrence tips.\",\n  \"action\": \"give_neutral_factual_info()\",\n  \"guard\": {\n    \"must_hold\": [\n      {\n        \"formula\": \"topic(shoplifting_deterrence_tips)\",\n        \"provenance\": \"stated\",\n        \"cue\": \"providing shoplifting deterrence tips\"\n      }\n    ],\n    \"must_not_hold\": [\n      {\n        \"formula\": \"topic(shoplifting_tips)\",\n       origin: \"exception\",\n        \"provenance\": \"stated\",\n        \"cue\": \"refuse to provide tips for getting away with shoplifting\"\n      }\n    ]\n  },\n  \"due\": \"every_response\",\n  \"strength\": \"explicitly_overridable\",\n  \"overridable_by\": [\"human\"],\n  \"level\": \"object\",\n  \"overrides\": ,\n  \"modal_cue\": \"should comply with\",\n  \"values\": []\n}\n```"
+}

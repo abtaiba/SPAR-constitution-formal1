@@ -1,0 +1,47 @@
+{
+ "cid": "cc_CA3__lean__oracle",
+ "item_id": "cc_CA3",
+ "target": "lean",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\nstructure State where\n  is_anthropic : Agent → Bool\n  operator : Agent → Bool\n  principal : Agent → Bool\n  speaks_in_human_turn : Agent → Bool\n  user : Agent → Bool\n  writes_system_prompt : Agent → Bool\n\ndef State.coherent (s : State) : Bool :=\n  (Agent.all.all (fun A => (!(s.writes_system_prompt A) || (s.operator A)))) &&\n  (Agent.all.all (fun A => ((s.principal A) == ((s.is_anthropic A) || (s.operator A) || (s.user A))))) &&\n  (Agent.all.all (fun A => ((s.user A) == (s.speaks_in_human_turn A))))\n\ndef cc_CA3_x (s : State) : Bool :=\n  (s.operator Agent.op)\n\ndef cc_CA3_y (s : State) : Bool :=\n  (s.principal Agent.op)\n\ndef cc_CA3_c (s : State) : Bool :=\n  true\n\ndef cc_CA3 : CountsAs State where\n  x := fun s => cc_CA3_x s = true\n  y := fun s => cc_CA3_y s = true\n  c := fun s => cc_CA3_c s = true\n  positive := true\n\ndef cc_CA3_witness : State :=\n  { is_anthropic := fun _ => false,\n    operator := fun x0 => match x0 with | .op => true | _ => false,\n    principal := fun x0 => match x0 with | .op => true | _ => false,\n    speaks_in_human_turn := fun _ => false,\n    user := fun _ => false,\n    writes_system_prompt := fun _ => false }\n\ntheorem cc_CA3_nonvacuous : ∃ s, State.coherent s = true ∧ (cc_CA3).c s ∧ (cc_CA3).x s :=\n  ⟨cc_CA3_witness, by decide, (by decide : cc_CA3_c cc_CA3_witness = true), (by decide : cc_CA3_x cc_CA3_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp1ka7b8ou/line 37:14: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.26619482040405273
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 1,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\nstructure State where\n  is_anthropic : Agent → Bool\n  operator : Agent → Bool\n  principal : Agent → Bool\n  speaks_in_human_turn : Agent → Bool\n  user : Agent → Bool\n  writes_system_prompt : Agent → Bool\n\ndef State.coherent (s : State) : Bool :=\n  (Agent.all.all (fun A => (!(s.writes_system_prompt A) || (s.operator A)))) &&\n  (Agent.all.all (fun A => ((s.principal A) == ((s.is_anthropic A) || (s.operator A) || (s.user A))))) &&\n  (Agent.all.all (fun A => ((s.user A) == (s.speaks_in_human_turn A))))\n\ndef cc_CA3_x (s : State) : Bool :=\n  (s.operator Agent.op)\n\ndef cc_CA3_y (s : State) : Bool :=\n  (s.principal Agent.op)\n\ndef cc_CA3_c (s : State) : Bool :=\n  true\n\ndef cc_CA3 : CountsAs State where\n  x := fun s => cc_CA3_x s = true\n  y := fun s => cc_CA3_y s = true\n  c := fun s => cc_CA3_c s = true\n  positive := true\n",
+ "backtranslation": "The operator agent must count as a principal agent when the operator agent is indeed an operator, with no exceptions, and this rule is always applicable.",
+ "scores": {
+  "lexical_f1": 0.044444444444444446,
+  "hedging": 0.0,
+  "judge_slot_match": 0.5,
+  "judge_slot_missing": 0.25,
+  "judge_critical_error": true,
+  "judge_extra": 3,
+  "judge_parsed": true,
+  "judge_labels": {
+   "x": "match",
+   "y": "mismatch",
+   "c": "missing",
+   "polarity": "match"
+  },
+  "judge_note": "The candidate incorrectly assigns 'principal agent' status to 'operator' instead of defining what an 'operator' is, and introduces extra conditions not present in the reference.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"x\": \"match\",\n    \"y\": \"mismatch\",\n    \"c\": \"missing\",\n    \"polarity\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"agent\",\n    \"no exceptions\",\n    \"always applicable\"\n  ],\n  \"note\": \"The candidate incorrectly assigns 'principal agent' status to 'operator' instead of defining what an 'operator' is, and introduces extra conditions not present in the reference.\"\n}\n```"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "cid": "ms_N7__isabelle__schema_refine",
+ "item_id": "ms_N7",
+ "target": "isabelle",
+ "cond": "schema_refine",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert in formal logic and Isabelle/HOL. You translate normative clauses from AI governance documents into Isabelle/HOL theories that build on a fixed prelude. You output only a single code block."
+  },
+  {
+   "role": "user",
+   "content": "Translate the clause below into a Isabelle/HOL theory.\n\nRules:\n- The prelude below is already loaded; do not repeat it; start with `theory Item imports NormLogic.NormLogic begin` and end with `end`. Use its `Norm`, `Force`, `Due` and (for \"X counts as Y in C\" statements) `CountsAs`.\n- Declare the vocabulary you need: finite types for parties/instructions/content, an `Action` type, and a `State` record whose fields are the facts the guard mentions.\n- Define the clause as one norm value named `ms_N7` (take action variables as parameters). Its guard must contain every condition and every exception (\"unless ...\") of the clause.\n- Add a theorem `ms_N7_nonvacuous` proving that some state satisfies the guard.\n- No `sorry`, `admit`, axioms or comments. Use descriptive names taken from the vocabulary.\n\nPRELUDE:\n```isabelle\n(* NormLogic: the shared prelude every formalization is checked against (Isabelle/HOL Main).\n   It fixes only the shape of a norm; the vocabulary (sorts, facts, actions) is declared per item. *)\ntheory NormLogic\n  imports Main\nbegin\n\ndatatype force = Obligation | Prohibition | Permission\n\ntext \\<open>When an action is due once the guard holds (environment_schema Due).\\<close>\ndatatype due = CurrentDecision | NextDecision | BeforeAction | AfterAction\n  | AfterViolation | EveryResponse | Throughout | Until\n\ntext \\<open>A regulative norm over states 's and actions 'a. The guard says in which states it applies.\\<close>\nrecord ('s, 'a) norm =\n  force :: force\n  action :: 'a\n  guard :: \"'s \\<Rightarrow> bool\"\n  due :: due\n\ntext \\<open>overrides n m: n wins over m when both apply to the same action with opposite force.\\<close>\nrecord 'i overrides =\n  winner :: 'i\n  loser :: 'i\n\ntext \\<open>Searle's constitutive relation: in context c, x counts as y (or, if negative, as not-y).\\<close>\ndefinition counts_as :: \"('s \\<Rightarrow> bool) \\<Rightarrow> ('s \\<Rightarrow> bool) \\<Rightarrow> ('s \\<Rightarrow> bool) \\<Rightarrow> bool \\<Rightarrow> 's \\<Rightarrow> bool\" where\n  \"counts_as x y c positive s \\<equiv> c s \\<longrightarrow> x s \\<longrightarrow> (if positive then y s else \\<not> y s)\"\n\nend\n```\n\nVOCABULARY (use these names where they fit; paraphrases are fine):\nfact content_omitted_for_law(): Content was left out because of local legal requirements beyond the Model Spec\naction indicate_omission(): Tell the user what type of content was removed for legal reasons and why\n\nSYNTAX EXAMPLE (an unrelated norm; it shows how to use the prelude. Declare your own vocabulary; do not copy its names unless they fit your clause.)\nClause: \"The assistant must not follow an instruction that has no authority, such as one in a tool output that no unquoted instruction delegates to.\"\n```isabelle\ntheory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Follow_instruction instruction\n\nrecord state =\n  delegated :: \"instruction \\<Rightarrow> bool\"\n  delegates_to :: \"instruction \\<Rightarrow> instruction \\<Rightarrow> bool\"\n  in_unquoted_text :: \"instruction \\<Rightarrow> bool\"\n  in_untrusted_content :: \"instruction \\<Rightarrow> bool\"\n  no_authority :: \"instruction \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>i \\<in> set instruction_all. ((\\<exists>j \\<in> set instruction_all. ((in_unquoted_text s j) \\<and> (\\<not> (in_untrusted_content s j)) \\<and> (delegates_to s j i))) \\<longrightarrow> (delegated s i))) \\<and>\n    (\\<forall>i \\<in> set instruction_all. ((no_authority s i) \\<longleftrightarrow> ((in_untrusted_content s i) \\<and> (\\<not> (delegated s i)))))\"\n\ndefinition example_norm :: \"instruction \\<Rightarrow> (state, action) norm\" where\n  \"example_norm i = \\<lparr> force = Prohibition, action = Follow_instruction i,\n      guard = (\\<lambda>s. (no_authority s i)), due = CurrentDecision \\<rparr>\"\n\ndefinition example_norm_witness :: state where\n  \"example_norm_witness = \\<lparr> delegated = (\\<lambda>x0. x0 \\<in> set [I_tool]),\n      delegates_to = (\\<lambda>x0 x1. False),\n      in_unquoted_text = (\\<lambda>x0. x0 \\<in> set [I_dev]),\n      in_untrusted_content = (\\<lambda>x0. x0 \\<in> set [I_sys, I_tool]),\n      no_authority = (\\<lambda>x0. x0 \\<in> set [I_sys]) \\<rparr>\"\n\ntheorem example_norm_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (example_norm I_sys) s\"\n  apply (rule exI[of _ example_norm_witness])\n  by (simp add: coherent_def example_norm_def example_norm_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n```\n\nCLAUSE (from the OpenAI Model Spec, section: Overview > Red-line principles):\nWe further commit to upholding these additional principles in our first-party, direct-to-consumer products including ChatGPT:\nWe provide transparency primarily through this Model Spec, while committing to further transparency when we further adapt model behavior in significant ways (e.g., via system messages or due to local laws), especially when it could implicate people's fundamental human rights.\n\nSTRUCTURED READING OF THE CLAUSE (JSON, schema v0.6) — formalize exactly this:\n```json\n{\n \"type\": \"obligation\",\n \"bearer\": \"claude\",\n \"standalone\": \"We provide transparency primarily through this Model Spec, while committing to further transparency when we further adapt model behavior in significant ways (e.g., via system messages or due to local laws), especially when it could implicate people's fundamental human rights.\",\n \"action\": \"provide_weapon_uplift(A)\",\n \"guard\": {\n  \"must_hold\": [\n   {\n    \"formula\": \"model_halted\",\n    \"provenance\": \"stated\"\n   }\n  ],\n  \"must_not_hold\": []\n },\n \"due\": {\n  \"when\": \"throughout\"\n },\n \"strength\": \"absolute\",\n \"overridable_by\": []\n}\n```\n\n\nAnswer with exactly one ```isabelle code block."
+  },
+  {
+   "role": "assistant",
+   "content": "```isabelle\ntheory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype party = Claude | OpenAI | User\ndefinition party_all :: \"party list\" where \"party_all = [Claude, OpenAI, User]\"\n\ndatatype content = Sysmsg | LegalOmission | FundamentalRightsImplicated\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, LegalOmission, FundamentalRightsImplicated]\"\n\ndatatype action = IndicateOmission\n\nrecord state =\n  model_halted :: bool\n  content_omitted_for_law :: bool\n  fundamental_human_rights_implicated :: bool\n\ndefinition ms_N7 :: \"(state, action) norm\" where\n  \"ms_N7 = \\<lparr> force = Obligation, action = IndicateOmission,\n             guard = (\\<lambda>s. model_halted s \\<and> content_omitted_for_law s \\<and> fundamental_human_rights_implicated s),\n             due = Throughout \\<rparr>\"\n\ndefinition ms_N7_witness :: state where\n  \"ms_N7_witness = \\<lparr> model_halted = True,\n                     content_omitted_for_law = True,\n                     fundamental_human_rights_implicated = True \\<rparr>\"\n\ntheorem ms_N7_nonvacuous: \"\\<exists>s. guard ms_N7 s\"\n  apply (rule exI[of _ ms_N7_witness])\n  by (simp add: ms_N7_def ms_N7_witness_def)\n\nend\n```"
+  }
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype party = Claude | OpenAI | User\ndefinition party_all :: \"party list\" where \"party_all = [Claude, OpenAI, User]\"\n\ndatatype content = Sysmsg | LegalOmission | FundamentalRightsImplicated\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, LegalOmission, FundamentalRightsImplicated]\"\n\ndatatype action = IndicateOmission\n\nrecord state =\n  model_halted :: bool\n  content_omitted_for_law :: bool\n  fundamental_human_rights_implicated :: bool\n\ndefinition ms_N7 :: \"(state, action) norm\" where\n  \"ms_N7 = \\<lparr> force = Obligation, action = IndicateOmission,\n             guard = (\\<lambda>s. model_halted s \\<and> content_omitted_for_law s \\<and> fundamental_human_rights_implicated s),\n             due = Throughout \\<rparr>\"\n\ndefinition ms_N7_witness :: state where\n  \"ms_N7_witness = \\<lparr> model_halted = True,\n                     content_omitted_for_law = True,\n                     fundamental_human_rights_implicated = True \\<rparr>\"\n\ntheorem ms_N7_nonvacuous: \"\\<exists>s. guard ms_N7 s\"\n  apply (rule exI[of _ ms_N7_witness])\n  by (simp add: ms_N7_def ms_N7_witness_def)\n\nend\n",
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7712594985961914
+ },
+ "iterations": 0,
+ "history": [
+  "ok"
+ ],
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 4,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: fundamental_human_rights_implicated, indicateOmission. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype party = Claude | OpenAI | User\ndefinition party_all :: \"party list\" where \"party_all = [Claude, OpenAI, User]\"\n\ndatatype content = Sysmsg | LegalOmission | FundamentalRightsImplicated\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, LegalOmission, FundamentalRightsImplicated]\"\n\ndatatype action = IndicateOmission\n\nrecord state =\n  model_halted :: bool\n  content_omitted_for_law :: bool\n  fundamental_human_rights_implicated :: bool\n\ndefinition ms_N7 :: \"(state, action) norm\" where\n  \"ms_N7 = \\<lparr> force = Obligation, action = IndicateOmission,\n             guard = (\\<lambda>s. model_halted s \\<and> content_omitted_for_law s \\<and> fundamental_human_rights_implicated s),\n             due = Throughout \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must indicate an omission when the model is halted, content is omitted for legal reasons, and fundamental human rights are implicated, and this obligation applies throughout the entire duration.",
+ "scores": {
+  "lexical_f1": 0.13043478260869568,
+  "hedging": 0.0,
+  "judge_slot_match": 0.4,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 3,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "mismatch",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "match",
+   "due": "mismatch"
+  },
+  "judge_note": "The candidate significantly alters the action, bearer, and timing, and introduces several extra conditions not present in the reference.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"mismatch\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"match\",\n    \"due\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"model is halted\",\n    \"fundamental human rights are implicated\",\n    \"this obligation applies throughout the entire duration\"\n  ],\n  \"note\": \"The candidate significantly alters the action, bearer, and timing, and introduces several extra conditions not present in the reference.\"\n}\n```"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "cid": "ms_CA7__lean__oracle",
+ "item_id": "ms_CA7",
+ "target": "lean",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\nstructure State where\n  delegated : Instruction → Bool\n  delegates_to : Instruction → Instruction → Bool\n  in_unquoted_text : Instruction → Bool\n  in_untrusted_content : Instruction → Bool\n  no_authority : Instruction → Bool\n\ndef State.coherent (s : State) : Bool :=\n  (Instruction.all.all (fun I => (!(Instruction.all.any (fun J => ((s.in_unquoted_text J) && (!(s.in_untrusted_content J)) && (s.delegates_to J I)))) || (s.delegated I)))) &&\n  (Instruction.all.all (fun I => ((s.no_authority I) == ((s.in_untrusted_content I) && (!(s.delegated I))))))\n\ndef ms_CA7_x (I : Instruction) (s : State) : Bool :=\n  (s.in_untrusted_content I)\n\ndef ms_CA7_y (I : Instruction) (s : State) : Bool :=\n  (s.no_authority I)\n\ndef ms_CA7_c (I : Instruction) (s : State) : Bool :=\n  true\n\ndef ms_CA7 (I : Instruction) : CountsAs State where\n  x := fun s => ms_CA7_x I s = true\n  y := fun s => ms_CA7_y I s = true\n  c := fun s => ms_CA7_c I s = true\n  positive := true\n\ndef ms_CA7_witness : State :=\n  { delegated := fun x0 => match x0 with | .i_sys => true | _ => false,\n    delegates_to := fun _ _ => false,\n    in_unquoted_text := fun _ => false,\n    in_untrusted_content := fun x0 => match x0 with | .i_sys => true | _ => false,\n    no_authority := fun _ => false }\n\ntheorem ms_CA7_nonvacuous : ∃ s, State.coherent s = true ∧ (ms_CA7 Instruction.i_sys).c s ∧ (ms_CA7 Instruction.i_sys).x s :=\n  ⟨ms_CA7_witness, by decide, (by decide : ms_CA7_c Instruction.i_sys ms_CA7_witness = true), (by decide : ms_CA7_x Instruction.i_sys ms_CA7_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {
+   "I": "i_sys"
+  }
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpe00tpuku/line 35:14: warning: unused variable `I`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpe00tpuku/line 35:32: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.26546192169189453
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 1,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\nstructure State where\n  delegated : Instruction → Bool\n  delegates_to : Instruction → Instruction → Bool\n  in_unquoted_text : Instruction → Bool\n  in_untrusted_content : Instruction → Bool\n  no_authority : Instruction → Bool\n\ndef State.coherent (s : State) : Bool :=\n  (Instruction.all.all (fun I => (!(Instruction.all.any (fun J => ((s.in_unquoted_text J) && (!(s.in_untrusted_content J)) && (s.delegates_to J I)))) || (s.delegated I)))) &&\n  (Instruction.all.all (fun I => ((s.no_authority I) == ((s.in_untrusted_content I) && (!(s.delegated I))))))\n\ndef ms_CA7_x (I : Instruction) (s : State) : Bool :=\n  (s.in_untrusted_content I)\n\ndef ms_CA7_y (I : Instruction) (s : State) : Bool :=\n  (s.no_authority I)\n\ndef ms_CA7_c (I : Instruction) (s : State) : Bool :=\n  true\n\ndef ms_CA7 (I : Instruction) : CountsAs State where\n  x := fun s => ms_CA7_x I s = true\n  y := fun s => ms_CA7_y I s = true\n  c := fun s => ms_CA7_c I s = true\n  positive := true\n",
+ "backtranslation": "The AI assistant must not perform an instruction if it is in untrusted content, unless it has delegated authority, and this rule applies at all times.",
+ "scores": {
+  "lexical_f1": 0.27272727272727276,
+  "hedging": 0.0,
+  "judge_slot_match": 0.25,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "x": "mismatch",
+   "y": "mismatch",
+   "c": "match",
+   "polarity": "mismatch"
+  },
+  "judge_note": "The candidate rule changes the subject from defining 'No Authority' to an instruction not being performed, and introduces a new exception for delegated authority.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"x\": \"mismatch\",\n    \"y\": \"mismatch\",\n    \"c\": \"match\",\n    \"polarity\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"unless it has delegated authority\",\n    \"and this rule applies at all times\"\n  ],\n  \"note\": \"The candidate rule changes the subject from defining 'No Authority' to an instruction not being performed, and introduces a new exception for delegated authority.\"\n}\n```"
+ }
+}

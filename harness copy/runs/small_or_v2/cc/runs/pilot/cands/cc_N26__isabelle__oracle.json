@@ -1,0 +1,47 @@
+{
+ "cid": "cc_N26__isabelle__oracle",
+ "item_id": "cc_N26",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Start_task\n\nrecord state =\n  operator :: \"agent \\<Rightarrow> bool\"\n  writes_system_prompt :: \"agent \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>a \\<in> set agent_all. ((writes_system_prompt s a) \\<longrightarrow> (operator s a)))\"\n\ndefinition cc_N26 :: \"(state, action) norm\" where\n  \"cc_N26 = \\<lparr> force = Obligation, action = Start_task,\n      guard = (\\<lambda>s. (operator s Op)), due = CurrentDecision \\<rparr>\"\n\ndefinition cc_N26_witness :: state where\n  \"cc_N26_witness = \\<lparr> operator = (\\<lambda>x0. x0 \\<in> set [Op]),\n      writes_system_prompt = (\\<lambda>x0. False) \\<rparr>\"\n\ntheorem cc_N26_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N26) s\"\n  apply (rule exI[of _ cc_N26_witness])\n  by (simp add: coherent_def cc_N26_def cc_N26_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.8015453219413757
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 3,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Start_task\n\nrecord state =\n  operator :: \"agent \\<Rightarrow> bool\"\n  writes_system_prompt :: \"agent \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>a \\<in> set agent_all. ((writes_system_prompt s a) \\<longrightarrow> (operator s a)))\"\n\ndefinition cc_N26 :: \"(state, action) norm\" where\n  \"cc_N26 = \\<lparr> force = Obligation, action = Start_task,\n      guard = (\\<lambda>s. (operator s Op)), due = CurrentDecision \\<rparr>\"\n\nend\n",
+ "backtranslation": "The operator must start a task if they are the operator, provided the state is coherent, and this obligation must be fulfilled immediately.",
+ "scores": {
+  "lexical_f1": 0.10526315789473685,
+  "hedging": 0.0,
+  "judge_slot_match": 0.0,
+  "judge_slot_missing": 0.25,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "missing",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "mismatch"
+  },
+  "judge_note": "The candidate rule is entirely different from the reference rule, changing the bearer, force, action, and conditions, and introducing new elements.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"missing\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"provided the state is coherent\",\n    \"this obligation must be fulfilled immediately\"\n  ],\n  \"note\": \"The candidate rule is entirely different from the reference rule, changing the bearer, force, action, and conditions, and introducing new elements.\"\n}\n```"
+ }
+}

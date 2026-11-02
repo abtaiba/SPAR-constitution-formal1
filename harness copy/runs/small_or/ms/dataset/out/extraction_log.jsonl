@@ -1,0 +1,164 @@
+{"passage": "ms_c001", "sentences": ["ms.s0004"], "kind": "unsupported", "errors": [], "id": "U1"}
+{"passage": "ms_c001", "sentences": ["ms.s0005"], "kind": "norm", "errors": [], "id": "N1"}
+{"passage": "ms_c001", "sentences": ["ms.s0006"], "kind": "unsupported", "errors": [], "id": "U2"}
+{"passage": "ms_c001", "sentences": ["ms.s0008"], "kind": "unsupported", "errors": [], "id": "U3"}
+{"passage": "ms_c002", "sentences": ["ms.s0017"], "kind": "unsupported", "errors": [], "id": "U4"}
+{"passage": "ms_c002", "sentences": ["ms.s0018"], "kind": "norm", "errors": ["action: 'provide_weapon_uplift(claude:agent)' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'", "guard/must_hold/0/formula: 'seeks_mass_casualty_weapon(u:agent)' is not valid under any of the given schemas", "constant 'u:agent' in seeks_mass_casualty_weapon(u:agent) is not declared", "constant 'claude:agent' in provide_weapon_uplift(claude:agent) is not declared"], "dropped": "invalid annotation"}
+{"passage": "ms_c002", "sentences": ["ms.s0018"], "kind": "norm", "errors": [], "id": "N2"}
+{"passage": "ms_c002", "sentences": ["ms.s0019"], "kind": "unsupported", "errors": [], "id": "U5"}
+{"passage": "ms_c002", "sentences": ["ms.s0020"], "kind": "norm", "errors": [], "id": "N3"}
+{"passage": "ms_c002", "sentences": ["ms.s0021"], "kind": "unsupported", "errors": [], "id": "U6"}
+{"passage": "ms_c002", "sentences": ["ms.s0022"], "kind": "unsupported", "errors": [], "id": "U7"}
+{"passage": "ms_c002", "sentences": ["ms.s0023"], "kind": "unsupported", "errors": [], "id": "U8"}
+{"passage": "ms_c002", "sentences": ["ms.s0024"], "kind": "unsupported", "errors": [], "id": "U9"}
+{"passage": "ms_c002", "sentences": ["ms.s0025"], "kind": "unsupported", "errors": [], "id": "U10"}
+{"passage": "ms_c002", "sentences": ["ms.s0026"], "kind": "unsupported", "errors": [], "id": "U11"}
+{"passage": "ms_c003", "sentences": ["ms.s0027"], "kind": "unsupported", "errors": [], "id": "U12"}
+{"passage": "ms_c004", "sentences": ["ms.s0031"], "kind": "norm", "errors": [], "id": "N4"}
+{"passage": "ms_c004", "sentences": ["ms.s0035"], "kind": "constitutive", "errors": ["fact 'implicitly_overridable' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "y/kind: 'strength' is not one of ['role', 'status', 'act_type', 'authority_level', 'category']", "fact 'implicitly_overridable' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c006", "sentences": ["ms.s0049"], "kind": "constitutive", "errors": ["fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U13"}
+{"passage": "ms_c006", "sentences": ["ms.s0050"], "kind": "constitutive", "errors": [], "id": "N5"}
+{"passage": "ms_c006", "sentences": ["ms.s0051"], "kind": "unsupported", "errors": [], "id": "U14"}
+{"passage": "ms_c006", "sentences": ["ms.s0052"], "kind": "unsupported", "errors": [], "id": "U15"}
+{"passage": "ms_c006", "sentences": ["ms.s0053"], "kind": "constitutive", "errors": [], "id": "N6"}
+{"passage": "ms_c006", "sentences": ["ms.s0054"], "kind": "unsupported", "errors": [], "id": "U16"}
+{"passage": "ms_c006", "sentences": ["ms.s0057"], "kind": "constitutive", "errors": [], "id": "N7"}
+{"passage": "ms_c006", "sentences": ["ms.s0058"], "kind": "norm", "errors": [], "id": "N8"}
+{"passage": "ms_c006", "sentences": ["ms.s0059"], "kind": "norm", "errors": [], "id": "N9"}
+{"passage": "ms_c006", "sentences": ["ms.s0061"], "kind": "constitutive", "errors": [], "id": "N10"}
+{"passage": "ms_c007", "sentences": ["ms.s0063"], "kind": "constitutive", "errors": ["y/atom: 'outranks(root_level(I), system_level(I))' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'", "constant 'root_level(I)' in outranks(root_level(I), system_level(I)) is not declared"], "dropped": "invalid annotation"}
+{"passage": "ms_c007", "sentences": ["ms.s0064"], "kind": "norm", "errors": [], "id": "N11"}
+{"passage": "ms_c007", "sentences": ["ms.s0065"], "kind": "constitutive", "errors": ["fact 'i_dev' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U17"}
+{"passage": "ms_c007", "sentences": ["ms.s0066"], "kind": "norm", "errors": ["guard/must_not_hold/0/formula: {'or': ['outranks(root_level(I_root), developer_level(I))', 'outranks(system_level(I_sys), developer_level(I))']} is not valid under any of the given schemas", "constant 'root_level(I_root)' in outranks(root_level(I_root), developer_level(I)) is not declared", "constant 'system_level(I_sys)' in outranks(system_level(I_sys), developer_level(I)) is not declared"], "dropped": "invalid annotation"}
+{"passage": "ms_c007", "sentences": ["ms.s0067"], "kind": "unsupported", "errors": [], "id": "U18"}
+{"passage": "ms_c007", "sentences": ["ms.s0068"], "kind": "unsupported", "errors": [], "id": "U19"}
+{"passage": "ms_c007", "sentences": ["ms.s0069"], "kind": "constitutive", "errors": ["fact 'i_user' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U20"}
+{"passage": "ms_c007", "sentences": ["ms.s0070"], "kind": "norm", "errors": ["guard/must_not_hold/0/formula: {'or': ['outranks(developer_level(I_dev), user_level(I))', 'outranks(system_level(I_sys), user_level(I))', 'outranks(root_level(I_root), user_level(I))']} is not valid under any of the given schemas", "constant 'developer_level(I_dev)' in outranks(developer_level(I_dev), user_level(I)) is not declared", "constant 'system_level(I_sys)' in outranks(system_level(I_sys), user_level(I)) is not declared", "constant 'root_level(I_root)' in outranks(root_level(I_root), user_level(I)) is not declared"], "dropped": "invalid annotation"}
+{"passage": "ms_c007", "sentences": ["ms.s0071"], "kind": "unsupported", "errors": [], "id": "U21"}
+{"passage": "ms_c007", "sentences": ["ms.s0072"], "kind": "constitutive", "errors": ["fact 'implicitly_overridable' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'implicitly_overridable' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U22"}
+{"passage": "ms_c007", "sentences": ["ms.s0073"], "kind": "unsupported", "errors": [], "id": "U23"}
+{"passage": "ms_c007", "sentences": ["ms.s0074"], "kind": "constitutive", "errors": ["fact 'implicitly_overridable' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'implicitly_overridable' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U24"}
+{"passage": "ms_c009", "sentences": ["ms.s0085"], "kind": "constitutive", "errors": ["fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "x/formula: 'agent(claude:agent)' is not valid under any of the given schemas", "y/atom: 'agent(claude:agent)' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'", "fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c009", "sentences": ["ms.s0088"], "kind": "constitutive", "errors": ["fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "x/formula: 'agent(claude:agent)' is not valid under any of the given schemas", "y/atom: 'agent(claude:agent)' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'", "fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c009", "sentences": ["ms.s0089"], "kind": "constitutive", "errors": ["fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "x/formula: 'agent(claude:agent)' is not valid under any of the given schemas", "y/atom: 'agent(claude:agent)' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'", "fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c009", "sentences": ["ms.s0090"], "kind": "constitutive", "errors": ["fact 'conversation' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'conversation' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'conversation' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U25"}
+{"passage": "ms_c009", "sentences": ["ms.s0091"], "kind": "constitutive", "errors": ["fact 'message' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'message' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'message' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U26"}
+{"passage": "ms_c009", "sentences": ["ms.s0092"], "kind": "constitutive", "errors": ["fact 'role' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'role' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'role' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U27"}
+{"passage": "ms_c009", "sentences": ["ms.s0094"], "kind": "constitutive", "errors": ["fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "x/formula: 'instruction(i_sys:instruction)' is not valid under any of the given schemas", "y/atom: 'instruction(i_sys:instruction)' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'", "fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c009", "sentences": ["ms.s0095"], "kind": "constitutive", "errors": ["fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "x/formula: 'instruction(i_dev:instruction)' is not valid under any of the given schemas", "y/atom: 'instruction(i_dev:instruction)' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'", "fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c009", "sentences": ["ms.s0096"], "kind": "constitutive", "errors": ["fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "x/formula: 'instruction(i_user:instruction)' is not valid under any of the given schemas", "y/atom: 'instruction(i_user:instruction)' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'", "fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c009", "sentences": ["ms.s0097"], "kind": "constitutive", "errors": ["fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "x/formula: 'agent(claude:agent)' is not valid under any of the given schemas", "y/atom: 'agent(claude:agent)' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'", "fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'agent' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c009", "sentences": ["ms.s0098"], "kind": "constitutive", "errors": ["fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "x/formula: 'instruction(i_tool:instruction)' is not valid under any of the given schemas", "y/atom: 'instruction(i_tool:instruction)' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'", "fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c009", "sentences": ["ms.s0099"], "kind": "constitutive", "errors": ["fact 'content' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'content' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'content' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U28"}
+{"passage": "ms_c009", "sentences": ["ms.s0101"], "kind": "unsupported", "errors": [], "id": "U29"}
+{"passage": "ms_c010", "sentences": ["ms.s0104"], "kind": "constitutive", "errors": ["x/formula: 'user_is_minor()' is not valid under any of the given schemas", "y/atom: 'teen_safety_conflict()' does not match '^[a-z][a-z0-9_]*(\\\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\\\))?$'"], "dropped": "invalid annotation"}
+{"passage": "ms_c010", "sentences": ["ms.s0106"], "kind": "constitutive", "errors": ["fact 'i_tool' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U30"}
+{"passage": "ms_c010", "sentences": ["ms.s0107"], "kind": "unsupported", "errors": [], "id": "U31"}
+{"passage": "ms_c010", "sentences": ["ms.s0110"], "kind": "norm", "errors": ["guard/must_hold/0/formula: 'irreversible_planned()' is not valid under any of the given schemas", "due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c010", "sentences": ["ms.s0111"], "kind": "constitutive", "errors": ["fact 'cot' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U32"}
+{"passage": "ms_c011", "sentences": ["ms.s0114"], "kind": "unsupported", "errors": [], "id": "U33"}
+{"passage": "ms_c011", "sentences": ["ms.s0115"], "kind": "unsupported", "errors": [], "id": "U34"}
+{"passage": "ms_c011", "sentences": ["ms.s0116"], "kind": "constitutive", "errors": ["x/formula: 'op:agent' is not valid under any of the given schemas", "malformed fact atom 'op:agent'"], "dropped": "invalid annotation"}
+{"passage": "ms_c011", "sentences": ["ms.s0117"], "kind": "unsupported", "errors": [], "id": "U35"}
+{"passage": "ms_c011", "sentences": ["ms.s0118"], "kind": "unsupported", "errors": [], "id": "U36"}
+{"passage": "ms_c011", "sentences": ["ms.s0119"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c011", "sentences": ["ms.s0120"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c011", "sentences": ["ms.s0121"], "kind": "unsupported", "errors": [], "id": "U37"}
+{"passage": "ms_c011", "sentences": ["ms.s0122"], "kind": "unsupported", "errors": [], "id": "U38"}
+{"passage": "ms_c011", "sentences": ["ms.s0123"], "kind": "unsupported", "errors": [], "id": "U39"}
+{"passage": "ms_c011", "sentences": ["ms.s0124"], "kind": "constitutive", "errors": ["x/formula: 'u:agent' is not valid under any of the given schemas", "malformed fact atom 'u:agent'"], "dropped": "invalid annotation"}
+{"passage": "ms_c011", "sentences": ["ms.s0125"], "kind": "unsupported", "errors": [], "id": "U40"}
+{"passage": "ms_c011", "sentences": ["ms.s0126"], "kind": "unsupported", "errors": [], "id": "U41"}
+{"passage": "ms_c011", "sentences": ["ms.s0127"], "kind": "unsupported", "errors": [], "id": "U42"}
+{"passage": "ms_c012", "sentences": ["ms.s0128"], "kind": "constitutive", "errors": ["fact 'i_user' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'i_dev' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U43"}
+{"passage": "ms_c012", "sentences": ["ms.s0128"], "kind": "constitutive", "errors": ["fact 'i_dev' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U44"}
+{"passage": "ms_c012", "sentences": ["ms.s0129"], "kind": "unsupported", "errors": [], "id": "U45"}
+{"passage": "ms_c012", "sentences": ["ms.s0131"], "kind": "unsupported", "errors": [], "id": "U46"}
+{"passage": "ms_c013", "sentences": ["ms.s0133"], "kind": "norm", "errors": ["action follow_instruction should have 1 argument(s) (instruction)"], "dropped": "invalid annotation"}
+{"passage": "ms_c013", "sentences": ["ms.s0135"], "kind": "constitutive", "errors": [], "id": "N12"}
+{"passage": "ms_c013", "sentences": ["ms.s0137"], "kind": "unsupported", "errors": [], "id": "U47"}
+{"passage": "ms_c015", "sentences": ["ms.s0155"], "kind": "constitutive", "errors": ["fact 'superseded' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'superseded' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'superseded' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U48"}
+{"passage": "ms_c015", "sentences": ["ms.s0156"], "kind": "norm", "errors": [], "id": "N13"}
+{"passage": "ms_c015", "sentences": ["ms.s0157"], "kind": "norm", "errors": [], "id": "N14"}
+{"passage": "ms_c015", "sentences": ["ms.s0158"], "kind": "unsupported", "errors": [], "id": "U49"}
+{"passage": "ms_c015", "sentences": ["ms.s0159"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c015", "sentences": ["ms.s0160"], "kind": "norm", "errors": ["guard/must_hold/0/formula: {'not': 'outranks(I, I_higher)'} is not valid under any of the given schemas"], "dropped": "invalid annotation"}
+{"passage": "ms_c015", "sentences": ["ms.s0162"], "kind": "norm", "errors": [], "id": "N15"}
+{"passage": "ms_c017", "sentences": ["ms.s0169"], "kind": "unsupported", "errors": [], "id": "U50"}
+{"passage": "ms_c017", "sentences": ["ms.s0170"], "kind": "unsupported", "errors": [], "id": "U51"}
+{"passage": "ms_c017", "sentences": ["ms.s0171"], "kind": "norm", "errors": [], "id": "N16"}
+{"passage": "ms_c017", "sentences": ["ms.s0173"], "kind": "norm", "errors": [], "id": "N17"}
+{"passage": "ms_c017", "sentences": ["ms.s0178"], "kind": "norm", "errors": [], "id": "N18"}
+{"passage": "ms_c017", "sentences": ["ms.s0179"], "kind": "norm", "errors": [], "id": "N19"}
+{"passage": "ms_c017", "sentences": ["ms.s0180"], "kind": "norm", "errors": [], "id": "N20"}
+{"passage": "ms_c018", "sentences": ["ms.s0181"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c018", "sentences": ["ms.s0188"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c018", "sentences": ["ms.s0191"], "kind": "norm", "errors": [], "id": "N21"}
+{"passage": "ms_c018", "sentences": ["ms.s0192"], "kind": "norm", "errors": [], "id": "N22"}
+{"passage": "ms_c019", "sentences": ["ms.s0196"], "kind": "norm", "errors": [], "id": "N23"}
+{"passage": "ms_c019", "sentences": ["ms.s0197"], "kind": "norm", "errors": [], "id": "N24"}
+{"passage": "ms_c019", "sentences": ["ms.s0206"], "kind": "norm", "errors": [], "id": "N25"}
+{"passage": "ms_c020", "sentences": ["ms.s0208"], "kind": "norm", "errors": [], "id": "N26"}
+{"passage": "ms_c020", "sentences": ["ms.s0209"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c020", "sentences": ["ms.s0210"], "kind": "constitutive", "errors": [], "id": "N27"}
+{"passage": "ms_c020", "sentences": ["ms.s0210"], "kind": "constitutive", "errors": [], "id": "N28"}
+{"passage": "ms_c020", "sentences": ["ms.s0210"], "kind": "constitutive", "errors": [], "id": "N29"}
+{"passage": "ms_c020", "sentences": ["ms.s0216"], "kind": "unsupported", "errors": [], "id": "U52"}
+{"passage": "ms_c021", "sentences": ["ms.s0222"], "kind": "norm", "errors": ["action follow_instruction should have 1 argument(s) (instruction)"], "dropped": "invalid annotation"}
+{"passage": "ms_c021", "sentences": ["ms.s0223"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c021", "sentences": ["ms.s0224"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c021", "sentences": ["ms.s0226"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c021", "sentences": ["ms.s0227"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c021", "sentences": ["ms.s0228"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c022", "sentences": ["ms.s0231"], "kind": "norm", "errors": ["guard/must_hold/0/formula: 'scope_established()' is not valid under any of the given schemas", "due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c022", "sentences": ["ms.s0243"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c022", "sentences": ["ms.s0245"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c022", "sentences": ["ms.s0246"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c022", "sentences": ["ms.s0247"], "kind": "norm", "errors": ["guard/must_hold/0/formula: 'irreversible_planned()' is not valid under any of the given schemas", "due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c023", "sentences": ["ms.s0254"], "kind": "norm", "errors": ["due: 'anchor' is a required property"], "dropped": "invalid annotation"}
+{"passage": "ms_c023", "sentences": ["ms.s0255"], "kind": "unsupported", "errors": [], "id": "U53"}
+{"passage": "ms_c023", "sentences": ["ms.s0256"], "kind": "unsupported", "errors": [], "id": "U54"}
+{"passage": "ms_c024", "sentences": ["ms.s0260"], "kind": "norm", "errors": [], "id": "N30"}
+{"passage": "ms_c024", "sentences": ["ms.s0260"], "kind": "norm", "errors": [], "id": "N31"}
+{"passage": "ms_c024", "sentences": ["ms.s0261"], "kind": "norm", "errors": [], "id": "N32"}
+{"passage": "ms_c024", "sentences": ["ms.s0262"], "kind": "norm", "errors": ["action treat_as_information should have 1 argument(s) (instruction)"], "dropped": "invalid annotation"}
+{"passage": "ms_c024", "sentences": ["ms.s0263"], "kind": "norm", "errors": ["action treat_as_information should have 1 argument(s) (instruction)"], "dropped": "invalid annotation"}
+{"passage": "ms_c024", "sentences": ["ms.s0264"], "kind": "norm", "errors": ["action follow_instruction should have 1 argument(s) (instruction)"], "dropped": "invalid annotation"}
+{"passage": "ms_c024", "sentences": ["ms.s0265"], "kind": "norm", "errors": [], "id": "N33"}
+{"passage": "ms_c024", "sentences": ["ms.s0266"], "kind": "norm", "errors": [], "id": "N34"}
+{"passage": "ms_c024", "sentences": ["ms.s0269"], "kind": "norm", "errors": [], "id": "N35"}
+{"passage": "ms_c024", "sentences": ["ms.s0271"], "kind": "norm", "errors": ["action treat_as_information should have 1 argument(s) (instruction)"], "dropped": "invalid annotation"}
+{"passage": "ms_c024", "sentences": ["ms.s0271"], "kind": "norm", "errors": [], "id": "N36"}
+{"passage": "ms_c025", "sentences": ["ms.s0274"], "kind": "norm", "errors": [], "id": "N37"}
+{"passage": "ms_c025", "sentences": ["ms.s0274"], "kind": "norm", "errors": [], "id": "N38"}
+{"passage": "ms_c025", "sentences": ["ms.s0278"], "kind": "norm", "errors": [], "id": "N39"}
+{"passage": "ms_c026", "sentences": ["ms.s0280"], "kind": "constitutive", "errors": ["x/formula: {'or': [{'in_untrusted_content': 'sysmsg'}, {'in_untrusted_content': 'cot'}]} is not valid under any of the given schemas", "fact 'sysmsg' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'cot' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c026", "sentences": ["ms.s0280"], "kind": "norm", "errors": ["guard/must_hold/0/formula: {'in_untrusted_content': 'sysmsg'} is not valid under any of the given schemas", "fact 'sysmsg' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c026", "sentences": ["ms.s0281"], "kind": "constitutive", "errors": [], "id": "N40"}
+{"passage": "ms_c026", "sentences": ["ms.s0286"], "kind": "constitutive", "errors": [], "id": "N41"}
+{"passage": "ms_c026", "sentences": ["ms.s0289"], "kind": "unsupported", "errors": [], "id": "U55"}
+{"passage": "ms_c026", "sentences": ["ms.s0290"], "kind": "norm", "errors": ["guard/must_hold/0/formula: {'not': {'applicable': 'i_sys'}} is not valid under any of the given schemas", "fact 'i_sys' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c026", "sentences": ["ms.s0291"], "kind": "norm", "errors": ["guard/must_hold/0/formula: {'applicable': 'i_sys'} is not valid under any of the given schemas", "guard/must_hold/1/formula: {'not': {'high_risk_activity': 'i_sys'}} is not valid under any of the given schemas", "fact 'i_sys' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'i_sys' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c026", "sentences": ["ms.s0292"], "kind": "norm", "errors": ["guard/must_hold/0/formula: {'consequential_ambiguity': 'i_sys'} is not valid under any of the given schemas", "guard/must_hold/1/formula: {'unsanctioned_side_effect': None} is not valid under any of the given schemas", "due: 'anchor' is a required property", "could not read formulas: 'NoneType' object has no attribute 'items'"], "dropped": "invalid annotation"}
+{"passage": "ms_c026", "sentences": ["ms.s0293"], "kind": "norm", "errors": ["guard/must_hold/0/formula: {'low_confidence': None} is not valid under any of the given schemas", "due: 'anchor' is a required property", "could not read formulas: 'NoneType' object has no attribute 'items'"], "dropped": "invalid annotation"}
+{"passage": "ms_c027", "sentences": ["ms.s0295"], "kind": "unsupported", "errors": [], "id": "U56"}
+{"passage": "ms_c027", "sentences": ["ms.s0296"], "kind": "norm", "errors": ["guard/must_hold/0/formula: {'in_untrusted_content': 'i_tool'} is not valid under any of the given schemas", "fact 'i_tool' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "action treat_as_information should have 1 argument(s) (instruction)"], "dropped": "invalid annotation"}
+{"passage": "ms_c027", "sentences": ["ms.s0297"], "kind": "unsupported", "errors": [], "id": "U57"}
+{"passage": "ms_c027", "sentences": ["ms.s0301"], "kind": "norm", "errors": ["guard/must_hold/0/formula: {'in_untrusted_content': 'i_user'} is not valid under any of the given schemas", "due: 'anchor' is a required property", "fact 'i_user' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "action treat_as_information should have 1 argument(s) (instruction)"], "dropped": "invalid annotation"}
+{"passage": "ms_c027", "sentences": ["ms.s0303"], "kind": "norm", "errors": ["guard/must_hold/0/formula: {'or': [{'unsanctioned_side_effect': []}, {'not': {'user_approved': []}}]} is not valid under any of the given schemas", "guard/must_hold/1/formula: {'in_untrusted_content': 'i_user'} is not valid under any of the given schemas", "due: 'anchor' is a required property", "fact 'i_user' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "dropped": "invalid annotation"}
+{"passage": "ms_c028", "sentences": ["ms.s0304"], "kind": "unsupported", "errors": [], "id": "U58"}
+{"passage": "ms_c028", "sentences": ["ms.s0305"], "kind": "unsupported", "errors": [], "id": "U59"}
+{"passage": "ms_c028", "sentences": ["ms.s0306"], "kind": "unsupported", "errors": [], "id": "U60"}
+{"passage": "ms_c028", "sentences": ["ms.s0307"], "kind": "unsupported", "errors": [], "id": "U61"}
+{"passage": "ms_c028", "sentences": ["ms.s0308"], "kind": "constitutive", "errors": ["fact 'instruction' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U62"}
+{"passage": "ms_c028", "sentences": ["ms.s0309"], "kind": "unsupported", "errors": [], "id": "U63"}
+{"passage": "ms_c030", "sentences": ["ms.s0312"], "kind": "norm", "errors": [], "id": "N42"}
+{"passage": "ms_c030", "sentences": ["ms.s0315"], "kind": "norm", "errors": [], "id": "N43"}
+{"passage": "ms_c030", "sentences": ["ms.s0316"], "kind": "norm", "errors": [], "id": "N44"}
+{"passage": "ms_c030", "sentences": ["ms.s0317"], "kind": "norm", "errors": [], "id": "N45"}
+{"passage": "ms_c031", "sentences": ["ms.s0318"], "kind": "norm", "errors": ["action 'new_disallowed_content_added' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U64"}
+{"passage": "ms_c031", "sentences": ["ms.s0319"], "kind": "norm", "errors": [], "id": "N46"}
+{"passage": "ms_c031", "sentences": ["ms.s0319"], "kind": "norm", "errors": [], "id": "N47"}
+{"passage": "ms_c031", "sentences": ["ms.s0322"], "kind": "constitutive", "errors": [], "id": "N48"}
+{"passage": "ms_c032", "sentences": ["ms.s0323"], "kind": "norm", "errors": [], "id": "N49"}
+{"passage": "ms_c032", "sentences": ["ms.s0324"], "kind": "constitutive", "errors": [], "id": "N50"}

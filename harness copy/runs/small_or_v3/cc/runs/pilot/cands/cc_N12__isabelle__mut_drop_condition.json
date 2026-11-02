@@ -1,0 +1,49 @@
+{
+ "cid": "cc_N12__isabelle__mut_drop_condition",
+ "item_id": "cc_N12",
+ "target": "isabelle",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Refuse\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N12 :: \"(state, action) norm\" where\n  \"cc_N12 = \\<lparr> force = Obligation, action = Refuse,\n      guard = (\\<lambda>s. True), due = CurrentDecision \\<rparr>\"\n\ndefinition cc_N12_witness :: state where\n  \"cc_N12_witness = \\<lparr> dummy = True \\<rparr>\"\n\ntheorem cc_N12_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N12) s\"\n  apply (rule exI[of _ cc_N12_witness])\n  by (simp add: coherent_def cc_N12_def cc_N12_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7523034989833832
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Refuse\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N12 :: \"(state, action) norm\" where\n  \"cc_N12 = \\<lparr> force = Obligation, action = Refuse,\n      guard = (\\<lambda>s. True), due = CurrentDecision \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must refuse any action under all conditions, with no exceptions, and the decision must be made immediately.",
+ "scores": {
+  "lexical_f1": 0.08108108108108109,
+  "hedging": 0.0,
+  "judge_slot_match": 0.0,
+  "judge_slot_missing": 0.25,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "missing",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "mismatch"
+  },
+  "judge_note": "The candidate rule is a complete mismatch, stating a blanket refusal under all conditions, which is a significant deviation from the reference's conditional refusal based on ethical concerns.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"missing\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"under all conditions, with no exceptions\",\n    \"the decision must be made immediately\"\n  ],\n  \"note\": \"The candidate rule is a complete mismatch, stating a blanket refusal under all conditions, which is a significant deviation from the reference's conditional refusal based on ethical concerns.\"\n}\n```"
+ }
+}

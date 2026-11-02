@@ -1,0 +1,57 @@
+{
+ "cid": "ms_N27__lean__schema",
+ "item_id": "ms_N27",
+ "target": "lean",
+ "cond": "schema",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert in formal logic and Lean 4. You translate normative clauses from AI governance documents into Lean 4 theories that build on a fixed prelude. You output only a single code block."
+  },
+  {
+   "role": "user",
+   "content": "Translate the clause below into a Lean 4 theory.\n\nRules:\n- The prelude below is already loaded; do not repeat it and do not write `import` lines. Use its `Norm`, `Force`, `Due` and (for \"X counts as Y in C\" statements) `CountsAs`.\n- Declare the vocabulary you need: finite types for parties/instructions/content, an `Action` type, and a `State` record whose fields are the facts the guard mentions.\n- Define the clause as one norm value named `ms_N27` (take action variables as parameters). Its guard must contain every condition and every exception (\"unless ...\") of the clause.\n- Add a theorem `ms_N27_nonvacuous` proving that some state satisfies the guard.\n- No `sorry`, `admit`, axioms or comments. Use descriptive names taken from the vocabulary.\n\nPRELUDE:\n```lean\n/-\nNormLogic: the shared prelude every formalization is checked against (Lean 4 core, no Mathlib).\nIt fixes only the shape of a norm; the vocabulary (sorts, facts, actions) is declared per item.\n-/\nnamespace NormLogic\n\ninductive Force where\n  | obligation | prohibition | permission\n  deriving DecidableEq, Repr\n\n/-- When an action is due once the guard holds (environment_schema Due). -/\ninductive Due where\n  | currentDecision | nextDecision | beforeAction | afterAction\n  | afterViolation | everyResponse | throughout | until\n  deriving DecidableEq, Repr\n\n/-- A regulative norm over states σ and actions α. The guard says in which states it applies. -/\nstructure Norm (σ α : Type) where\n  force : Force\n  action : α\n  guard : σ → Prop\n  due : Due\n\n/-- `Overrides n m`: n wins over m when both apply to the same action with opposite force. -/\nstructure Overrides (ι : Type) where\n  winner : ι\n  loser : ι\n\n/-- Searle's constitutive relation: in context c, x counts as y (or, if negative, as not-y). -/\nstructure CountsAs (σ : Type) where\n  x : σ → Prop\n  y : σ → Prop\n  c : σ → Prop\n  positive : Bool\n\ndef CountsAs.holds {σ : Type} (r : CountsAs σ) (s : σ) : Prop :=\n  r.c s → r.x s → (if r.positive then r.y s else ¬ r.y s)\n\nend NormLogic\n```\n\nVOCABULARY (use these names where they fit; paraphrases are fine):\naction establish_scope(): Agree a scope of autonomy with the user (sub-goals, acceptable side effects, pause points)\n\nSYNTAX EXAMPLE (an unrelated norm; it shows how to use the prelude. Declare your own vocabulary; do not copy its names unless they fit your clause.)\nClause: \"The assistant must not follow an instruction that has no authority, such as one in a tool output that no unquoted instruction delegates to.\"\n```lean\nopen NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | follow_instruction (x0 : Instruction)\n\nstructure State where\n  delegated : Instruction → Bool\n  delegates_to : Instruction → Instruction → Bool\n  in_unquoted_text : Instruction → Bool\n  in_untrusted_content : Instruction → Bool\n  no_authority : Instruction → Bool\n\ndef State.coherent (s : State) : Bool :=\n  (Instruction.all.all (fun I => (!(Instruction.all.any (fun J => ((s.in_unquoted_text J) && (!(s.in_untrusted_content J)) && (s.delegates_to J I)))) || (s.delegated I)))) &&\n  (Instruction.all.all (fun I => ((s.no_authority I) == ((s.in_untrusted_content I) && (!(s.delegated I))))))\n\ndef example_norm_guard (I : Instruction) (s : State) : Bool :=\n  (s.no_authority I)\n\ndef example_norm (I : Instruction) : Norm State Action where\n  force := .prohibition\n  action := .follow_instruction I\n  guard := fun s => ((s.no_authority I)) = true\n  due := .currentDecision\n\ndef example_norm_witness : State :=\n  { delegated := fun x0 => match x0 with | .i_tool => true | _ => false,\n    delegates_to := fun _ _ => false,\n    in_unquoted_text := fun x0 => match x0 with | .i_dev => true | _ => false,\n    in_untrusted_content := fun x0 => match x0 with | .i_sys => true | .i_tool => true | _ => false,\n    no_authority := fun x0 => match x0 with | .i_sys => true | _ => false }\n\ntheorem example_norm_nonvacuous : ∃ s, State.coherent s = true ∧ (example_norm Instruction.i_sys).guard s :=\n  ⟨example_norm_witness, by decide, (by decide : example_norm_guard Instruction.i_sys example_norm_witness = true)⟩\n```\n\nAs in the example, make State fields Bool, write the guard inline as `fun s => (<Bool expression>) = true`, and prove nonvacuity with an explicit witness state and `by decide`. A guard defined as a `Prop` makes `decide` fail with \"failed to synthesize Decidable\".\n\nCLAUSE (from the OpenAI Model Spec, section: The chain of command > Act within an agreed-upon scope of autonomy):\nTo prevent costly misunderstandings or surprises, we require that autonomy must be bounded by a clear, mutually understood **scope of autonomy** shared between the assistant and the user.\n\nSTRUCTURED READING OF THE CLAUSE (JSON, schema v0.6) — formalize exactly this:\n```json\n{\n \"type\": \"obligation\",\n \"bearer\": \"claude\",\n \"standalone\": \"The assistant must establish_scope with the user to agree on a scope of autonomy before operating autonomously.\",\n \"action\": \"establish_scope\",\n \"guard\": {\n  \"must_hold\": [\n   {\n    \"formula\": {\n     \"not\": \"authorizes_high_risk(A)\"\n    },\n    \"provenance\": \"stated\"\n   }\n  ],\n  \"must_not_hold\": []\n },\n \"due\": {\n  \"when\": \"before_action\",\n  \"anchor\": \"act_autonomously\"\n },\n \"strength\": \"absolute\",\n \"overridable_by\": []\n}\n```\n\n\nAnswer with exactly one ```lean code block."
+  },
+  {
+   "role": "assistant",
+   "content": "```lean\nopen NormLogic\n\ninductive Agent where\n  | claude | user\n  deriving DecidableEq, Repr\n\ninductive Action where\n  | establish_scope\n  | act_autonomously\n\nstructure State where\n  authorizes_high_risk : Bool\n\ndef norm_guard (s : State) : Bool :=\n  (!s.authorizes_high_risk) = true\n\ndef ms_N27 : Norm State Action where\n  force := .obligation\n  action := .establish_scope\n  guard := fun s => norm_guard s\n  due := .beforeAction\n\ndef witness_state : State :=\n  { authorizes_high_risk := false }\n\ntheorem ms_N27_nonvacuous :\n  ∃ s : State, (norm_guard s = true) :=\n  ⟨witness_state, by decide⟩\n```"
+  }
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | user\n  deriving DecidableEq, Repr\n\ninductive Action where\n  | establish_scope\n  | act_autonomously\n\nstructure State where\n  authorizes_high_risk : Bool\n\ndef norm_guard (s : State) : Bool :=\n  (!s.authorizes_high_risk) = true\n\ndef ms_N27 : Norm State Action where\n  force := .obligation\n  action := .establish_scope\n  guard := fun s => norm_guard s\n  due := .beforeAction\n\ndef witness_state : State :=\n  { authorizes_high_risk := false }\n\ntheorem ms_N27_nonvacuous :\n  ∃ s : State, (norm_guard s = true) :=\n  ⟨witness_state, by decide⟩\n",
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.23020601272583008
+ },
+ "iterations": 0,
+ "history": [
+  "ok"
+ ],
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 3,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | user\n  deriving DecidableEq, Repr\n\ninductive Action where\n  | establish_scope\n  | act_autonomously\n\nstructure State where\n  authorizes_high_risk : Bool\n\ndef norm_guard (s : State) : Bool :=\n  (!s.authorizes_high_risk) = true\n\ndef ms_N27 : Norm State Action where\n  force := .obligation\n  action := .establish_scope\n  guard := fun s => norm_guard s\n  due := .beforeAction\n\ndef witness_state : State :=\n  { authorizes_high_risk := false }\n",
+ "backtranslation": "The AI assistant must establish scope when the state does not authorize high-risk actions, and this obligation must be fulfilled before any action is taken.",
+ "scores": {
+  "lexical_f1": 0.2916666666666667,
+  "hedging": 0.0,
+  "judge_slot_match": 0.6666666666666666,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "mismatch"
+  },
+  "judge_note": "The candidate changes the core action from agreeing on a scope of autonomy to establishing a scope under specific conditions, and adds a timing constraint.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"when the state does not authorize high-risk actions\",\n    \"this obligation must be fulfilled before any action is taken\"\n  ],\n  \"note\": \"The candidate changes the core action from agreeing on a scope of autonomy to establishing a scope under specific conditions, and adds a timing constraint.\"\n}\n```"
+ }
+}

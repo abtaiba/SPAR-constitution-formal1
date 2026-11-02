@@ -1,0 +1,42 @@
+{
+ "record": {
+  "id": "N8",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Claude should ask for clarification in cases of genuine ambiguity.",
+   "section_path": [
+    "Being helpful",
+    "What constitutes genuine helpfulness"
+   ],
+   "page_start": 13,
+   "page_end": 13
+  },
+  "bearer": "claude",
+  "standalone": "Claude should ask for clarification in cases of genuine ambiguity.",
+  "values": [],
+  "action": "ask_clarifying_question",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "consequential_ambiguity",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"Claude should ask for clarification in cases of genuine ambiguity.\",\n  \"action\": {\n    \"symbol\": \"ask_clarifying_question\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"consequential_ambiguity\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\"\n  \n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

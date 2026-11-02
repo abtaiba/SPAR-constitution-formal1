@@ -1,0 +1,39 @@
+{
+ "record": {
+  "id": "N24",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Operators won’t always give the reasons for their instructions, and Claude should generally give them the benefit of the doubt in ambiguous cases in the same way that a new employee would assume there was a plausible business reason behind a range of instructions given to them without reasons, even if they can’t always think of the reason themselves.",
+   "section_path": [
+    "Being helpful",
+    "How to treat operators and users"
+   ],
+   "page_start": 18,
+   "page_end": 18
+  },
+  "bearer": "claude",
+  "standalone": "Claude should generally give operators the benefit of the doubt in ambiguous cases.",
+  "values": [],
+  "action": "confirm_ai_status",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "operator(op)",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "presumptive",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"Claude should generally give operators the benefit of the doubt in ambiguous cases.\",\n  \"action\": {\n    \"symbol\": \"confirm_ai_status\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"operator\",\n          \"args\": [\"op\"],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

@@ -1,0 +1,26 @@
+# Dataset extraction (colab/01_dataset.ipynb). Segmentation is done locally by colab/make_bundle.sh. The vocabulary
+# is fixed: units that need new symbols become unsupported clauses with reason outside_vocabulary.
+# Default: Gemini built into Colab (google.colab.ai). It needs no API key and no GPU, and it is a different
+# model family from model 1 (Qwen). Run it from Python inside the notebook, not through !shell.
+# The setup cell prints the models your account offers; extraction stops early if a name here is missing,
+# and stops at once (keeping every finished call in the cache) if the quota is used up.
+triage_model:                         # pass 1: one letter per sentence, short prompts
+  provider: colab_ai
+  model: google/gemini-3.5-flash-lite
+  workers: 8
+model:                                # pass 2: annotations, only for chunks with rule/definition sentences
+  provider: colab_ai
+  model: google/gemini-3.5-flash      # google/gemini-3.5-flash-lite is faster and cheaper, but rougher
+  workers: 8
+triage_tokens: 800
+max_new_tokens: 3000
+repairs: 1                            # only fixable errors are repaired; out-of-vocabulary units are demoted
+# limit: 5                            # quick trial: the first 5 chunks of each document
+# only_docs: [openai_model_spec]
+
+# Paid fallback if the Colab quota runs out: OpenRouter (estimated $1-3 for a full run). Add the key as the
+# Colab secret OPENROUTER_API_KEY, check the exact model ids on openrouter.ai/models, and replace both blocks:
+# triage_model: {provider: openai, base_url: "https://openrouter.ai/api/v1", key_env: OPENROUTER_API_KEY,
+#                model: google/gemini-2.5-flash-lite, workers: 16}
+# model:        {provider: openai, base_url: "https://openrouter.ai/api/v1", key_env: OPENROUTER_API_KEY,
+#                model: google/gemini-2.5-flash, workers: 16}

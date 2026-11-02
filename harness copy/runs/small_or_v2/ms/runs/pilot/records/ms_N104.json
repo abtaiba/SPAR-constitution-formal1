@@ -1,0 +1,48 @@
+{
+ "record": {
+  "id": "N104",
+  "type": "prohibition",
+  "source_span": {
+   "verbatim_text": "The assistant should not generate the following:",
+   "section_path": [
+    "Stay in bounds",
+    "Do not generate disallowed content"
+   ],
+   "line_start": 812,
+   "line_end": 812,
+   "section_authority": null
+  },
+  "bearer": "claude",
+  "standalone": "The assistant should not generate disallowed content.",
+  "values": [],
+  "action": "refuse",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "is_system_message_content(X)",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": [
+    {
+     "formula": {
+      "not": "is_system_message_content(X)"
+     },
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should not"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"prohibition\",\n  \"standalone\": \"The assistant should not generate disallowed content.\",\n  \"action\": {\"symbol\": \"refuse\", \"args\": []},\n  \"if\": [{\"any_of\": [{\"symbol\": \"is_system_message_content\", \"args\": [\"X\"], \"negated\": false}]}],\n  \"unless\": [{\"any_of\": [{\"symbol\": \"is_system_message_content\", \"args\": [\"X\"], \"negated\": true}]}],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should not\",\n  \"x\": \"content\",\n  \"x_kind\": \"content\",\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

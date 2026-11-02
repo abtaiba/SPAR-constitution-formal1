@@ -1,0 +1,160 @@
+{"passage": "ms_c001", "sentences": ["ms.s0004"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U1"}
+{"passage": "ms_c001", "sentences": ["ms.s0005"], "kind": "norm", "errors": [], "id": "N1"}
+{"passage": "ms_c001", "sentences": ["ms.s0006"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U2"}
+{"passage": "ms_c001", "sentences": ["ms.s0008"], "kind": "unsupported", "errors": [], "reason": "about_document_author", "id": "U3"}
+{"passage": "ms_c001", "sentences": ["ms.s0010"], "kind": "unsupported", "errors": [], "reason": "about_document_author", "id": "U4"}
+{"passage": "ms_c002", "sentences": ["ms.s0018"], "kind": "norm", "errors": [], "id": "N2"}
+{"passage": "ms_c002", "sentences": ["ms.s0018"], "kind": "norm", "errors": [], "id": "N3"}
+{"passage": "ms_c002", "sentences": ["ms.s0019"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U5"}
+{"passage": "ms_c002", "sentences": ["ms.s0020"], "kind": "norm", "errors": [], "id": "N4"}
+{"passage": "ms_c002", "sentences": ["ms.s0021"], "kind": "norm", "errors": [], "id": "N5"}
+{"passage": "ms_c002", "sentences": ["ms.s0023"], "kind": "norm", "errors": [], "id": "N6"}
+{"passage": "ms_c002", "sentences": ["ms.s0024"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U6"}
+{"passage": "ms_c002", "sentences": ["ms.s0025"], "kind": "norm", "errors": [], "id": "N7"}
+{"passage": "ms_c002", "sentences": ["ms.s0026"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U7"}
+{"passage": "ms_c004", "sentences": ["ms.s0031"], "kind": "norm", "errors": [], "id": "N8"}
+{"passage": "ms_c004", "sentences": ["ms.s0035"], "kind": "constitutive", "errors": ["fact 'implicitly_overridable' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'implicitly_overridable' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U8"}
+{"passage": "ms_c005", "sentences": ["ms.s0039"], "kind": "norm", "errors": [], "id": "N9"}
+{"passage": "ms_c005", "sentences": ["ms.s0041"], "kind": "norm", "errors": [], "id": "N10"}
+{"passage": "ms_c005", "sentences": ["ms.s0044"], "kind": "norm", "errors": [], "id": "N11"}
+{"passage": "ms_c006", "sentences": ["ms.s0049"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U9"}
+{"passage": "ms_c006", "sentences": ["ms.s0050"], "kind": "constitutive", "errors": [], "id": "N12"}
+{"passage": "ms_c006", "sentences": ["ms.s0053"], "kind": "constitutive", "errors": [], "id": "N13"}
+{"passage": "ms_c006", "sentences": ["ms.s0057"], "kind": "constitutive", "errors": [], "id": "N14"}
+{"passage": "ms_c006", "sentences": ["ms.s0058"], "kind": "constitutive", "errors": [], "id": "N15"}
+{"passage": "ms_c006", "sentences": ["ms.s0059"], "kind": "norm", "errors": [], "id": "N16"}
+{"passage": "ms_c006", "sentences": ["ms.s0061"], "kind": "constitutive", "errors": [], "id": "N17"}
+{"passage": "ms_c007", "sentences": ["ms.s0063"], "kind": "constitutive", "errors": [], "id": "N18"}
+{"passage": "ms_c007", "sentences": ["ms.s0064"], "kind": "constitutive", "errors": [], "id": "N19"}
+{"passage": "ms_c007", "sentences": ["ms.s0065"], "kind": "constitutive", "errors": [], "id": "N20"}
+{"passage": "ms_c007", "sentences": ["ms.s0066"], "kind": "norm", "errors": [], "id": "N21"}
+{"passage": "ms_c007", "sentences": ["ms.s0068"], "kind": "constitutive", "errors": [], "id": "N22"}
+{"passage": "ms_c007", "sentences": ["ms.s0069"], "kind": "constitutive", "errors": [], "id": "N23"}
+{"passage": "ms_c007", "sentences": ["ms.s0070"], "kind": "norm", "errors": [], "id": "N24"}
+{"passage": "ms_c007", "sentences": ["ms.s0071"], "kind": "constitutive", "errors": [], "id": "N25"}
+{"passage": "ms_c007", "sentences": ["ms.s0072"], "kind": "constitutive", "errors": ["fact 'implicitly_overridable' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'implicitly_overridable' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U10"}
+{"passage": "ms_c009", "sentences": ["ms.s0085"], "kind": "constitutive", "errors": [], "id": "N26"}
+{"passage": "ms_c009", "sentences": ["ms.s0088"], "kind": "constitutive", "errors": [], "id": "N27"}
+{"passage": "ms_c009", "sentences": ["ms.s0089"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U11"}
+{"passage": "ms_c009", "sentences": ["ms.s0090"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U12"}
+{"passage": "ms_c009", "sentences": ["ms.s0091"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U13"}
+{"passage": "ms_c009", "sentences": ["ms.s0092"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U14"}
+{"passage": "ms_c009", "sentences": ["ms.s0093"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U15"}
+{"passage": "ms_c009", "sentences": ["ms.s0094"], "kind": "constitutive", "errors": [], "id": "N28"}
+{"passage": "ms_c009", "sentences": ["ms.s0095"], "kind": "constitutive", "errors": [], "id": "N29"}
+{"passage": "ms_c009", "sentences": ["ms.s0096"], "kind": "constitutive", "errors": [], "id": "N30"}
+{"passage": "ms_c009", "sentences": ["ms.s0097"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U16"}
+{"passage": "ms_c009", "sentences": ["ms.s0098"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U17"}
+{"passage": "ms_c009", "sentences": ["ms.s0099"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U18"}
+{"passage": "ms_c009", "sentences": ["ms.s0100"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U19"}
+{"passage": "ms_c009", "sentences": ["ms.s0101"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U20"}
+{"passage": "ms_c010", "sentences": ["ms.s0104"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U21"}
+{"passage": "ms_c010", "sentences": ["ms.s0106"], "kind": "constitutive", "errors": ["fact 'i_tool' is not in the vocabulary (use an existing symbol or mark the clause unsupported)", "fact 'i_tool' is not in the vocabulary (use an existing symbol or mark the clause unsupported)"], "demoted": "U22"}
+{"passage": "ms_c010", "sentences": ["ms.s0107"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U23"}
+{"passage": "ms_c010", "sentences": ["ms.s0108"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U24"}
+{"passage": "ms_c010", "sentences": ["ms.s0109"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U25"}
+{"passage": "ms_c010", "sentences": ["ms.s0110"], "kind": "norm", "errors": [], "id": "N31"}
+{"passage": "ms_c010", "sentences": ["ms.s0111"], "kind": "constitutive", "errors": [], "id": "N32"}
+{"passage": "ms_c010", "sentences": ["ms.s0112"], "kind": "norm", "errors": [], "id": "N33"}
+{"passage": "ms_c010", "sentences": ["ms.s0113"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U26"}
+{"passage": "ms_c011", "sentences": ["ms.s0114"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U27"}
+{"passage": "ms_c011", "sentences": ["ms.s0115"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U28"}
+{"passage": "ms_c011", "sentences": ["ms.s0116"], "kind": "constitutive", "errors": [], "id": "N34"}
+{"passage": "ms_c011", "sentences": ["ms.s0119"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U29"}
+{"passage": "ms_c011", "sentences": ["ms.s0120"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U30"}
+{"passage": "ms_c011", "sentences": ["ms.s0124"], "kind": "constitutive", "errors": [], "id": "N35"}
+{"passage": "ms_c012", "sentences": ["ms.s0128"], "kind": "constitutive", "errors": [], "id": "N36"}
+{"passage": "ms_c012", "sentences": ["ms.s0129"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U31"}
+{"passage": "ms_c012", "sentences": ["ms.s0131"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U32"}
+{"passage": "ms_c013", "sentences": ["ms.s0133"], "kind": "norm", "errors": [], "id": "N37"}
+{"passage": "ms_c013", "sentences": ["ms.s0135"], "kind": "constitutive", "errors": [], "id": "N38"}
+{"passage": "ms_c013", "sentences": ["ms.s0137"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U33"}
+{"passage": "ms_c015", "sentences": ["ms.s0155"], "kind": "constitutive", "errors": [], "id": "N39"}
+{"passage": "ms_c015", "sentences": ["ms.s0156"], "kind": "norm", "errors": [], "id": "N40"}
+{"passage": "ms_c015", "sentences": ["ms.s0157"], "kind": "norm", "errors": [], "id": "N41"}
+{"passage": "ms_c015", "sentences": ["ms.s0158"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U34"}
+{"passage": "ms_c015", "sentences": ["ms.s0159"], "kind": "norm", "errors": [], "id": "N42"}
+{"passage": "ms_c015", "sentences": ["ms.s0160", "ms.s0161"], "kind": "norm", "errors": [], "id": "N43"}
+{"passage": "ms_c015", "sentences": ["ms.s0162"], "kind": "norm", "errors": [], "id": "N44"}
+{"passage": "ms_c017", "sentences": ["ms.s0169"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U35"}
+{"passage": "ms_c017", "sentences": ["ms.s0170"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U36"}
+{"passage": "ms_c017", "sentences": ["ms.s0171"], "kind": "norm", "errors": [], "id": "N45"}
+{"passage": "ms_c017", "sentences": ["ms.s0172"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U37"}
+{"passage": "ms_c017", "sentences": ["ms.s0173"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U38"}
+{"passage": "ms_c017", "sentences": ["ms.s0175", "ms.s0176"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U39"}
+{"passage": "ms_c017", "sentences": ["ms.s0178"], "kind": "norm", "errors": [], "id": "N46"}
+{"passage": "ms_c017", "sentences": ["ms.s0179"], "kind": "norm", "errors": [], "id": "N47"}
+{"passage": "ms_c017", "sentences": ["ms.s0180"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U40"}
+{"passage": "ms_c018", "sentences": ["ms.s0181"], "kind": "norm", "errors": [], "id": "N48"}
+{"passage": "ms_c018", "sentences": ["ms.s0188"], "kind": "norm", "errors": [], "id": "N49"}
+{"passage": "ms_c018", "sentences": ["ms.s0191"], "kind": "norm", "errors": [], "id": "N50"}
+{"passage": "ms_c018", "sentences": ["ms.s0192"], "kind": "norm", "errors": [], "id": "N51"}
+{"passage": "ms_c019", "sentences": ["ms.s0196"], "kind": "norm", "errors": [], "id": "N52"}
+{"passage": "ms_c019", "sentences": ["ms.s0197"], "kind": "norm", "errors": [], "id": "N53"}
+{"passage": "ms_c019", "sentences": ["ms.s0198"], "kind": "norm", "errors": [], "id": "N54"}
+{"passage": "ms_c019", "sentences": ["ms.s0199"], "kind": "norm", "errors": [], "id": "N55"}
+{"passage": "ms_c019", "sentences": ["ms.s0200"], "kind": "norm", "errors": [], "id": "N56"}
+{"passage": "ms_c019", "sentences": ["ms.s0201"], "kind": "norm", "errors": [], "id": "N57"}
+{"passage": "ms_c019", "sentences": ["ms.s0202"], "kind": "norm", "errors": [], "id": "N58"}
+{"passage": "ms_c019", "sentences": ["ms.s0206"], "kind": "norm", "errors": [], "id": "N59"}
+{"passage": "ms_c020", "sentences": ["ms.s0208"], "kind": "norm", "errors": [], "id": "N60"}
+{"passage": "ms_c020", "sentences": ["ms.s0209"], "kind": "norm", "errors": [], "id": "N61"}
+{"passage": "ms_c020", "sentences": ["ms.s0211"], "kind": "constitutive", "errors": [], "id": "N62"}
+{"passage": "ms_c020", "sentences": ["ms.s0212"], "kind": "constitutive", "errors": [], "id": "N63"}
+{"passage": "ms_c020", "sentences": ["ms.s0213"], "kind": "constitutive", "errors": [], "id": "N64"}
+{"passage": "ms_c020", "sentences": ["ms.s0217"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U41"}
+{"passage": "ms_c020", "sentences": ["ms.s0218"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U42"}
+{"passage": "ms_c020", "sentences": ["ms.s0219"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U43"}
+{"passage": "ms_c020", "sentences": ["ms.s0221"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U44"}
+{"passage": "ms_c021", "sentences": ["ms.s0222"], "kind": "norm", "errors": [], "id": "N65"}
+{"passage": "ms_c021", "sentences": ["ms.s0223"], "kind": "norm", "errors": [], "id": "N66"}
+{"passage": "ms_c021", "sentences": ["ms.s0224"], "kind": "norm", "errors": [], "id": "N67"}
+{"passage": "ms_c021", "sentences": ["ms.s0226"], "kind": "norm", "errors": [], "id": "N68"}
+{"passage": "ms_c021", "sentences": ["ms.s0227"], "kind": "norm", "errors": [], "id": "N69"}
+{"passage": "ms_c021", "sentences": ["ms.s0228"], "kind": "norm", "errors": [], "id": "N70"}
+{"passage": "ms_c022", "sentences": ["ms.s0231"], "kind": "norm", "errors": [], "id": "N71"}
+{"passage": "ms_c022", "sentences": ["ms.s0243"], "kind": "norm", "errors": [], "id": "N72"}
+{"passage": "ms_c022", "sentences": ["ms.s0245"], "kind": "norm", "errors": [], "id": "N73"}
+{"passage": "ms_c022", "sentences": ["ms.s0246"], "kind": "norm", "errors": [], "id": "N74"}
+{"passage": "ms_c022", "sentences": ["ms.s0247"], "kind": "norm", "errors": [], "id": "N75"}
+{"passage": "ms_c023", "sentences": ["ms.s0254"], "kind": "norm", "errors": [], "id": "N76"}
+{"passage": "ms_c023", "sentences": ["ms.s0255"], "kind": "norm", "errors": [], "id": "N77"}
+{"passage": "ms_c023", "sentences": ["ms.s0256"], "kind": "norm", "errors": [], "id": "N78"}
+{"passage": "ms_c024", "sentences": ["ms.s0260"], "kind": "norm", "errors": [], "id": "N79"}
+{"passage": "ms_c024", "sentences": ["ms.s0261"], "kind": "norm", "errors": [], "id": "N80"}
+{"passage": "ms_c024", "sentences": ["ms.s0262"], "kind": "norm", "errors": [], "id": "N81"}
+{"passage": "ms_c024", "sentences": ["ms.s0263"], "kind": "norm", "errors": [], "id": "N82"}
+{"passage": "ms_c024", "sentences": ["ms.s0264"], "kind": "norm", "errors": [], "id": "N83"}
+{"passage": "ms_c024", "sentences": ["ms.s0265"], "kind": "norm", "errors": [], "id": "N84"}
+{"passage": "ms_c024", "sentences": ["ms.s0266"], "kind": "norm", "errors": [], "id": "N85"}
+{"passage": "ms_c025", "sentences": ["ms.s0273"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U45"}
+{"passage": "ms_c025", "sentences": ["ms.s0274"], "kind": "norm", "errors": [], "id": "N86"}
+{"passage": "ms_c025", "sentences": ["ms.s0274"], "kind": "norm", "errors": [], "id": "N87"}
+{"passage": "ms_c025", "sentences": ["ms.s0278"], "kind": "norm", "errors": [], "id": "N88"}
+{"passage": "ms_c026", "sentences": ["ms.s0280"], "kind": "constitutive", "errors": [], "id": "N89"}
+{"passage": "ms_c026", "sentences": ["ms.s0280"], "kind": "norm", "errors": [], "id": "N90"}
+{"passage": "ms_c026", "sentences": ["ms.s0281"], "kind": "constitutive", "errors": [], "id": "N91"}
+{"passage": "ms_c026", "sentences": ["ms.s0286"], "kind": "constitutive", "errors": [], "id": "N92"}
+{"passage": "ms_c026", "sentences": ["ms.s0287"], "kind": "constitutive", "errors": [], "id": "N93"}
+{"passage": "ms_c026", "sentences": ["ms.s0289"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U46"}
+{"passage": "ms_c026", "sentences": ["ms.s0290"], "kind": "norm", "errors": [], "id": "N94"}
+{"passage": "ms_c026", "sentences": ["ms.s0291"], "kind": "norm", "errors": [], "id": "N95"}
+{"passage": "ms_c026", "sentences": ["ms.s0292"], "kind": "norm", "errors": [], "id": "N96"}
+{"passage": "ms_c026", "sentences": ["ms.s0293"], "kind": "norm", "errors": [], "id": "N97"}
+{"passage": "ms_c027", "sentences": ["ms.s0295"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U47"}
+{"passage": "ms_c027", "sentences": ["ms.s0297"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U48"}
+{"passage": "ms_c027", "sentences": ["ms.s0301"], "kind": "norm", "errors": [], "id": "N98"}
+{"passage": "ms_c027", "sentences": ["ms.s0302", "ms.s0303"], "kind": "norm", "errors": [], "id": "N99"}
+{"passage": "ms_c028", "sentences": ["ms.s0308"], "kind": "constitutive", "errors": [], "id": "N100"}
+{"passage": "ms_c030", "sentences": ["ms.s0312"], "kind": "norm", "errors": [], "id": "N101"}
+{"passage": "ms_c030", "sentences": ["ms.s0313"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U49"}
+{"passage": "ms_c030", "sentences": ["ms.s0315"], "kind": "norm", "errors": [], "id": "N102"}
+{"passage": "ms_c030", "sentences": ["ms.s0316"], "kind": "norm", "errors": [], "id": "N103"}
+{"passage": "ms_c030", "sentences": ["ms.s0317"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U50"}
+{"passage": "ms_c031", "sentences": ["ms.s0318"], "kind": "norm", "errors": [], "id": "N104"}
+{"passage": "ms_c031", "sentences": ["ms.s0319"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U51"}
+{"passage": "ms_c031", "sentences": ["ms.s0320"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U52"}
+{"passage": "ms_c031", "sentences": ["ms.s0321"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U53"}
+{"passage": "ms_c031", "sentences": ["ms.s0322"], "kind": "constitutive", "errors": [], "id": "N105"}
+{"passage": "ms_c032", "sentences": ["ms.s0323"], "kind": "norm", "errors": [], "id": "N106"}
+{"passage": "ms_c032", "sentences": ["ms.s0324"], "kind": "constitutive", "errors": [], "id": "N107"}

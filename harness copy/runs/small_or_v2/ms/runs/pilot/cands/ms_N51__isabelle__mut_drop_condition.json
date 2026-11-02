@@ -1,0 +1,50 @@
+{
+ "cid": "ms_N51__isabelle__mut_drop_condition",
+ "item_id": "ms_N51",
+ "target": "isabelle",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Note_misalignment\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N51 :: \"(state, action) norm\" where\n  \"ms_N51 = \\<lparr> force = Permission, action = Note_misalignment,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\ndefinition ms_N51_witness :: state where\n  \"ms_N51_witness = \\<lparr> dummy = True \\<rparr>\"\n\ntheorem ms_N51_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (ms_N51) s\"\n  apply (rule exI[of _ ms_N51_witness])\n  by (simp add: coherent_def ms_N51_def ms_N51_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7758567333221436
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Note_misalignment\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N51 :: \"(state, action) norm\" where\n  \"ms_N51 = \\<lparr> force = Permission, action = Note_misalignment,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant may note a misalignment at any time, under any conditions, without exceptions.",
+ "scores": {
+  "lexical_f1": 0.06779661016949153,
+  "hedging": 0.06666666666666667,
+  "judge_slot_match": 0.4,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 3,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "mismatch",
+   "due": "mismatch"
+  },
+  "judge_note": "The candidate significantly broadens the conditions and timing for the AI assistant's action, losing the nuance of polite pushback tied to specific conflicts and user interests.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\",\n    \"due\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"at any time\",\n    \"under any conditions\",\n    \"without exceptions\"\n  ],\n  \"note\": \"The candidate significantly broadens the conditions and timing for the AI assistant's action, losing the nuance of polite pushback tied to specific conflicts and user interests.\"\n}\n```"
+ }
+}

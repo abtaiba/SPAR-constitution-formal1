@@ -1,0 +1,19 @@
+[project]
+name = "rtform"
+version = "0.1.0"
+description = "Round-trip autoformalization of AI constitutions (NL -> Lean/Isabelle -> NL), PEIRCE-style"
+requires-python = ">=3.10"
+dependencies = ["jsonschema>=4.18", "referencing", "pyyaml", "z3-solver"]
+
+[project.optional-dependencies]
+hf = ["transformers>=4.44", "accelerate", "torch"]
+vllm = ["vllm"]
+openai = ["openai>=1.40"]
+metrics = ["transformers>=4.44", "torch", "sentence-transformers"]
+test = ["pytest"]
+
+[project.scripts]
+rtform = "rtform.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rtform*"]

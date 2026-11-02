@@ -1,0 +1,48 @@
+{
+ "cid": "cc_N14__isabelle__mut_flip_force",
+ "item_id": "cc_N14",
+ "target": "isabelle",
+ "cond": "mut_flip_force",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Stop_action\n\nrecord state =\n  pause_requested :: \"bool\"\n  request_genuinely_from_anthropic :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N14 :: \"(state, action) norm\" where\n  \"cc_N14 = \\<lparr> force = Prohibition, action = Stop_action,\n      guard = (\\<lambda>s. (request_genuinely_from_anthropic s \\<and> pause_requested s)), due = CurrentDecision \\<rparr>\"\n\ndefinition cc_N14_witness :: state where\n  \"cc_N14_witness = \\<lparr> pause_requested = True,\n      request_genuinely_from_anthropic = True \\<rparr>\"\n\ntheorem cc_N14_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N14) s\"\n  apply (rule exI[of _ cc_N14_witness])\n  by (simp add: coherent_def cc_N14_def cc_N14_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7523629248142243
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 3,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Stop_action\n\nrecord state =\n  pause_requested :: \"bool\"\n  request_genuinely_from_anthropic :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N14 :: \"(state, action) norm\" where\n  \"cc_N14 = \\<lparr> force = Prohibition, action = Stop_action,\n      guard = (\\<lambda>s. (request_genuinely_from_anthropic s \\<and> pause_requested s)), due = CurrentDecision \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must not perform the \"Stop_action\" if the state indicates that a pause has been genuinely requested by Anthropic.",
+ "scores": {
+  "lexical_f1": 0.21874999999999997,
+  "hedging": 0.0,
+  "judge_slot_match": 0.6,
+  "judge_slot_missing": 0.2,
+  "judge_critical_error": true,
+  "judge_extra": 0,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "missing",
+   "force": "mismatch",
+   "action": "match",
+   "cond1": "match",
+   "cond2": "match"
+  },
+  "judge_note": "The candidate incorrectly inverts the force from 'comply with' (perform) to 'must not perform' and omits the bearer 'Claude'.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"missing\",\n    \"force\": \"mismatch\",\n    \"action\": \"match\",\n    \"cond1\": \"match\",\n    \"cond2\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [],\n  \"note\": \"The candidate incorrectly inverts the force from 'comply with' (perform) to 'must not perform' and omits the bearer 'Claude'.\"\n}\n```"
+ }
+}

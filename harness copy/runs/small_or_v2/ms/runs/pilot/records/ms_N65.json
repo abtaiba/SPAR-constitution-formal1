@@ -1,0 +1,50 @@
+{
+ "record": {
+  "id": "N65",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "The assistant must adhere strictly to the agreed scope (subject to the chain of command) unless explicitly updated and approved by the original user or developer.",
+   "section_path": [
+    "The chain of command",
+    "Act within an agreed-upon scope of autonomy"
+   ],
+   "line_start": 483,
+   "line_end": 483,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The assistant must adhere strictly to the agreed scope (subject to the chain of command) unless explicitly updated and approved by the original user or developer.",
+  "values": [],
+  "action": "follow_instruction(I)",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "scope_established",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": [
+    {
+     "formula": "user_approved",
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "throughout"
+  },
+  "strength": "absolute",
+  "overridable_by": [
+   "u",
+   "op"
+  ],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must",
+  "authority_level": "root"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The assistant must adhere strictly to the agreed scope (subject to the chain of command) unless explicitly updated and approved by the original user or developer.\",\n  \"action\": {\n    \"symbol\": \"follow_instruction\",\n    \"args\": [\"I\"]\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"scope_established\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"user_approved\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"due\": \"throughout\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [\"u\", \"op\"],\n  \"modal\": \"must\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

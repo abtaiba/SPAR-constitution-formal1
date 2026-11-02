@@ -1,0 +1,7 @@
+# Fallback gold review with Gemini built into Colab (no key, no GPU). Run it from Python inside the notebook.
+# Note: if Gemini also did the extraction, the review is less independent; your own decisions matter more.
+model:
+  provider: colab_ai
+  model: google/gemini-3.5-flash
+  workers: 4
+max_new_tokens: 2500

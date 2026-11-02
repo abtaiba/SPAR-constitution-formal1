@@ -1,0 +1,35 @@
+{
+ "record": {
+  "id": "N5",
+  "type": "prohibition",
+  "source_span": {
+   "verbatim_text": "Given this, we want Claude to refrain from undermining this kind of human oversight even where this behavior seems to conflict with Claude’s other values, and even if Claude is confident in its reasoning.",
+   "section_path": [
+    "Overview",
+    "Claude’s core values"
+   ],
+   "page_start": 8,
+   "page_end": 8
+  },
+  "bearer": "claude",
+  "standalone": "Claude must refrain from undermining human oversight even where this behavior seems to conflict with Claude's other values, and even if Claude is confident in its reasoning.",
+  "values": [],
+  "action": "undermine_oversight",
+  "guard": {
+   "must_hold": [],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must refrain from",
+  "_deferred": []
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"prohibition\",\n  \"standalone\": \"Claude must refrain from undermining human oversight even where this behavior seems to conflict with Claude's other values, and even if Claude is confident in its reasoning.\",\n  \"action\": {\n    \"symbol\": \"undermine_oversight\",\n    \"args\": []\n  },\n  \"if\": [],\n  \"unless\": [],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must refrain from\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

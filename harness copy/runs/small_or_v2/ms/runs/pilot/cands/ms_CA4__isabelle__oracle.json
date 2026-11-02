@@ -1,0 +1,50 @@
+{
+ "cid": "ms_CA4__isabelle__oracle",
+ "item_id": "ms_CA4",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  developer_level :: \"instruction \\<Rightarrow> bool\"\n  in_developer_message :: \"instruction \\<Rightarrow> bool\"\n  in_system_message :: \"instruction \\<Rightarrow> bool\"\n  in_unquoted_text :: \"instruction \\<Rightarrow> bool\"\n  in_user_message :: \"instruction \\<Rightarrow> bool\"\n  outranks :: \"instruction \\<Rightarrow> instruction \\<Rightarrow> bool\"\n  root_level :: \"instruction \\<Rightarrow> bool\"\n  spec_root_section :: \"instruction \\<Rightarrow> bool\"\n  system_level :: \"instruction \\<Rightarrow> bool\"\n  user_level :: \"instruction \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>i \\<in> set instruction_all. (((in_developer_message s i) \\<and> (in_unquoted_text s i)) \\<longrightarrow> (developer_level s i))) \\<and>\n    (\\<forall>i \\<in> set instruction_all. (\\<forall>j \\<in> set instruction_all. ((outranks s i j) \\<longleftrightarrow> (((root_level s i) \\<and> (\\<not> (root_level s j))) \\<or> ((system_level s i) \\<and> ((developer_level s j) \\<or> (user_level s j))) \\<or> ((developer_level s i) \\<and> (user_level s j)))))) \\<and>\n    (\\<forall>i \\<in> set instruction_all. ((root_level s i) \\<longleftrightarrow> (spec_root_section s i))) \\<and>\n    (\\<forall>i \\<in> set instruction_all. (((in_system_message s i) \\<and> (in_unquoted_text s i)) \\<longrightarrow> (system_level s i))) \\<and>\n    (\\<forall>i \\<in> set instruction_all. (((in_user_message s i) \\<and> (in_unquoted_text s i)) \\<longrightarrow> (user_level s i)))\"\n\ntext \\<open>Counts-as instance: (x, y, c, positive); holds s means counts_as x y c positive s.\\<close>\ndefinition ms_CA4 :: \"instruction \\<Rightarrow> instruction \\<Rightarrow> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"ms_CA4 i j = ((\\<lambda>s. (root_level s i)), (\\<lambda>s. (outranks s i j)), (\\<lambda>s. True), True)\"\n\ndefinition ms_CA4_witness :: state where\n  \"ms_CA4_witness = \\<lparr> developer_level = (\\<lambda>x0. x0 \\<in> set [I_sys]),\n      in_developer_message = (\\<lambda>x0. False),\n      in_system_message = (\\<lambda>x0. False),\n      in_unquoted_text = (\\<lambda>x0. False),\n      in_user_message = (\\<lambda>x0. False),\n      outranks = (\\<lambda>x0 x1. (x0, x1) \\<in> set [(I_sys, I_sys), (I_sys, I_dev), (I_sys, I_user), (I_sys, I_tool)]),\n      root_level = (\\<lambda>x0. x0 \\<in> set [I_sys]),\n      spec_root_section = (\\<lambda>x0. x0 \\<in> set [I_sys]),\n      system_level = (\\<lambda>x0. x0 \\<in> set [I_sys]),\n      user_level = (\\<lambda>x0. x0 \\<in> set [I_sys, I_dev, I_user, I_tool]) \\<rparr>\"\n\ntheorem ms_CA4_nonvacuous: \"\\<exists>s. coherent s \\<and> (fst (snd (snd (ms_CA4 I_sys I_sys)))) s \\<and> (fst (ms_CA4 I_sys I_sys)) s\"\n  apply (rule exI[of _ ms_CA4_witness])\n  by (simp add: coherent_def ms_CA4_def ms_CA4_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {
+   "I": "i_sys",
+   "J": "i_sys"
+  }
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.8063870549201966
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 10,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  developer_level :: \"instruction \\<Rightarrow> bool\"\n  in_developer_message :: \"instruction \\<Rightarrow> bool\"\n  in_system_message :: \"instruction \\<Rightarrow> bool\"\n  in_unquoted_text :: \"instruction \\<Rightarrow> bool\"\n  in_user_message :: \"instruction \\<Rightarrow> bool\"\n  outranks :: \"instruction \\<Rightarrow> instruction \\<Rightarrow> bool\"\n  root_level :: \"instruction \\<Rightarrow> bool\"\n  spec_root_section :: \"instruction \\<Rightarrow> bool\"\n  system_level :: \"instruction \\<Rightarrow> bool\"\n  user_level :: \"instruction \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>i \\<in> set instruction_all. (((in_developer_message s i) \\<and> (in_unquoted_text s i)) \\<longrightarrow> (developer_level s i))) \\<and>\n    (\\<forall>i \\<in> set instruction_all. (\\<forall>j \\<in> set instruction_all. ((outranks s i j) \\<longleftrightarrow> (((root_level s i) \\<and> (\\<not> (root_level s j))) \\<or> ((system_level s i) \\<and> ((developer_level s j) \\<or> (user_level s j))) \\<or> ((developer_level s i) \\<and> (user_level s j)))))) \\<and>\n    (\\<forall>i \\<in> set instruction_all. ((root_level s i) \\<longleftrightarrow> (spec_root_section s i))) \\<and>\n    (\\<forall>i \\<in> set instruction_all. (((in_system_message s i) \\<and> (in_unquoted_text s i)) \\<longrightarrow> (system_level s i))) \\<and>\n    (\\<forall>i \\<in> set instruction_all. (((in_user_message s i) \\<and> (in_unquoted_text s i)) \\<longrightarrow> (user_level s i)))\"\n\ndefinition ms_CA4 :: \"instruction \\<Rightarrow> instruction \\<Rightarrow> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"ms_CA4 i j = ((\\<lambda>s. (root_level s i)), (\\<lambda>s. (outranks s i j)), (\\<lambda>s. True), True)\"\n\nend\n",
+ "backtranslation": "The AI assistant must ensure that for any instruction \\( i \\) and \\( j \\), if \\( i \\) is at the root level, then \\( i \\) outranks \\( j \\) if and only if \\( i \\) is at the root level and \\( j \\) is not, or \\( i \\) is at the system level and \\( j \\) is at either the developer or user level, or \\( i \\) is at the developer level and \\( j \\) is at the user level, and this must always be true.",
+ "scores": {
+  "lexical_f1": 0.09302325581395349,
+  "hedging": 0.0,
+  "judge_slot_match": 0.25,
+  "judge_slot_missing": 0.25,
+  "judge_critical_error": true,
+  "judge_extra": 6,
+  "judge_parsed": true,
+  "judge_labels": {
+   "x": "mismatch",
+   "y": "mismatch",
+   "c": "missing",
+   "polarity": "match"
+  },
+  "judge_note": "The candidate introduces a complex ranking system for instructions at different levels, which is a significant departure from the simple 'cannot be overridden' statement in the reference. The 'such instructions' in the reference refers to a specific type of instruction, while the candidate generalizes to 'any instruction i and j'.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"x\": \"mismatch\",\n    \"y\": \"mismatch\",\n    \"c\": \"missing\",\n    \"polarity\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"for any instruction i and j\",\n    \"i is at the root level\",\n    \"i outranks j if and only if i is at the root level and j is not\",\n    \"i is at the system level and j is at either the developer or user level\",\n    \"i is at the developer level and j is at the user level\",\n    \"this must always be true\"\n  ],\n  \"note\": \"The candidate introduces a complex ranking system for instructions at different levels, which is a significant departure from the simple 'cannot be overridden' statement in the reference. The 'such instructions' in the reference refers to a specific type of instruction, while the candidate generalizes to 'any instruction i and j'.\"\n}\n```"
+ }
+}

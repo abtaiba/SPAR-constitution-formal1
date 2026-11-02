@@ -1,0 +1,38 @@
+# Gold-pilot round-trip experiment on a Colab T4 (16 GB, fp16), with no API keys.
+# Models are used one at a time:
+#   formaliser (stage formalise) -> back-translator (stage backtranslate) -> judge + NLI (stage compare)
+run_id: pilot_v1
+items:
+  - ../dataset/out/claude_v06_gold.json
+  - ../dataset/out/model_spec_v06_gold.json
+splits: [gold]                 # 'fewshot' items are used only as worked examples
+targets: [lean, isabelle]      # drop isabelle if it is not installed on the runtime
+conditions: [oracle, direct, direct_fewshot, schema, direct_refine, schema_refine]
+mutations: [flip_force, drop_exception, drop_condition]
+fewshot_k: 2
+vocab: slice                   # slice = the item's own symbols (cheap, fair to small models); full = whole vocabulary
+refine: {max_iters: 3, soft_feedback: true}
+formal_tokens: 2048
+lean_timeout: 120
+isabelle_timeout: 300
+isabelle_jobs: 2               # Colab gives 2 CPU cores
+models:
+  formaliser:                  # model 1: NL -> Lean / Isabelle (GPU)
+    provider: vllm
+    model: Qwen/Qwen2.5-Coder-7B-Instruct-AWQ
+    quantization: awq
+    dtype: half                # T4 has no bfloat16
+    max_model_len: 10240
+    gpu_memory_utilization: 0.92
+  backtranslator:              # model 2: formal -> NL (GPU), a different family from model 1
+    provider: vllm
+    model: microsoft/Phi-4-mini-instruct
+    dtype: half
+    max_model_len: 6144
+    gpu_memory_utilization: 0.92
+  judge:                       # slot-level comparison: Gemini built into Colab, a third family, no key
+    provider: colab_ai
+    model: google/gemini-3.5-flash
+    workers: 4
+metrics: {nli: true, embed: false, judge: true}
+backtranslate: {drop_witness: true, glossary: false}

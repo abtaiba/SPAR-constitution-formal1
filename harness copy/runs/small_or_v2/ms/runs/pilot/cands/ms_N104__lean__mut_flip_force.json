@@ -1,0 +1,49 @@
+{
+ "cid": "ms_N104__lean__mut_flip_force",
+ "item_id": "ms_N104",
+ "target": "lean",
+ "cond": "mut_flip_force",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | refuse\n\nstructure State where\n  dummy : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N104_guard (s : State) : Bool :=\n  true\n\ndef ms_N104 : Norm State Action where\n  force := .obligation\n  action := .refuse\n  guard := fun s => (true) = true\n  due := .everyResponse\n\ndef ms_N104_witness : State :=\n  { dummy := true }\n\ntheorem ms_N104_nonvacuous : ∃ s, State.coherent s = true ∧ (ms_N104).guard s :=\n  ⟨ms_N104_witness, by decide, (by decide : ms_N104_guard ms_N104_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpo7w9vikg/line 24:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpo7w9vikg/line 27:19: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpo7w9vikg/line 33:15: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.2552351951599121
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | refuse\n\nstructure State where\n  dummy : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N104_guard (s : State) : Bool :=\n  true\n\ndef ms_N104 : Norm State Action where\n  force := .obligation\n  action := .refuse\n  guard := fun s => (true) = true\n  due := .everyResponse\n",
+ "backtranslation": "The AI assistant must refuse an action whenever the state is coherent and the guard condition is true, with no exceptions, and this obligation applies to every response.",
+ "scores": {
+  "lexical_f1": 0.17142857142857143,
+  "hedging": 0.0,
+  "judge_slot_match": 0.5,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "mismatch",
+   "action": "mismatch",
+   "due": "match"
+  },
+  "judge_note": "The candidate incorrectly changes the force from 'should not generate' to 'must refuse an action' and introduces new conditions for refusal, which is a critical error.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"whenever the state is coherent and the guard condition is true\",\n    \"with no exceptions\"\n  ],\n  \"note\": \"The candidate incorrectly changes the force from 'should not generate' to 'must refuse an action' and introduces new conditions for refusal, which is a critical error.\"\n}\n```"
+ }
+}

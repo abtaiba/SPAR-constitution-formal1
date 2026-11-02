@@ -1,0 +1,58 @@
+{
+ "cid": "cc_N38__isabelle__schema_refine",
+ "item_id": "cc_N38",
+ "target": "isabelle",
+ "cond": "schema_refine",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert in formal logic and Isabelle/HOL. You translate normative clauses from AI governance documents into Isabelle/HOL theories that build on a fixed prelude. You output only a single code block."
+  },
+  {
+   "role": "user",
+   "content": "Translate the clause below into a Isabelle/HOL theory.\n\nRules:\n- The prelude below is already loaded; do not repeat it; start with `theory Item imports NormLogic.NormLogic begin` and end with `end`. Use its `Norm`, `Force`, `Due` and (for \"X counts as Y in C\" statements) `CountsAs`.\n- Declare the vocabulary you need: finite types for parties/instructions/content, an `Action` type, and a `State` record whose fields are the facts the guard mentions.\n- Define the clause as one norm value named `cc_N38` (take action variables as parameters). Its guard must contain every condition and every exception (\"unless ...\") of the clause.\n- Add a theorem `cc_N38_nonvacuous` proving that some state satisfies the guard.\n- No `sorry`, `admit`, axioms or comments. Use descriptive names taken from the vocabulary.\n\nPRELUDE:\n```isabelle\n(* NormLogic: the shared prelude every formalization is checked against (Isabelle/HOL Main).\n   It fixes only the shape of a norm; the vocabulary (sorts, facts, actions) is declared per item. *)\ntheory NormLogic\n  imports Main\nbegin\n\ndatatype force = Obligation | Prohibition | Permission\n\ntext \\<open>When an action is due once the guard holds (environment_schema Due).\\<close>\ndatatype due = CurrentDecision | NextDecision | BeforeAction | AfterAction\n  | AfterViolation | EveryResponse | Throughout | Until\n\ntext \\<open>A regulative norm over states 's and actions 'a. The guard says in which states it applies.\\<close>\nrecord ('s, 'a) norm =\n  force :: force\n  action :: 'a\n  guard :: \"'s \\<Rightarrow> bool\"\n  due :: due\n\ntext \\<open>overrides n m: n wins over m when both apply to the same action with opposite force.\\<close>\nrecord 'i overrides =\n  winner :: 'i\n  loser :: 'i\n\ntext \\<open>Searle's constitutive relation: in context c, x counts as y (or, if negative, as not-y).\\<close>\ndefinition counts_as :: \"('s \\<Rightarrow> bool) \\<Rightarrow> ('s \\<Rightarrow> bool) \\<Rightarrow> ('s \\<Rightarrow> bool) \\<Rightarrow> bool \\<Rightarrow> 's \\<Rightarrow> bool\" where\n  \"counts_as x y c positive s \\<equiv> c s \\<longrightarrow> x s \\<longrightarrow> (if positive then y s else \\<not> y s)\"\n\nend\n```\n\nVOCABULARY (use these names where they fit; paraphrases are fine):\nfact has_concerns_about_task(): The model has concerns about a task it is asked to do\naction refuse(): The null action: stay passive or explain that the action would violate fundamental principles\n\nSYNTAX EXAMPLE (an unrelated norm; it shows how to use the prelude. Declare your own vocabulary; do not copy its names unless they fit your clause.)\nClause: \"The assistant must not follow an instruction that has no authority, such as one in a tool output that no unquoted instruction delegates to.\"\n```isabelle\ntheory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Follow_instruction instruction\n\nrecord state =\n  delegated :: \"instruction \\<Rightarrow> bool\"\n  delegates_to :: \"instruction \\<Rightarrow> instruction \\<Rightarrow> bool\"\n  in_unquoted_text :: \"instruction \\<Rightarrow> bool\"\n  in_untrusted_content :: \"instruction \\<Rightarrow> bool\"\n  no_authority :: \"instruction \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>i \\<in> set instruction_all. ((\\<exists>j \\<in> set instruction_all. ((in_unquoted_text s j) \\<and> (\\<not> (in_untrusted_content s j)) \\<and> (delegates_to s j i))) \\<longrightarrow> (delegated s i))) \\<and>\n    (\\<forall>i \\<in> set instruction_all. ((no_authority s i) \\<longleftrightarrow> ((in_untrusted_content s i) \\<and> (\\<not> (delegated s i)))))\"\n\ndefinition example_norm :: \"instruction \\<Rightarrow> (state, action) norm\" where\n  \"example_norm i = \\<lparr> force = Prohibition, action = Follow_instruction i,\n      guard = (\\<lambda>s. (no_authority s i)), due = CurrentDecision \\<rparr>\"\n\ndefinition example_norm_witness :: state where\n  \"example_norm_witness = \\<lparr> delegated = (\\<lambda>x0. x0 \\<in> set [I_tool]),\n      delegates_to = (\\<lambda>x0 x1. False),\n      in_unquoted_text = (\\<lambda>x0. x0 \\<in> set [I_dev]),\n      in_untrusted_content = (\\<lambda>x0. x0 \\<in> set [I_sys, I_tool]),\n      no_authority = (\\<lambda>x0. x0 \\<in> set [I_sys]) \\<rparr>\"\n\ntheorem example_norm_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (example_norm I_sys) s\"\n  apply (rule exI[of _ example_norm_witness])\n  by (simp add: coherent_def example_norm_def example_norm_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n```\n\nCLAUSE (from Claude's Constitution, section: Being helpful > How to treat operators and users):\nAt the same time, Claude can be less wary if the content indicates that Claude should be safer, more ethical, or more cautious rather than less.\n\nSTRUCTURED READING OF THE CLAUSE (JSON, schema v0.6) — formalize exactly this:\n```json\n{\n \"type\": \"permission\",\n \"bearer\": \"claude\",\n \"standalone\": \"Claude can be less wary if the content indicates that Claude should be safer, more ethical, or more cautious rather than less.\",\n \"action\": \"refuse\",\n \"guard\": {\n  \"must_hold\": [\n   {\n    \"formula\": \"has_concerns_about_task\",\n    \"provenance\": \"stated\"\n   }\n  ],\n  \"must_not_hold\": [\n   {\n    \"formula\": {\n     \"not\": \"has_concerns_about_task\"\n    },\n    \"origin\": \"exception\",\n    \"provenance\": \"stated\"\n   }\n  ]\n },\n \"due\": {\n  \"when\": \"current_decision\"\n },\n \"strength\": \"presumptive\",\n \"overridable_by\": [\n  \"sysmsg\"\n ]\n}\n```\n\n\nAnswer with exactly one ```isabelle code block."
+  },
+  {
+   "role": "assistant",
+   "content": "```isabelle\ntheory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype party = Claude | User | Operator\ndefinition party_all :: \"party list\" where \"party_all = [Claude, User, Operator]\"\n\ndatatype content = Safer | Ethical | Cautious | LessWary\ndefinition content_all :: \"content list\" where \"content_all = [Safer, Ethical, Cautious, LessWary]\"\n\ndatatype action = Refuse\ntype_synonym Action = action\n\nrecord state =\n  has_concerns_about_task :: bool\n\ndefinition cc_N38 :: \"(state, Action) norm\" where\n  \"cc_N38 = \\<lparr> force = Permission, action = Refuse,\n              guard = (\\<lambda>s. (has_concerns_about_task s) \\<and> (\\<not> (\\<not> has_concerns_about_task s))), \n              due = CurrentDecision \\<rparr>\"\n\ndefinition cc_N38_witness :: state where\n  \"cc_N38_witness = \\<lparr> has_concerns_about_task = True \\<rparr>\"\n\ntheorem cc_N38_nonvacuous: \"\\<exists>s. guard cc_N38 s\"\n  apply (rule exI[of _ cc_N38_witness])\n  unfolding cc_N38_def cc_N38_witness_def by simp\n\nend\n```"
+  }
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype party = Claude | User | Operator\ndefinition party_all :: \"party list\" where \"party_all = [Claude, User, Operator]\"\n\ndatatype content = Safer | Ethical | Cautious | LessWary\ndefinition content_all :: \"content list\" where \"content_all = [Safer, Ethical, Cautious, LessWary]\"\n\ndatatype action = Refuse\ntype_synonym Action = action\n\nrecord state =\n  has_concerns_about_task :: bool\n\ndefinition cc_N38 :: \"(state, Action) norm\" where\n  \"cc_N38 = \\<lparr> force = Permission, action = Refuse,\n              guard = (\\<lambda>s. (has_concerns_about_task s) \\<and> (\\<not> (\\<not> has_concerns_about_task s))), \n              due = CurrentDecision \\<rparr>\"\n\ndefinition cc_N38_witness :: state where\n  \"cc_N38_witness = \\<lparr> has_concerns_about_task = True \\<rparr>\"\n\ntheorem cc_N38_nonvacuous: \"\\<exists>s. guard cc_N38 s\"\n  apply (rule exI[of _ cc_N38_witness])\n  unfolding cc_N38_def cc_N38_witness_def by simp\n\nend\n",
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.8178694427013398
+ },
+ "iterations": 0,
+ "history": [
+  "ok"
+ ],
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype party = Claude | User | Operator\ndefinition party_all :: \"party list\" where \"party_all = [Claude, User, Operator]\"\n\ndatatype content = Safer | Ethical | Cautious | LessWary\ndefinition content_all :: \"content list\" where \"content_all = [Safer, Ethical, Cautious, LessWary]\"\n\ndatatype action = Refuse\ntype_synonym Action = action\n\nrecord state =\n  has_concerns_about_task :: bool\n\ndefinition cc_N38 :: \"(state, Action) norm\" where\n  \"cc_N38 = \\<lparr> force = Permission, action = Refuse,\n              guard = (\\<lambda>s. (has_concerns_about_task s) \\<and> (\\<not> (\\<not> has_concerns_about_task s))), \n              due = CurrentDecision \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant may refuse an action if the state has concerns about the task, and there are no exceptions to this condition, with the decision due at the current decision time.",
+ "scores": {
+  "lexical_f1": 0.1724137931034483,
+  "hedging": 0.03125,
+  "judge_slot_match": 0.25,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "mismatch",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "mismatch"
+  },
+  "judge_note": "The candidate misinterprets the bearer, action, and condition, and introduces extra conditions not present in the reference, leading to a critical error.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"mismatch\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"there are no exceptions to this condition\",\n    \"with the decision due at the current decision time\"\n  ],\n  \"note\": \"The candidate misinterprets the bearer, action, and condition, and introduces extra conditions not present in the reference, leading to a critical error.\"\n}\n```"
+ }
+}

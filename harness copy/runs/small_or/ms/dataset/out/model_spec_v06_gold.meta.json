@@ -1,0 +1,14 @@
+{
+ "N38": {
+  "split": "gold",
+  "passage": "ms_c025",
+  "sentences": [
+   "ms.s0274"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ],
+  "edited": true
+ }
+}

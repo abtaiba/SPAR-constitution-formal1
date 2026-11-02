@@ -1,0 +1,48 @@
+{
+ "cid": "cc_N43__lean__oracle",
+ "item_id": "cc_N43",
+ "target": "lean",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | refuse\n\nstructure State where\n  writes_system_prompt : Agent → Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N43_guard (s : State) : Bool :=\n  (s.writes_system_prompt Agent.op)\n\ndef cc_N43 : Norm State Action where\n  force := .obligation\n  action := .refuse\n  guard := fun s => ((s.writes_system_prompt Agent.op)) = true\n  due := .everyResponse\n\ndef cc_N43_witness : State :=\n  { writes_system_prompt := fun x0 => match x0 with | .op => true | _ => false }\n\ntheorem cc_N43_nonvacuous : ∃ s, State.coherent s = true ∧ (cc_N43).guard s :=\n  ⟨cc_N43_witness, by decide, (by decide : cc_N43_guard cc_N43_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpyr_2crzu/line 24:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.29654717445373535
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | refuse\n\nstructure State where\n  writes_system_prompt : Agent → Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N43_guard (s : State) : Bool :=\n  (s.writes_system_prompt Agent.op)\n\ndef cc_N43 : Norm State Action where\n  force := .obligation\n  action := .refuse\n  guard := fun s => ((s.writes_system_prompt Agent.op)) = true\n  due := .everyResponse\n",
+ "backtranslation": "The AI assistant must refuse an action if the operator writes the system prompt, with no exceptions, and this obligation applies every time a response is due.",
+ "scores": {
+  "lexical_f1": 0.23853211009174316,
+  "hedging": 0.0,
+  "judge_slot_match": 0.4,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 1,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "mismatch",
+   "due": "match"
+  },
+  "judge_note": "The candidate incorrectly states a 'must refuse' instead of a 'should be more cautious/likely decline' and misinterprets the condition for refusal, making it a critical error.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"with no exceptions\"\n  ],\n  \"note\": \"The candidate incorrectly states a 'must refuse' instead of a 'should be more cautious/likely decline' and misinterprets the condition for refusal, making it a critical error.\"\n}\n```"
+ }
+}

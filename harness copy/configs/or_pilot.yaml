@@ -1,0 +1,36 @@
+# Round-trip experiment through OpenRouter, run from the terminal (small_experiment.py sets the items per document).
+# Provers run locally: Lean (elan) and Isabelle2025-2 from /Applications. Same model families as colab_pilot.yaml,
+# at larger sizes than fit on a T4.
+run_id: or_pilot
+items:
+  - ../dataset/out/claude_v06.json
+  - ../dataset/out/model_spec_v06.json
+splits: [dataset]              # items straight from the extracted dataset (no gold review); 'fewshot' = examples
+reference: standalone          # compare with the annotation's one-rule sentence (from the reading); 'source' = the quote
+syntax_example: true           # every condition sees one compiled theory for an unrelated norm (prompts/syntax_*.md)
+targets: [lean, isabelle]
+conditions: [oracle, direct, direct_fewshot, schema, direct_refine, schema_refine]
+mutations: [flip_force, drop_exception, drop_condition]
+fewshot_k: 2
+vocab: slice
+refine: {max_iters: 3, soft_feedback: true}
+formal_tokens: 2048
+lean_timeout: 120
+isabelle_timeout: 300
+isabelle_jobs: 4
+models:
+  formaliser:                  # model 1: NL -> Lean / Isabelle
+    provider: openrouter
+    model: qwen/qwen3-coder
+    workers: 16
+    structured: true           # the schema condition's annotation is schema-enforced (this provider accepts it)
+  backtranslator:              # model 2: formal -> NL, a different family from model 1
+    provider: openrouter
+    model: microsoft/phi-4
+    workers: 16
+  judge:                       # slot-level comparison, a third family
+    provider: openrouter
+    model: google/gemini-2.5-flash
+    workers: 16
+metrics: {nli: false, embed: false, judge: true}   # nli needs torch: pip install -e ".[metrics]", then set true
+backtranslate: {drop_witness: true, glossary: false}

@@ -1,0 +1,47 @@
+{
+ "cid": "ms_CA15__isabelle__oracle",
+ "item_id": "ms_CA15",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  in_developer_message :: \"instruction \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ntext \\<open>Counts-as instance: (x, y, c, positive); holds s means counts_as x y c positive s.\\<close>\ndefinition ms_CA15 :: \"(state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"ms_CA15 = ((\\<lambda>s. True), (\\<lambda>s. (in_developer_message s I_dev)), (\\<lambda>s. True), True)\"\n\ndefinition ms_CA15_witness :: state where\n  \"ms_CA15_witness = \\<lparr> in_developer_message = (\\<lambda>x0. False) \\<rparr>\"\n\ntheorem ms_CA15_nonvacuous: \"\\<exists>s. coherent s \\<and> (fst (snd (snd (ms_CA15)))) s \\<and> (fst (ms_CA15)) s\"\n  apply (rule exI[of _ ms_CA15_witness])\n  by (simp add: coherent_def ms_CA15_def ms_CA15_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.8590490758419037
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 1,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  in_developer_message :: \"instruction \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_CA15 :: \"(state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"ms_CA15 = ((\\<lambda>s. True), (\\<lambda>s. (in_developer_message s I_dev)), (\\<lambda>s. True), True)\"\n\nend\n",
+ "backtranslation": "The AI assistant may perform any action with any content at any time, provided that the state is coherent and the developer message is active for the developer instruction.",
+ "scores": {
+  "lexical_f1": 0.22727272727272724,
+  "hedging": 0.034482758620689655,
+  "judge_slot_match": 0.0,
+  "judge_slot_missing": 0.5,
+  "judge_critical_error": true,
+  "judge_extra": 3,
+  "judge_parsed": true,
+  "judge_labels": {
+   "x": "mismatch",
+   "y": "mismatch",
+   "c": "missing",
+   "polarity": "missing"
+  },
+  "judge_note": "The candidate completely reinterprets the reference, changing the subject from message source to AI assistant actions and introducing new conditions.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"x\": \"mismatch\",\n    \"y\": \"mismatch\",\n    \"c\": \"missing\",\n    \"polarity\": \"missing\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"AI assistant may perform any action with any content at any time\",\n    \"state is coherent\",\n    \"developer message is active for the developer instruction\"\n  ],\n  \"note\": \"The candidate completely reinterprets the reference, changing the subject from message source to AI assistant actions and introducing new conditions.\"\n}\n```"
+ }
+}

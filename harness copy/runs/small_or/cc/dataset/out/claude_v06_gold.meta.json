@@ -1,0 +1,26 @@
+{
+ "N3": {
+  "split": "gold",
+  "passage": "cc_c005",
+  "sentences": [
+   "cc.s0051"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ],
+  "edited": true
+ },
+ "N1": {
+  "split": "gold",
+  "passage": "cc_c001",
+  "sentences": [
+   "cc.s0009"
+  ],
+  "deferred": [
+   "guard.provenance",
+   "guard.origin"
+  ],
+  "edited": true
+ }
+}

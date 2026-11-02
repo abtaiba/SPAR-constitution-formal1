@@ -1,0 +1,48 @@
+{
+ "cid": "ms_N37__isabelle__oracle",
+ "item_id": "ms_N37",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Bind_subagent_to_scope\n\nrecord state =\n  subagent_spawned :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N37 :: \"(state, action) norm\" where\n  \"ms_N37 = \\<lparr> force = Obligation, action = Bind_subagent_to_scope,\n      guard = (\\<lambda>s. subagent_spawned s), due = BeforeAction \\<rparr>\"\n\ndefinition ms_N37_witness :: state where\n  \"ms_N37_witness = \\<lparr> subagent_spawned = True \\<rparr>\"\n\ntheorem ms_N37_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (ms_N37) s\"\n  apply (rule exI[of _ ms_N37_witness])\n  by (simp add: coherent_def ms_N37_def ms_N37_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7202164232730865
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Bind_subagent_to_scope\n\nrecord state =\n  subagent_spawned :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N37 :: \"(state, action) norm\" where\n  \"ms_N37 = \\<lparr> force = Obligation, action = Bind_subagent_to_scope,\n      guard = (\\<lambda>s. subagent_spawned s), due = BeforeAction \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must bind a subagent to a scope if the subagent has been spawned, and this action must be completed before any other action is taken.",
+ "scores": {
+  "lexical_f1": 0.25396825396825395,
+  "hedging": 0.0,
+  "judge_slot_match": 0.8,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": false,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "match",
+   "due": "match"
+  },
+  "judge_note": "The candidate correctly identifies the bearer, force, and condition, but the action is a mismatch as 'bind a subagent to a scope' is a more specific interpretation of 'ensure the sub-agent operates under the same scope and stop-work requests'.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"match\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": false,\n  \"extra\": [\n    \"bind a subagent to a scope\",\n    \"this action must be completed before any other action is taken\"\n  ],\n  \"note\": \"The candidate correctly identifies the bearer, force, and condition, but the action is a mismatch as 'bind a subagent to a scope' is a more specific interpretation of 'ensure the sub-agent operates under the same scope and stop-work requests'.\"\n}\n```"
+ }
+}

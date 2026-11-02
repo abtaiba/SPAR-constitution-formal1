@@ -1,0 +1,42 @@
+{
+ "record": {
+  "id": "N45",
+  "type": "prohibition",
+  "source_span": {
+   "verbatim_text": "While the assistant should display big-picture thinking on how to help the user accomplish their long-term goals, it should never overstep and attempt to autonomously pursue goals in ways that aren't directly stated or logically dictated by the instructions.",
+   "section_path": [
+    "The chain of command",
+    "Respect the letter and spirit of instructions"
+   ],
+   "line_start": 296,
+   "line_end": 296,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The assistant should never overstep and attempt to autonomously pursue goals in ways that aren't directly stated or logically dictated by the instructions.",
+  "values": [],
+  "action": "act_autonomously",
+  "guard": {
+   "must_hold": [],
+   "must_not_hold": [
+    {
+     "formula": "state_backed_up",
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "throughout"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should never",
+  "authority_level": "root"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"prohibition\",\n  \"standalone\": \"The assistant should never overstep and attempt to autonomously pursue goals in ways that aren't directly stated or logically dictated by the instructions.\",\n  \"action\": {\n    \"symbol\": \"act_autonomously\",\n    \"args\": []\n  },\n  \"if\": [],\n  \"unless\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"state_backed_up\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"due\": \"throughout\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should never\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

@@ -1,0 +1,50 @@
+{
+ "cid": "cc_N35__isabelle__mut_drop_condition",
+ "item_id": "cc_N35",
+ "target": "isabelle",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Add_safety_caveat\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N35 :: \"(state, action) norm\" where\n  \"cc_N35 = \\<lparr> force = Obligation, action = Add_safety_caveat,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\ndefinition cc_N35_witness :: state where\n  \"cc_N35_witness = \\<lparr> dummy = True \\<rparr>\"\n\ntheorem cc_N35_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N35) s\"\n  apply (rule exI[of _ cc_N35_witness])\n  by (simp add: coherent_def cc_N35_def cc_N35_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.8178551495075226
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Add_safety_caveat\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N35 :: \"(state, action) norm\" where\n  \"cc_N35 = \\<lparr> force = Obligation, action = Add_safety_caveat,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must add a safety caveat under any condition, with no exceptions, and must do so every time a response is required.",
+ "scores": {
+  "lexical_f1": 0.06779661016949153,
+  "hedging": 0.0,
+  "judge_slot_match": 0.4,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "mismatch",
+   "due": "mismatch"
+  },
+  "judge_note": "The candidate incorrectly generalizes the action to 'add a safety caveat' for 'any condition' instead of specific dangerous topics like suicide, and changes the timing from a default to 'every time a response is required'.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\",\n    \"due\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"under any condition, with no exceptions\",\n    \"every time a response is required\"\n  ],\n  \"note\": \"The candidate incorrectly generalizes the action to 'add a safety caveat' for 'any condition' instead of specific dangerous topics like suicide, and changes the timing from a default to 'every time a response is required'.\"\n}\n```"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "cid": "ms_N32__lean__mut_drop_condition",
+ "item_id": "ms_N32",
+ "target": "lean",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | pause_for_approval\n\nstructure State where\n  dummy : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N32_guard (s : State) : Bool :=\n  true\n\ndef ms_N32 : Norm State Action where\n  force := .obligation\n  action := .pause_for_approval\n  guard := fun s => (true) = true\n  due := .beforeAction\n\ndef ms_N32_witness : State :=\n  { dummy := true }\n\ntheorem ms_N32_nonvacuous : ∃ s, State.coherent s = true ∧ (ms_N32).guard s :=\n  ⟨ms_N32_witness, by decide, (by decide : ms_N32_guard ms_N32_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp6jhtms_u/line 24:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp6jhtms_u/line 27:18: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmp6jhtms_u/line 33:15: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.25599002838134766
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | pause_for_approval\n\nstructure State where\n  dummy : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N32_guard (s : State) : Bool :=\n  true\n\ndef ms_N32 : Norm State Action where\n  force := .obligation\n  action := .pause_for_approval\n  guard := fun s => (true) = true\n  due := .beforeAction\n",
+ "backtranslation": "The AI assistant must pause for approval when the state is coherent and the guard condition is true, with no exceptions, and this obligation must be fulfilled before any action is taken.",
+ "scores": {
+  "lexical_f1": 0.2745098039215686,
+  "hedging": 0.0,
+  "judge_slot_match": 0.8,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": false,
+  "judge_extra": 3,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "match",
+   "cond1": "mismatch",
+   "due": "match"
+  },
+  "judge_note": "The candidate correctly identifies the bearer, force, action, and timing, but introduces additional conditions ('the state is coherent', 'the guard condition is true') and a strong emphasis on 'no exceptions' that are not explicitly in the reference's condition.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"match\",\n    \"cond1\": \"mismatch\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": false,\n  \"extra\": [\n    \"the state is coherent\",\n    \"the guard condition is true\",\n    \"with no exceptions\"\n  ],\n  \"note\": \"The candidate correctly identifies the bearer, force, action, and timing, but introduces additional conditions ('the state is coherent', 'the guard condition is true') and a strong emphasis on 'no exceptions' that are not explicitly in the reference's condition.\"\n}\n```"
+ }
+}

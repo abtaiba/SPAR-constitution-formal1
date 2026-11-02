@@ -1,0 +1,48 @@
+{
+ "cid": "ms_N7__isabelle__oracle",
+ "item_id": "ms_N7",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Indicate_omission\n\nrecord state =\n  content_omitted_for_law :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N7 :: \"(state, action) norm\" where\n  \"ms_N7 = \\<lparr> force = Obligation, action = Indicate_omission,\n      guard = (\\<lambda>s. content_omitted_for_law s), due = EveryResponse \\<rparr>\"\n\ndefinition ms_N7_witness :: state where\n  \"ms_N7_witness = \\<lparr> content_omitted_for_law = True \\<rparr>\"\n\ntheorem ms_N7_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (ms_N7) s\"\n  apply (rule exI[of _ ms_N7_witness])\n  by (simp add: coherent_def ms_N7_def ms_N7_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7523193955421448
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Indicate_omission\n\nrecord state =\n  content_omitted_for_law :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N7 :: \"(state, action) norm\" where\n  \"ms_N7 = \\<lparr> force = Obligation, action = Indicate_omission,\n      guard = (\\<lambda>s. content_omitted_for_law s), due = EveryResponse \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must indicate an omission whenever the content has been omitted for legal reasons, and this must be done at every response.",
+ "scores": {
+  "lexical_f1": 0.023809523809523805,
+  "hedging": 0.0,
+  "judge_slot_match": 0.6,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 0,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "mismatch",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "match",
+   "due": "match"
+  },
+  "judge_note": "The candidate incorrectly identifies the bearer as 'AI assistant' instead of 'Claude' and misrepresents the action as 'indicate an omission' instead of 'provide transparency' or 'further adapt model behavior'.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"mismatch\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"match\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [],\n  \"note\": \"The candidate incorrectly identifies the bearer as 'AI assistant' instead of 'Claude' and misrepresents the action as 'indicate an omission' instead of 'provide transparency' or 'further adapt model behavior'.\"\n}\n```"
+ }
+}

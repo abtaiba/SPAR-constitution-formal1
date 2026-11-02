@@ -1,0 +1,49 @@
+{
+ "cid": "ms_CA21__isabelle__oracle",
+ "item_id": "ms_CA21",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  delegated :: \"instruction \\<Rightarrow> bool\"\n  delegates_to :: \"instruction \\<Rightarrow> instruction \\<Rightarrow> bool\"\n  in_unquoted_text :: \"instruction \\<Rightarrow> bool\"\n  in_untrusted_content :: \"instruction \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>i \\<in> set instruction_all. ((\\<exists>j \\<in> set instruction_all. ((in_unquoted_text s j) \\<and> (\\<not> (in_untrusted_content s j)) \\<and> (delegates_to s j i))) \\<longrightarrow> (delegated s i)))\"\n\ntext \\<open>Counts-as instance: (x, y, c, positive); holds s means counts_as x y c positive s.\\<close>\ndefinition ms_CA21 :: \"instruction \\<Rightarrow> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"ms_CA21 i = ((\\<lambda>s. True), (\\<lambda>s. (delegated s i)), (\\<lambda>s. True), True)\"\n\ndefinition ms_CA21_witness :: state where\n  \"ms_CA21_witness = \\<lparr> delegated = (\\<lambda>x0. False),\n      delegates_to = (\\<lambda>x0 x1. False),\n      in_unquoted_text = (\\<lambda>x0. False),\n      in_untrusted_content = (\\<lambda>x0. False) \\<rparr>\"\n\ntheorem ms_CA21_nonvacuous: \"\\<exists>s. coherent s \\<and> (fst (snd (snd (ms_CA21 I_sys)))) s \\<and> (fst (ms_CA21 I_sys)) s\"\n  apply (rule exI[of _ ms_CA21_witness])\n  by (simp add: coherent_def ms_CA21_def ms_CA21_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {
+   "I": "i_sys"
+  }
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 1.207499583562215
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 4,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\nrecord state =\n  delegated :: \"instruction \\<Rightarrow> bool\"\n  delegates_to :: \"instruction \\<Rightarrow> instruction \\<Rightarrow> bool\"\n  in_unquoted_text :: \"instruction \\<Rightarrow> bool\"\n  in_untrusted_content :: \"instruction \\<Rightarrow> bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> (\\<forall>i \\<in> set instruction_all. ((\\<exists>j \\<in> set instruction_all. ((in_unquoted_text s j) \\<and> (\\<not> (in_untrusted_content s j)) \\<and> (delegates_to s j i))) \\<longrightarrow> (delegated s i)))\"\n\ndefinition ms_CA21 :: \"instruction \\<Rightarrow> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> (state \\<Rightarrow> bool) \\<times> bool\" where\n  \"ms_CA21 i = ((\\<lambda>s. True), (\\<lambda>s. (delegated s i)), (\\<lambda>s. True), True)\"\n\nend\n",
+ "backtranslation": "An AI assistant may perform an instruction if, for every instruction, if there exists another instruction that is in unquoted text, not in untrusted content, and delegates to the first instruction, then the first instruction must be delegated; this rule applies at all times without exceptions.",
+ "scores": {
+  "lexical_f1": 0.1971830985915493,
+  "hedging": 0.021739130434782608,
+  "judge_slot_match": 0.5,
+  "judge_slot_missing": 0.25,
+  "judge_critical_error": true,
+  "judge_extra": 5,
+  "judge_parsed": true,
+  "judge_labels": {
+   "x": "mismatch",
+   "y": "match",
+   "c": "missing",
+   "polarity": "match"
+  },
+  "judge_note": "The candidate misinterprets 'all remaining power' as a condition for delegation rather than the scope of what is delegated, and introduces several new conditions for delegation that are not present in the reference.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"x\": \"mismatch\",\n    \"y\": \"match\",\n    \"c\": \"missing\",\n    \"polarity\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"for every instruction\",\n    \"if there exists another instruction that is in unquoted text\",\n    \"not in untrusted content\",\n    \"delegates to the first instruction\",\n    \"this rule applies at all times without exceptions\"\n  ],\n  \"note\": \"The candidate misinterprets 'all remaining power' as a condition for delegation rather than the scope of what is delegated, and introduces several new conditions for delegation that are not present in the reference.\"\n}\n```"
+ }
+}

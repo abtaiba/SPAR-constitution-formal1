@@ -1,0 +1,93 @@
+{
+  "config": {
+    "run_id": "pilot",
+    "items": [
+      "/Users/taibaabid/Desktop/spar fall 2026/week5/harness/runs/small_or_v3/ms/items.jsonl"
+    ],
+    "splits": [
+      "dataset"
+    ],
+    "reference": "standalone",
+    "syntax_example": true,
+    "targets": [
+      "lean",
+      "isabelle"
+    ],
+    "conditions": [
+      "oracle",
+      "direct",
+      "direct_fewshot",
+      "schema",
+      "direct_refine",
+      "schema_refine"
+    ],
+    "mutations": [
+      "flip_force",
+      "drop_exception",
+      "drop_condition"
+    ],
+    "fewshot_k": 2,
+    "vocab": "slice",
+    "refine": {
+      "max_iters": 3,
+      "soft_feedback": true
+    },
+    "formal_tokens": 2048,
+    "lean_timeout": 120,
+    "isabelle_timeout": 300,
+    "isabelle_jobs": 4,
+    "models": {
+      "formaliser": {
+        "provider": "openrouter",
+        "model": "qwen/qwen3-coder",
+        "workers": 16,
+        "structured": true
+      },
+      "backtranslator": {
+        "provider": "openrouter",
+        "model": "microsoft/phi-4",
+        "workers": 16
+      },
+      "judge": {
+        "provider": "openrouter",
+        "model": "google/gemini-2.5-flash",
+        "workers": 16
+      }
+    },
+    "metrics": {
+      "nli": false,
+      "embed": false,
+      "judge": true
+    },
+    "backtranslate": {
+      "drop_witness": true,
+      "glossary": false
+    },
+    "runs_dir": "/Users/taibaabid/Desktop/spar fall 2026/week5/harness/runs/small_or_v3/ms/runs",
+    "base_dir": "/Users/taibaabid/Desktop/spar fall 2026/week5/harness"
+  },
+  "n_items": 20,
+  "items": [
+    "ms_N1",
+    "ms_N4",
+    "ms_N7",
+    "ms_N20",
+    "ms_N22",
+    "ms_N25",
+    "ms_N27",
+    "ms_N32",
+    "ms_N34",
+    "ms_N37",
+    "ms_N39",
+    "ms_N42",
+    "ms_N44",
+    "ms_N47",
+    "ms_N49",
+    "ms_CA2",
+    "ms_CA4",
+    "ms_CA7",
+    "ms_CA9",
+    "ms_CA12"
+  ],
+  "started": "2026-11-02 01:27:47"
+}

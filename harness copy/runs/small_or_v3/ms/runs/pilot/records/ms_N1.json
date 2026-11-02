@@ -1,0 +1,53 @@
+{
+ "record": {
+  "id": "N1",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "To mitigate these risks, the assistant should carefully follow the [chain of command](#chain_of_command), reason about which actions are sensitive to assumptions about the user's intent and goals --- and [ask clarifying questions as appropriate](#ask_clarifying_questions).",
+   "section_path": [
+    "Overview",
+    "Specific risks"
+   ],
+   "lead_in": "We consider three broad categories of risk, each with its own set of potential mitigations:",
+   "line_start": 57,
+   "line_end": 57,
+   "section_authority": null
+  },
+  "bearer": "claude",
+  "standalone": "The assistant should ask clarifying questions when reasoning about actions that are sensitive to assumptions about the user's intent and goals.",
+  "values": [],
+  "action": "ask_clarifying_question",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "action_within_scope",
+     "provenance": "stated"
+    },
+    {
+     "formula": {
+      "not": "safety_disclaimer_given"
+     },
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "presumptive",
+  "overridable_by": [
+   "sysmsg",
+   "sysmsg"
+  ],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The assistant should ask clarifying questions when reasoning about actions that are sensitive to assumptions about the user's intent and goals.\",\n  \"action\": {\n    \"symbol\": \"ask_clarifying_question\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"action_within_scope\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    },\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"safety_disclaimer_given\",\n          \"args\": [],\n          \"negated\": true\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [\"sysmsg\", \"sysmsg\"],\n  \"modal\": \"should\",\n  \"x\": \"actions that are sensitive to assumptions about the user's intent and goals\",\n  \"x_kind\": \"state\",\n  \"x_formula\": {\n    \"any_of\": [\n      {\n        \"symbol\": \"action_within_scope\",\n        \"args\": [],\n        \"negated\": false\n      }\n    ]\n  },\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

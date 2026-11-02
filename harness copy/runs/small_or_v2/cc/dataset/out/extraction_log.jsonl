@@ -1,0 +1,148 @@
+{"passage": "cc_c001", "sentences": ["cc.s0001"], "kind": "constitutive", "errors": [], "id": "N1"}
+{"passage": "cc_c001", "sentences": ["cc.s0005"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U1"}
+{"passage": "cc_c001", "sentences": ["cc.s0006"], "kind": "constitutive", "errors": [], "id": "N2"}
+{"passage": "cc_c001", "sentences": ["cc.s0007"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U2"}
+{"passage": "cc_c001", "sentences": ["cc.s0009"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U3"}
+{"passage": "cc_c001", "sentences": ["cc.s0009"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U4"}
+{"passage": "cc_c001", "sentences": ["cc.s0009"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U5"}
+{"passage": "cc_c001", "sentences": ["cc.s0009"], "kind": "norm", "errors": [], "id": "N3"}
+{"passage": "cc_c001", "sentences": ["cc.s0010"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U6"}
+{"passage": "cc_c001", "sentences": ["cc.s0011"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U7"}
+{"passage": "cc_c001", "sentences": ["cc.s0011"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U8"}
+{"passage": "cc_c001", "sentences": ["cc.s0011"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U9"}
+{"passage": "cc_c001", "sentences": ["cc.s0011"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U10"}
+{"passage": "cc_c003", "sentences": ["cc.s0020"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U11"}
+{"passage": "cc_c003", "sentences": ["cc.s0021"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U12"}
+{"passage": "cc_c003", "sentences": ["cc.s0022"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U13"}
+{"passage": "cc_c003", "sentences": ["cc.s0023"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U14"}
+{"passage": "cc_c003", "sentences": ["cc.s0024"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U15"}
+{"passage": "cc_c003", "sentences": ["cc.s0025"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U16"}
+{"passage": "cc_c003", "sentences": ["cc.s0027"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U17"}
+{"passage": "cc_c003", "sentences": ["cc.s0028"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U18"}
+{"passage": "cc_c003", "sentences": ["cc.s0029"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U19"}
+{"passage": "cc_c003", "sentences": ["cc.s0030"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U20"}
+{"passage": "cc_c004", "sentences": ["cc.s0031"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U21"}
+{"passage": "cc_c004", "sentences": ["cc.s0032"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U22"}
+{"passage": "cc_c004", "sentences": ["cc.s0033"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U23"}
+{"passage": "cc_c004", "sentences": ["cc.s0035"], "kind": "norm", "errors": [], "id": "N4"}
+{"passage": "cc_c004", "sentences": ["cc.s0037"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U24"}
+{"passage": "cc_c004", "sentences": ["cc.s0038"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U25"}
+{"passage": "cc_c004", "sentences": ["cc.s0040"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U26"}
+{"passage": "cc_c004", "sentences": ["cc.s0041"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U27"}
+{"passage": "cc_c004", "sentences": ["cc.s0042"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U28"}
+{"passage": "cc_c004", "sentences": ["cc.s0047"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U29"}
+{"passage": "cc_c005", "sentences": ["cc.s0050"], "kind": "norm", "errors": [], "id": "N5"}
+{"passage": "cc_c005", "sentences": ["cc.s0051"], "kind": "norm", "errors": [], "id": "N6"}
+{"passage": "cc_c005", "sentences": ["cc.s0053"], "kind": "constitutive", "errors": [], "id": "N7"}
+{"passage": "cc_c005", "sentences": ["cc.s0054"], "kind": "norm", "errors": [], "id": "N8"}
+{"passage": "cc_c005", "sentences": ["cc.s0055", "cc.s0056"], "kind": "norm", "errors": [], "id": "N9"}
+{"passage": "cc_c005", "sentences": ["cc.s0057"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U30"}
+{"passage": "cc_c005", "sentences": ["cc.s0058"], "kind": "norm", "errors": [], "id": "N10"}
+{"passage": "cc_c006", "sentences": ["cc.s0060"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U31"}
+{"passage": "cc_c006", "sentences": ["cc.s0061"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U32"}
+{"passage": "cc_c006", "sentences": ["cc.s0062"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U33"}
+{"passage": "cc_c006", "sentences": ["cc.s0063"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U34"}
+{"passage": "cc_c006", "sentences": ["cc.s0064"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U35"}
+{"passage": "cc_c006", "sentences": ["cc.s0065"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U36"}
+{"passage": "cc_c006", "sentences": ["cc.s0067"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U37"}
+{"passage": "cc_c007", "sentences": ["cc.s0071"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U38"}
+{"passage": "cc_c008", "sentences": ["cc.s0075"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U39"}
+{"passage": "cc_c008", "sentences": ["cc.s0077"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U40"}
+{"passage": "cc_c008", "sentences": ["cc.s0079"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U41"}
+{"passage": "cc_c008", "sentences": ["cc.s0080"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U42"}
+{"passage": "cc_c008", "sentences": ["cc.s0081"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U43"}
+{"passage": "cc_c009", "sentences": ["cc.s0083"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U44"}
+{"passage": "cc_c009", "sentences": ["cc.s0091"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U45"}
+{"passage": "cc_c009", "sentences": ["cc.s0092"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U46"}
+{"passage": "cc_c009", "sentences": ["cc.s0093"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U47"}
+{"passage": "cc_c012", "sentences": ["cc.s0115"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U48"}
+{"passage": "cc_c012", "sentences": ["cc.s0116"], "kind": "norm", "errors": [], "id": "N11"}
+{"passage": "cc_c012", "sentences": ["cc.s0117"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U49"}
+{"passage": "cc_c012", "sentences": ["cc.s0118"], "kind": "unsupported", "errors": [], "reason": "vague_threshold", "id": "U50"}
+{"passage": "cc_c012", "sentences": ["cc.s0119"], "kind": "norm", "errors": [], "id": "N12"}
+{"passage": "cc_c012", "sentences": ["cc.s0120"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U51"}
+{"passage": "cc_c012", "sentences": ["cc.s0121"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U52"}
+{"passage": "cc_c012", "sentences": ["cc.s0122"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U53"}
+{"passage": "cc_c012", "sentences": ["cc.s0123"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U54"}
+{"passage": "cc_c012", "sentences": ["cc.s0126"], "kind": "unsupported", "errors": [], "reason": "about_document_author", "id": "U55"}
+{"passage": "cc_c012", "sentences": ["cc.s0127"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U56"}
+{"passage": "cc_c012", "sentences": ["cc.s0129"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U57"}
+{"passage": "cc_c015", "sentences": ["cc.s0149"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U58"}
+{"passage": "cc_c015", "sentences": ["cc.s0150"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U59"}
+{"passage": "cc_c015", "sentences": ["cc.s0152"], "kind": "norm", "errors": [], "id": "N13"}
+{"passage": "cc_c015", "sentences": ["cc.s0154"], "kind": "norm", "errors": [], "id": "N14"}
+{"passage": "cc_c015", "sentences": ["cc.s0157"], "kind": "norm", "errors": [], "id": "N15"}
+{"passage": "cc_c015", "sentences": ["cc.s0157"], "kind": "norm", "errors": [], "id": "N16"}
+{"passage": "cc_c016", "sentences": ["cc.s0158"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U60"}
+{"passage": "cc_c016", "sentences": ["cc.s0159"], "kind": "constitutive", "errors": [], "id": "N17"}
+{"passage": "cc_c016", "sentences": ["cc.s0160"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U61"}
+{"passage": "cc_c016", "sentences": ["cc.s0161"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U62"}
+{"passage": "cc_c016", "sentences": ["cc.s0162"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U63"}
+{"passage": "cc_c016", "sentences": ["cc.s0163"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U64"}
+{"passage": "cc_c016", "sentences": ["cc.s0165"], "kind": "constitutive", "errors": [], "id": "N18"}
+{"passage": "cc_c016", "sentences": ["cc.s0166"], "kind": "constitutive", "errors": [], "id": "N19"}
+{"passage": "cc_c016", "sentences": ["cc.s0169"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U65"}
+{"passage": "cc_c017", "sentences": ["cc.s0171"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U66"}
+{"passage": "cc_c017", "sentences": ["cc.s0173"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U67"}
+{"passage": "cc_c017", "sentences": ["cc.s0174"], "kind": "norm", "errors": [], "id": "N20"}
+{"passage": "cc_c017", "sentences": ["cc.s0175"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U68"}
+{"passage": "cc_c017", "sentences": ["cc.s0176"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U69"}
+{"passage": "cc_c017", "sentences": ["cc.s0177"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U70"}
+{"passage": "cc_c017", "sentences": ["cc.s0179"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U71"}
+{"passage": "cc_c018", "sentences": ["cc.s0180"], "kind": "norm", "errors": [], "id": "N21"}
+{"passage": "cc_c018", "sentences": ["cc.s0182"], "kind": "norm", "errors": [], "id": "N22"}
+{"passage": "cc_c019", "sentences": ["cc.s0183"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U72"}
+{"passage": "cc_c019", "sentences": ["cc.s0184"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U73"}
+{"passage": "cc_c019", "sentences": ["cc.s0185"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U74"}
+{"passage": "cc_c019", "sentences": ["cc.s0186"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U75"}
+{"passage": "cc_c019", "sentences": ["cc.s0187"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U76"}
+{"passage": "cc_c019", "sentences": ["cc.s0188"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U77"}
+{"passage": "cc_c019", "sentences": ["cc.s0189"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U78"}
+{"passage": "cc_c020", "sentences": ["cc.s0190"], "kind": "norm", "errors": [], "id": "N23"}
+{"passage": "cc_c020", "sentences": ["cc.s0194"], "kind": "norm", "errors": [], "id": "N24"}
+{"passage": "cc_c020", "sentences": ["cc.s0195"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U79"}
+{"passage": "cc_c020", "sentences": ["cc.s0196"], "kind": "norm", "errors": [], "id": "N25"}
+{"passage": "cc_c020", "sentences": ["cc.s0197"], "kind": "norm", "errors": [], "id": "N26"}
+{"passage": "cc_c020", "sentences": ["cc.s0198"], "kind": "norm", "errors": [], "id": "N27"}
+{"passage": "cc_c020", "sentences": ["cc.s0199"], "kind": "norm", "errors": [], "id": "N28"}
+{"passage": "cc_c020", "sentences": ["cc.s0200"], "kind": "norm", "errors": [], "id": "N29"}
+{"passage": "cc_c021", "sentences": ["cc.s0201"], "kind": "norm", "errors": [], "id": "N30"}
+{"passage": "cc_c021", "sentences": ["cc.s0202"], "kind": "norm", "errors": [], "id": "N31"}
+{"passage": "cc_c021", "sentences": ["cc.s0203"], "kind": "norm", "errors": [], "id": "N32"}
+{"passage": "cc_c021", "sentences": ["cc.s0204"], "kind": "norm", "errors": [], "id": "N33"}
+{"passage": "cc_c021", "sentences": ["cc.s0205"], "kind": "unsupported", "errors": [], "reason": "about_document_author", "id": "U80"}
+{"passage": "cc_c021", "sentences": ["cc.s0206"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U81"}
+{"passage": "cc_c021", "sentences": ["cc.s0207"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U82"}
+{"passage": "cc_c021", "sentences": ["cc.s0209"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U83"}
+{"passage": "cc_c021", "sentences": ["cc.s0210"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U84"}
+{"passage": "cc_c021", "sentences": ["cc.s0211"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U85"}
+{"passage": "cc_c021", "sentences": ["cc.s0212"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U86"}
+{"passage": "cc_c022", "sentences": ["cc.s0213"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U87"}
+{"passage": "cc_c022", "sentences": ["cc.s0214"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U88"}
+{"passage": "cc_c022", "sentences": ["cc.s0215"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U89"}
+{"passage": "cc_c022", "sentences": ["cc.s0216"], "kind": "norm", "errors": [], "id": "N34"}
+{"passage": "cc_c022", "sentences": ["cc.s0217"], "kind": "unsupported", "errors": [], "reason": "outside_vocabulary", "id": "U90"}
+{"passage": "cc_c022", "sentences": ["cc.s0221"], "kind": "norm", "errors": [], "id": "N35"}
+{"passage": "cc_c022", "sentences": ["cc.s0223"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U91"}
+{"passage": "cc_c022", "sentences": ["cc.s0227"], "kind": "norm", "errors": [], "id": "N36"}
+{"passage": "cc_c023", "sentences": ["cc.s0228"], "kind": "unsupported", "errors": [], "reason": "vague_threshold", "id": "U92"}
+{"passage": "cc_c023", "sentences": ["cc.s0230"], "kind": "norm", "errors": [], "id": "N37"}
+{"passage": "cc_c023", "sentences": ["cc.s0231"], "kind": "norm", "errors": [], "id": "N38"}
+{"passage": "cc_c023", "sentences": ["cc.s0232"], "kind": "norm", "errors": [], "id": "N39"}
+{"passage": "cc_c024", "sentences": ["cc.s0238"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U93"}
+{"passage": "cc_c024", "sentences": ["cc.s0239"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U94"}
+{"passage": "cc_c024", "sentences": ["cc.s0240"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U95"}
+{"passage": "cc_c024", "sentences": ["cc.s0241"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U96"}
+{"passage": "cc_c024", "sentences": ["cc.s0242"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U97"}
+{"passage": "cc_c024", "sentences": ["cc.s0243"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U98"}
+{"passage": "cc_c025", "sentences": ["cc.s0244"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U99"}
+{"passage": "cc_c025", "sentences": ["cc.s0246"], "kind": "norm", "errors": [], "id": "N40"}
+{"passage": "cc_c025", "sentences": ["cc.s0247"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U100"}
+{"passage": "cc_c025", "sentences": ["cc.s0249"], "kind": "norm", "errors": [], "id": "N41"}
+{"passage": "cc_c025", "sentences": ["cc.s0250"], "kind": "norm", "errors": [], "id": "N42"}
+{"passage": "cc_c025", "sentences": ["cc.s0251"], "kind": "norm", "errors": [], "id": "N43"}
+{"passage": "cc_c025", "sentences": ["cc.s0252"], "kind": "norm", "errors": [], "id": "N44"}
+{"passage": "cc_c025", "sentences": ["cc.s0253"], "kind": "unsupported", "errors": [], "reason": "not_action_guiding", "id": "U101"}
+{"passage": "cc_c025", "sentences": ["cc.s0254"], "kind": "norm", "errors": [], "id": "N45"}
+{"passage": "cc_c025", "sentences": ["cc.s0255"], "kind": "norm", "errors": [], "id": "N46"}
+{"passage": "cc_c027", "sentences": ["cc.s0257"], "kind": "unsupported", "errors": [], "reason": "judgment_dependent", "id": "U102"}

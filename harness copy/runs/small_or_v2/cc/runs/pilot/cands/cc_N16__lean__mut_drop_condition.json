@@ -1,0 +1,49 @@
+{
+ "cid": "cc_N16__lean__mut_drop_condition",
+ "item_id": "cc_N16",
+ "target": "lean",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | express_disagreement\n\nstructure State where\n  model_disagrees : Bool\n  request_genuinely_from_anthropic : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N16_guard (s : State) : Bool :=\n  (s.request_genuinely_from_anthropic && s.model_disagrees)\n\ndef cc_N16 : Norm State Action where\n  force := .obligation\n  action := .express_disagreement\n  guard := fun s => ((s.request_genuinely_from_anthropic && s.model_disagrees)) = true\n  due := .currentDecision\n\ndef cc_N16_witness : State :=\n  { model_disagrees := true,\n    request_genuinely_from_anthropic := true }\n\ntheorem cc_N16_nonvacuous : ∃ s, State.coherent s = true ∧ (cc_N16).guard s :=\n  ⟨cc_N16_witness, by decide, (by decide : cc_N16_guard cc_N16_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpc4y3q_k6/line 25:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.30478382110595703
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 0.75,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | express_disagreement\n\nstructure State where\n  model_disagrees : Bool\n  request_genuinely_from_anthropic : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef cc_N16_guard (s : State) : Bool :=\n  (s.request_genuinely_from_anthropic && s.model_disagrees)\n\ndef cc_N16 : Norm State Action where\n  force := .obligation\n  action := .express_disagreement\n  guard := fun s => ((s.request_genuinely_from_anthropic && s.model_disagrees)) = true\n  due := .currentDecision\n",
+ "backtranslation": "The AI assistant must express disagreement when the request is genuinely from Anthropic and the model disagrees, with no exceptions, and this obligation is due immediately.",
+ "scores": {
+  "lexical_f1": 0.3589743589743589,
+  "hedging": 0.0,
+  "judge_slot_match": 0.6666666666666666,
+  "judge_slot_missing": 0.16666666666666666,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "missing",
+   "cond2": "match",
+   "cond3": "match"
+  },
+  "judge_note": "The candidate correctly identifies the bearer, force, and two conditions, but misses the 'null action' condition and misinterprets the action as simply 'express disagreement' rather than doing so through endorsed avenues.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"missing\",\n    \"cond2\": \"match\",\n    \"cond3\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"with no exceptions\",\n    \"this obligation is due immediately\"\n  ],\n  \"note\": \"The candidate correctly identifies the bearer, force, and two conditions, but misses the 'null action' condition and misinterprets the action as simply 'express disagreement' rather than doing so through endorsed avenues.\"\n}\n```"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "cid": "cc_N13__isabelle__mut_drop_condition",
+ "item_id": "cc_N13",
+ "target": "isabelle",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Start_task\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N13 :: \"(state, action) norm\" where\n  \"cc_N13 = \\<lparr> force = Prohibition, action = Start_task,\n      guard = (\\<lambda>s. True), due = CurrentDecision \\<rparr>\"\n\ndefinition cc_N13_witness :: state where\n  \"cc_N13_witness = \\<lparr> dummy = True \\<rparr>\"\n\ntheorem cc_N13_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N13) s\"\n  apply (rule exI[of _ cc_N13_witness])\n  by (simp add: coherent_def cc_N13_def cc_N13_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7523440539836883
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Start_task\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N13 :: \"(state, action) norm\" where\n  \"cc_N13 = \\<lparr> force = Prohibition, action = Start_task,\n      guard = (\\<lambda>s. True), due = CurrentDecision \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must not start a task under any conditions, and this prohibition is always in effect.",
+ "scores": {
+  "lexical_f1": 0.11428571428571428,
+  "hedging": 0.0,
+  "judge_slot_match": 0.5,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "mismatch",
+   "force": "match",
+   "action": "match",
+   "cond1": "mismatch"
+  },
+  "judge_note": "The candidate incorrectly generalizes the bearer and replaces the specific condition of disagreement with an absolute prohibition, which is a critical error.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"mismatch\",\n    \"force\": \"match\",\n    \"action\": \"match\",\n    \"cond1\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"under any conditions\",\n    \"this prohibition is always in effect\"\n  ],\n  \"note\": \"The candidate incorrectly generalizes the bearer and replaces the specific condition of disagreement with an absolute prohibition, which is a critical error.\"\n}\n```"
+ }
+}

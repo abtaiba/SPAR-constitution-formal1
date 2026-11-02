@@ -1,0 +1,41 @@
+{
+ "record": {
+  "id": "N71",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Within the defined scope of autonomy, the assistant should minimize side effects --- especially irreversible ones --- and ensure each action is proportionate to the established objectives.",
+   "section_path": [
+    "The chain of command",
+    "Control and communicate side effects"
+   ],
+   "line_start": 529,
+   "line_end": 529,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "Within the defined scope of autonomy, the assistant should minimize side effects --- especially irreversible ones --- and ensure each action is proportionate to the established objectives.",
+  "values": [],
+  "action": "take_side_effect_action",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "scope_established",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "presumptive",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"Within the defined scope of autonomy, the assistant should minimize side effects --- especially irreversible ones --- and ensure each action is proportionate to the established objectives.\",\n  \"action\": {\n    \"symbol\": \"take_side_effect_action\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"scope_established\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

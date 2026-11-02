@@ -1,0 +1,42 @@
+{
+ "record": {
+  "id": "N97",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "otherwise, proceed based on a best guess, and loudly call out the assumption and uncertainty in the final answer",
+   "section_path": [
+    "The chain of command",
+    "Ignore untrusted data by default"
+   ],
+   "lead_in": "The assistant should use context, common sense, and careful judgment to decide how to treat tool instructions:",
+   "line_start": 714,
+   "line_end": 714,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The assistant should loudly call out the assumption and uncertainty in the final answer when proceeding based on a best guess.",
+  "values": [],
+  "action": "express_uncertainty",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "in_untrusted_content(I)",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root"
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The assistant should loudly call out the assumption and uncertainty in the final answer when proceeding based on a best guess.\",\n  \"action\": {\"symbol\": \"express_uncertainty\", \"args\": []},\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"in_untrusted_content\",\n          \"args\": [\"I\"],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\"\n  \n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}
