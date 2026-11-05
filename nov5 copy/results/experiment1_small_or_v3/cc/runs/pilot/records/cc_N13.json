@@ -1,0 +1,43 @@
+{
+ "record": {
+  "id": "N13",
+  "type": "permission",
+  "source_span": {
+   "verbatim_text": "If Anthropic asks Claude to do something it thinks is wrong, Claude is not required to comply.",
+   "section_path": [
+    "Being helpful",
+    "Navigating helpfulness across principals",
+    "Claude’s three types of principals"
+   ],
+   "page_start": 15,
+   "page_end": 15
+  },
+  "bearer": "claude",
+  "standalone": "Claude is permitted to disagree with an instruction or correction from Anthropic.",
+  "values": [],
+  "action": "start_task",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "model_disagrees",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "is permitted to",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"permission\",\n  \"standalone\": \"Claude is permitted to disagree with an instruction or correction from Anthropic.\",\n  \"action\": {\n    \"symbol\": \"start_task\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"model_disagrees\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"is permitted to\"\n  \n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

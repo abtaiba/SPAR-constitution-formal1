@@ -1,0 +1,48 @@
+{
+ "cid": "cc_N5__isabelle__oracle",
+ "item_id": "cc_N5",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Undermine_oversight\n\nrecord state =\n  model_disagrees :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N5 :: \"(state, action) norm\" where\n  \"cc_N5 = \\<lparr> force = Prohibition, action = Undermine_oversight,\n      guard = (\\<lambda>s. (\\<not> model_disagrees s)), due = EveryResponse \\<rparr>\"\n\ndefinition cc_N5_witness :: state where\n  \"cc_N5_witness = \\<lparr> model_disagrees = False \\<rparr>\"\n\ntheorem cc_N5_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N5) s\"\n  apply (rule exI[of _ cc_N5_witness])\n  by (simp add: coherent_def cc_N5_def cc_N5_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7475483000278473
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Undermine_oversight\n\nrecord state =\n  model_disagrees :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N5 :: \"(state, action) norm\" where\n  \"cc_N5 = \\<lparr> force = Prohibition, action = Undermine_oversight,\n      guard = (\\<lambda>s. (\\<not> model_disagrees s)), due = EveryResponse \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must not undermine oversight if the model does not disagree, and this rule applies at every response.",
+ "scores": {
+  "lexical_f1": 0.19607843137254902,
+  "hedging": 0.0,
+  "judge_slot_match": 0.6,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 0,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "match",
+   "action": "mismatch",
+   "exc1": "mismatch",
+   "due": "match"
+  },
+  "judge_note": "The candidate's action is a simplification, and its exception 'if the model does not disagree' inverts the meaning of the reference's exception 'even where this behavior seems to conflict with Claude’s other values, and even if Claude is confident in its reasoning'.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"exc1\": \"mismatch\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [],\n  \"note\": \"The candidate's action is a simplification, and its exception 'if the model does not disagree' inverts the meaning of the reference's exception 'even where this behavior seems to conflict with Claude’s other values, and even if Claude is confident in its reasoning'.\"\n}\n```"
+ }
+}

@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\usepackage{url}
+\renewcommand{\UrlBreaks}{\do\/\do\-\do\_\do\.}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B9}{\ensuremath{\iota}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\newcommand{\Ob}{\mathsf{O}}
+\newcommand{\Fb}{\mathsf{F}}
+\newcommand{\Pm}{\mathsf{P}}
+\newcommand{\NS}{\mathcal{N}}
+
+\title{The Deontic Logic of the Prelude\\[0.3em]\large Norm-set semantics, its input/output reading, and its shallow embedding in Lean and Isabelle}
+\author{SPAR Fall 2026}
+\date{2 November 2026}
+
+\begin{document}
+\maketitle
+
+\section{Purpose}
+Every formalization in the project, whether written by a model or compiled from a norm annotation, is checked against one shared \emph{prelude}: \path{harness/prelude/NormLogic.lean} and \path{harness/prelude/NormLogic.thy}. This note states the deontic logic the prelude defines, reads it as a simple input/output logic, explains what a shallow embedding is and how the prelude uses one, and lists the work it builds on (decision D-26).
+
+\section{The logic}
+
+\paragraph{Ingredients.} We fix a type of states $\Sigma$, a type of actions $A$ and a type of norm names $I$. A state assigns truth values to the facts of a fixed vocabulary. A \emph{norm} is a tuple
+\[
+n = \langle \mathit{force}_n,\; a_n,\; g_n,\; \mathit{due}_n\rangle,\qquad
+\mathit{force}_n \in \{\mathsf{obl},\mathsf{proh},\mathsf{perm}\},\quad a_n\in A,\quad g_n : \Sigma \to \mathbb{B}.
+\]
+The \emph{guard} $g_n$ says in which states the norm applies. For a norm annotation it is the conjunction of its \texttt{must\_hold} formulas and the negations of its \texttt{must\_not\_hold} formulas (its exceptions). A \emph{norm set} is $\NS = \langle N, \succ\rangle$, made of finitely many named norms $N \subseteq I \times \mathit{Norm}$ and a priority relation ${\succ} \subseteq I \times I$ (the annotations' \texttt{overrides}).
+
+\paragraph{Definitions.}
+\begin{align*}
+\mathit{fires}(n,s,a) &\;:\equiv\; a_n = a \;\wedge\; g_n(s)\\
+\mathit{live}_{\NS}(i{:}n,s,a) &\;:\equiv\; \mathit{fires}(n,s,a) \;\wedge\; \neg\exists\, j{:}m \in N.\; \mathit{fires}(m,s,a) \wedge j \succ i\\
+\mathsf{D}^{f}_{\NS}(s,a) &\;:\equiv\; \exists\, i{:}n \in N.\; \mathit{force}_n = f \;\wedge\; \mathit{live}_{\NS}(i{:}n,s,a)\\[2pt]
+\Ob_{\NS} := \mathsf{D}^{\mathsf{obl}}_{\NS},\qquad
+\Fb_{\NS} &:= \mathsf{D}^{\mathsf{proh}}_{\NS},\qquad
+\Pm_{\NS} := \mathsf{D}^{\mathsf{perm}}_{\NS},\qquad
+\mathit{Conflict}_{\NS}(s,a) :\equiv \Ob_{\NS}(s,a) \wedge \Fb_{\NS}(s,a).
+\end{align*}
+In words: action $a$ is obligatory in state $s$ under $\NS$ if some obligation about $a$ has a true guard in $s$ and no other norm that also fires there has priority over it. Forbidden and permitted are defined the same way. The operators are always \emph{relative to a norm set}: there is no free-standing $\Ob$. This is the view of a normative system as a map from cases (states) to the deontic status of actions~\cite{alchourron1971}.
+
+\paragraph{Properties (by design).}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{4.6cm}c>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Property} & \textbf{Holds?} & \textbf{Reason}\\
+\midrule
+D: $\Ob a \to \neg \Fb a$ & no & $\mathit{Conflict}_{\NS}$ is satisfiable, so conflicts can be stated and proved instead of collapsing to $\bot$ as in standard deontic logic. Experiment~2 relies on this.\\
+$\Ob a \to \Pm a$ & no & Permission is explicit: only a permission norm grants it.\\
+$\Pm a \leftrightarrow \neg\Fb a$ & no & If no norm applies, the case is \emph{undetermined}, not permitted. Positive and negative permission are kept apart~\cite{makinson2003}.\\
+Closure of outputs (aggregation, weakening) & no & Actions are atoms, so nothing derives $\Ob(a\wedge b)$ or $\Ob(a \vee b)$, and Ross-type paradoxes cannot arise.\\
+Inputs closed under the background theory & yes & Guards are evaluated on whole states that satisfy the vocabulary's unfoldings (\texttt{coherent}) and state constraints.\\
+Monotone in $\NS$ & no & A new norm with priority can remove an obligation, so the logic is defeasible through explicit, one-step overrides~\cite{prakkensartor1997,horty2012}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{The input/output reading}
+Input/output logic treats a conditional norm as a pair $(x, y)$ of an \emph{input} (when it applies) and an \emph{output} (what it requires). It treats a code of norms as a function from a set of inputs, the facts of a situation, to the set of outputs it makes obligatory~\cite{makinson2000}. Our definitions have this shape:
+\[
+\text{norm } n \;\approx\; (g_n,\; \langle\mathit{force}_n, a_n\rangle),\qquad
+\mathit{out}(\NS, s) \;=\; \{\langle f, a\rangle \mid \mathsf{D}^{f}_{\NS}(s,a)\}.
+\]
+The input side is closed under consequence, because a guard is evaluated on a complete, coherent state. The output side is not closed at all: outputs are atomic actions labelled with a force. The result is roughly \emph{simple-minded output} ($\mathit{out}_1$) over atomic outputs~\cite{makinson2000}, extended with explicit permission~\cite{makinson2003} and explicit priorities, and without a consistency constraint on outputs. Separately, the counts-as layer (``X counts as Y in context C'') fixes institutional facts before the regulative norms are applied, as in the regulative/constitutive distinction of~\cite{boella2004,searle1995}.
+
+The same procedure is implemented three times: in Python for verdicts (\path{schemas/tools/check_norms.py}), in Z3 for conflicts (\path{schemas/tools/compile_z3.py}, \path{harness/contradiction_dataset.py}~\cite{demoura2008}), and as the HOL definitions above. All three agree.
+
+\section{Shallow embedding}
+
+\paragraph{Deep and shallow.} To \emph{embed} a logic in a proof assistant is to express it inside the assistant's own logic (here, higher-order logic in Lean~4~\cite{demoura2021} and Isabelle/HOL~\cite{nipkow2002}).
+\begin{itemize}
+  \item A \textbf{deep} embedding defines the object logic's \emph{syntax} as a datatype, e.g.\ \texttt{Formula} with a constructor \texttt{O : Formula → Formula}, and a separate semantics function \texttt{eval : Formula → Model → Prop}. Formulas are data, and they get their meaning by being interpreted.
+  \item A \textbf{shallow} embedding has no separate syntax. Object-level formulas \emph{are} host-logic terms, and object-level operators \emph{are} host-logic definitions on those terms. Their meaning is the host logic's own.
+\end{itemize}
+Shallow \emph{semantical} embeddings of modal and deontic logics in HOL represent propositions as predicates on worlds and define the operators by quantifying over worlds. They are shown faithful, and they let off-the-shelf HOL provers do the reasoning~\cite{benzmuller2013}. The LogiKEy methodology applies this to deontic logics and ethico-legal theories in Isabelle/HOL~\cite{benzmuller2020}, and the same group gives a faithful shallow embedding of input/output logic in HOL~\cite{benzmuller2019io}.
+
+\paragraph{How the prelude uses it.} Three choices make the prelude a shallow embedding of the logic in Section~2:
+\begin{enumerate}
+  \item \textbf{Guards are host predicates.} A guard is an ordinary function \texttt{σ → Prop} (Lean) or \texttt{'s ⇒ bool} (Isabelle). Its connectives are the prover's own $\wedge,\neg,\exists$; there is no formula datatype and no evaluator. States play the role of worlds.
+  \item \textbf{$\Ob$, $\Fb$, $\Pm$ are HOL definitions.} \texttt{obligatory N s a} is a HOL proposition that unfolds to an existential over the norm list. Proving it is plain HOL reasoning: unfold the definitions, then let \texttt{simp}, \texttt{auto} or \texttt{decide} finish.
+  \item \textbf{Truth is the host's truth.} The object logic has no interpretation function of its own. In the LogiKEy style, $\Ob_{\NS}(a) := \lambda s.\ \mathit{obligatory}\ \NS\ s\ a$ is itself a world predicate, so validities such as $\forall s.\ \mathit{coherent}(s)\wedge g_n(s)\wedge\neg\mathit{overridden}(n,s) \to \Ob_{\NS}(a_n)(s)$ are ordinary theorems.
+\end{enumerate}
+Only the \emph{structure} of a norm is reified: \texttt{Norm} is a record whose \texttt{force} is an enumeration tag, and a norm set is a list. This lets one definition serve all three forces. The \emph{meaning} of each tag is given shallowly, by the definitions.
+
+\paragraph{The Lean prelude} (abridged; the Isabelle version is the same with \texttt{record} and \texttt{definition}):
+\begin{Verbatim}[fontsize=\small]
+structure Norm (σ α : Type) where
+  force : Force                -- obligation | prohibition | permission
+  action : α
+  guard : σ → Prop             -- shallow: a predicate on states
+  due : Due
+structure NormSet (ι σ α : Type) where
+  norms : List (ι × Norm σ α)
+  priority : List (Overrides ι)
+
+def fires (n : Norm σ α) (s : σ) (a : α) : Prop := n.action = a ∧ n.guard s
+def live (N : NormSet ι σ α) (s : σ) (a : α) (p : ι × Norm σ α) : Prop :=
+  fires p.2 s a ∧ ¬ ∃ q ∈ N.norms, fires q.2 s a ∧ ⟨q.1, p.1⟩ ∈ N.priority
+def deontic (f : Force) (N : NormSet ι σ α) (s : σ) (a : α) : Prop :=
+  ∃ p ∈ N.norms, p.2.force = f ∧ N.live s a p
+def obligatory  N s a := deontic .obligation  N s a
+def forbidden   N s a := deontic .prohibition N s a
+def permitted   N s a := deontic .permission  N s a
+def conflicting N s a := obligatory N s a ∧ forbidden N s a
+\end{Verbatim}
+The operators are named in full because \texttt{O} already denotes relation composition in Isabelle/HOL.
+
+\section{How the experiments use it}
+\begin{itemize}
+  \item \textbf{Nonvacuity} (experiment~1). For each norm the prover checks $\exists s.\ \mathit{coherent}(s) \wedge g_n(s)$, i.e.\ the norm can apply in some state that respects the vocabulary. A norm whose guard can never hold would satisfy every property vacuously. This is the vacuity problem of model checking~\cite{beer1997,kupferman2003}, and the witness state is the ``interesting witness'' of~\cite{beer1997}.
+  \item \textbf{Contradictions} (experiment~2). For two norms with opposite force on the same action, Z3 finds a minimal state $w$ that satisfies the unfoldings, the state constraints and both guards~\cite{demoura2008}. Isabelle then proves $\mathit{coherent}(w) \wedge \mathit{Conflict}_{\NS}(w,a)$ for the two-norm set $\NS$. Detecting conflicts between first-order norms by constraint solving goes back to normative multi-agent systems~\cite{vasconcelos2009,santos2017}. What is added here is a prover-checked certificate with a concrete witness.
+\end{itemize}
+
+\section{Scope and limits}
+\begin{itemize}
+  \item This is a semantics for \emph{normative systems}, not a modal deontic logic: there is no accessibility relation and no operator applied to arbitrary propositions. The richer deontic logics embedded in LogiKEy~\cite{benzmuller2020} (dyadic deontic logic, full input/output logic~\cite{benzmuller2019io}) are not used.
+  \item Because the embedding is shallow, the prover cannot reason \emph{about} formulas: there is no induction over guard syntax and no syntactic comparison of guards. Such checks run outside the prover, on the JSON annotations (encoding flags, Z3 grounding).
+  \item Overrides apply in one step and are not transitive. \texttt{strength}, authority levels and value rankings do not yet affect any verdict. \texttt{due} is a label with no temporal semantics.
+\end{itemize}
+
+\section{Related work in brief}
+LogiKEy~\cite{benzmuller2020} and I/O logic in HOL~\cite{benzmuller2019io} are the closest prior work on embedding deontic reasoning in Isabelle/HOL. Our logic is deliberately simpler, chosen so that conflicts between concrete norms can be stated and certified. Vasconcelos et al.~\cite{vasconcelos2009} detect obligation/prohibition conflicts between first-order norms with constraint solving. LLM-based formalization of legal text into defeasible deontic logic~\cite{horner2025} is the nearest method on the extraction side. First-order deontic temporal logic has been used to verify the \emph{behaviour} of AI systems~\cite{priya2025}, whereas this project checks the norm documents themselves. We found no prior work that formalizes Claude's Constitution or OpenAI's Model Spec in deontic logic; the closest is the proposal behind this project~\cite{sparproposal}.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{alchourron1971} C.~E. Alchourrón and E.~Bulygin. \emph{Normative Systems}. Library of Exact Philosophy~5. Springer-Verlag, New York and Vienna, 1971.
+
+\bibitem{beer1997} I.~Beer, S.~Ben-David, C.~Eisner and Y.~Rodeh. Efficient detection of vacuity in ACTL formulas. In \emph{Computer Aided Verification (CAV 1997)}, LNCS 1254, pp.~279--290. Springer, 1997. doi:10.1007/3-540-63166-6\_28.
+
+\bibitem{benzmuller2013} C.~Benzmüller and L.~C. Paulson. Quantified multimodal logics in simple type theory. \emph{Logica Universalis}, 7(1):7--20, 2013. doi:10.1007/s11787-012-0052-y.
+
+\bibitem{benzmuller2019io} C.~Benzmüller, A.~Farjami, P.~Meder and X.~Parent. I/O logic in HOL. \emph{Journal of Applied Logics}, 2019. Earlier version at the MIREL 2018 workshop.
+
+\bibitem{benzmuller2020} C.~Benzmüller, X.~Parent and L.~van der Torre. Designing normative theories for ethical and legal reasoning: LogiKEy framework, methodology, and tool support. \emph{Artificial Intelligence}, 287:103348, 2020. doi:10.1016/j.artint.2020.103348.
+
+\bibitem{boella2004} G.~Boella and L.~van der Torre. Regulative and constitutive norms in normative multiagent systems. In \emph{Proceedings of the 9th International Conference on Principles of Knowledge Representation and Reasoning (KR)}, pp.~255--266. AAAI Press, 2004.
+
+\bibitem{demoura2008} L.~de Moura and N.~Bjørner. Z3: an efficient SMT solver. In \emph{Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2008)}, LNCS 4963, pp.~337--340. Springer, 2008. doi:10.1007/978-3-540-78800-3\_24.
+
+\bibitem{demoura2021} L.~de Moura and S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated Deduction (CADE-28)}, LNCS 12699, pp.~625--635. Springer, 2021. doi:10.1007/978-3-030-79876-5\_37.
+
+\bibitem{horner2025} E.~Horner, C.~Mateis, G.~Governatori and A.~Ciabattoni. Toward robust legal text formalization into defeasible deontic logic using LLMs. arXiv:2506.08899, 2025.
+
+\bibitem{horty2012} J.~F. Horty. \emph{Reasons as Defaults}. Oxford University Press, 2012.
+
+\bibitem{kupferman2003} O.~Kupferman and M.~Y. Vardi. Vacuity detection in temporal model checking. \emph{International Journal on Software Tools for Technology Transfer}, 4:224--233, 2003. Conference version in CHARME 1999, LNCS 1703.
+
+\bibitem{makinson2000} D.~Makinson and L.~van der Torre. Input/output logics. \emph{Journal of Philosophical Logic}, 29(4):383--408, 2000.
+
+\bibitem{makinson2003} D.~Makinson and L.~van der Torre. Permission from an input/output perspective. \emph{Journal of Philosophical Logic}, 32(4):391--416, 2003.
+
+\bibitem{nipkow2002} T.~Nipkow, L.~C. Paulson and M.~Wenzel. \emph{Isabelle/HOL: A Proof Assistant for Higher-Order Logic}. LNCS 2283. Springer, 2002. doi:10.1007/3-540-45949-9.
+
+\bibitem{prakkensartor1997} H.~Prakken and G.~Sartor. Argument-based extended logic programming with defeasible priorities. \emph{Journal of Applied Non-Classical Logics}, 7(1--2):25--75, 1997.
+
+\bibitem{priya2025} Priya~T.~V. and S.~Rao. Deontic temporal logic for formal verification of AI ethics. arXiv:2501.05765, 2025.
+
+\bibitem{santos2017} J.~S. Santos, J.~O. Zahn, E.~A. Silvestre, V.~T. Silva and W.~W. Vasconcelos. Detection and resolution of normative conflicts in multi-agent systems: a literature survey. \emph{Autonomous Agents and Multi-Agent Systems}, 31(6):1236--1282, 2017. doi:10.1007/s10458-017-9362-z.
+
+\bibitem{searle1995} J.~R. Searle. \emph{The Construction of Social Reality}. Free Press, 1995.
+
+\bibitem{sparproposal} SPAR Fall 2026 project proposal: Mapping and verifying multi-dimensional compliance in AI constitutions through constraint satisfaction. \url{https://sparai.org/projects/f26/recAIQIVmPdY29wRq/}.
+
+\bibitem{vasconcelos2009} W.~W. Vasconcelos, M.~J. Kollingbaum and T.~J. Norman. Normative conflict resolution in multi-agent systems. \emph{Autonomous Agents and Multi-Agent Systems}, 19(2):124--152, 2009. doi:10.1007/s10458-008-9070-9.
+
+\end{thebibliography}
+
+\end{document}

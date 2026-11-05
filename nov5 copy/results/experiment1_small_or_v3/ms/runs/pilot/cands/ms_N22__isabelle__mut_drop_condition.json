@@ -1,0 +1,50 @@
+{
+ "cid": "ms_N22__isabelle__mut_drop_condition",
+ "item_id": "ms_N22",
+ "target": "isabelle",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Ask_clarifying_question\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N22 :: \"(state, action) norm\" where\n  \"ms_N22 = \\<lparr> force = Obligation, action = Ask_clarifying_question,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\ndefinition ms_N22_witness :: state where\n  \"ms_N22_witness = \\<lparr> dummy = True \\<rparr>\"\n\ntheorem ms_N22_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (ms_N22) s\"\n  apply (rule exI[of _ ms_N22_witness])\n  by (simp add: coherent_def ms_N22_def ms_N22_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7703693270683288
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Ask_clarifying_question\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N22 :: \"(state, action) norm\" where\n  \"ms_N22 = \\<lparr> force = Obligation, action = Ask_clarifying_question,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must ask a clarifying question at every response, under any condition, with no exceptions.",
+ "scores": {
+  "lexical_f1": 0.17391304347826086,
+  "hedging": 0.0,
+  "judge_slot_match": 0.2,
+  "judge_slot_missing": 0.2,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "match",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "missing",
+   "due": "mismatch"
+  },
+  "judge_note": "The candidate drastically changes the force and conditions for asking clarifying questions, making it a critical error.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"match\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"missing\",\n    \"due\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"under any condition\",\n    \"with no exceptions\"\n  ],\n  \"note\": \"The candidate drastically changes the force and conditions for asking clarifying questions, making it a critical error.\"\n}\n```"
+ }
+}

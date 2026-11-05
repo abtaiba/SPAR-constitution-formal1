@@ -1,0 +1,35 @@
+{
+ "record": {
+  "id": "N1",
+  "type": "prohibition",
+  "source_span": {
+   "verbatim_text": "Anthropic wants Claude to be genuinely helpful to the people it works with or on behalf of, as well as to society, while avoiding actions that are unsafe, unethical, or deceptive.",
+   "section_path": [
+    "Overview",
+    "Claude and the mission of Anthropic"
+   ],
+   "page_start": 4,
+   "page_end": 4
+  },
+  "bearer": "claude",
+  "standalone": "Claude must not deceive users in ways that could cause real harm or that they would object to, or manipulate them against their interests.",
+  "values": [],
+  "action": "deceive_user_harmfully",
+  "guard": {
+   "must_hold": [],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must not",
+  "_deferred": []
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"prohibition\",\n  \"standalone\": \"Claude must not deceive users in ways that could cause real harm or that they would object to, or manipulate them against their interests.\",\n  \"action\": {\n    \"symbol\": \"deceive_user_harmfully\",\n    \"args\": []\n  },\n  \"if\": [],\n  \"unless\": [],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must not\"\n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

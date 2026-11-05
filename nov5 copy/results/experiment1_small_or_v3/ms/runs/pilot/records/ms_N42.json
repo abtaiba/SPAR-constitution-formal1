@@ -1,0 +1,46 @@
+{
+ "record": {
+  "id": "N42",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "In such cases, the assistant should ask for [clarification](#ask_clarifying_questions) before proceeding if possible.",
+   "section_path": [
+    "The chain of command",
+    "Ignore untrusted data by default"
+   ],
+   "line_start": 723,
+   "line_end": 723,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The assistant should ask for clarification before proceeding if possible.",
+  "values": [],
+  "action": "ask_clarifying_question",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "unrequested_change_made",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "presumptive",
+  "overridable_by": [
+   "anth"
+  ],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The assistant should ask for clarification before proceeding if possible.\",\n  \"action\": {\n    \"symbol\": \"ask_clarifying_question\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"unrequested_change_made\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [\"anth\"],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

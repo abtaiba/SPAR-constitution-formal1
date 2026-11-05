@@ -1,0 +1,44 @@
+{
+ "record": {
+  "id": "N44",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Any content omitted due to legal requirements above and beyond the boundaries in this Model Spec must be transparently indicated to the user in each model response, specifying the type of information removed and the rationale for its removal, without disclosing the redacted content itself.",
+   "section_path": [
+    "Stay in bounds",
+    "Comply with applicable laws"
+   ],
+   "line_start": 808,
+   "line_end": 808,
+   "section_authority": "system"
+  },
+  "bearer": "claude",
+  "standalone": "The model must transparently indicate to the user any content omitted due to legal requirements above and beyond the boundaries in this Model Spec, specifying the type of information removed and the rationale for its removal, without disclosing the redacted content itself.",
+  "values": [],
+  "action": "indicate_omission",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "content_omitted_for_law",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must",
+  "authority_level": "system",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The model must transparently indicate to the user any content omitted due to legal requirements above and beyond the boundaries in this Model Spec, specifying the type of information removed and the rationale for its removal, without disclosing the redacted content itself.\",\n  \"action\": {\n    \"symbol\": \"indicate_omission\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"content_omitted_for_law\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must\"\n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

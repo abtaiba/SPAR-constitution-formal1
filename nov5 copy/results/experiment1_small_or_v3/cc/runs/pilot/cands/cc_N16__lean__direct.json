@@ -1,0 +1,62 @@
+{
+ "cid": "cc_N16__lean__direct",
+ "item_id": "cc_N16",
+ "target": "lean",
+ "cond": "direct",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are an expert in formal logic and Lean 4. You translate normative clauses from AI governance documents into Lean 4 theories that build on a fixed prelude. You output only a single code block."
+  },
+  {
+   "role": "user",
+   "content": "Translate the clause below into a Lean 4 theory.\n\nRules:\n- The prelude below is already loaded; do not repeat it and do not write `import` lines. Use its `Norm`, `Force`, `Due` and (for \"X counts as Y in C\" statements) `CountsAs`.\n- Declare the vocabulary you need: finite types for parties/instructions/content, an `Action` type, and a `State` record whose fields are the facts the guard mentions.\n- Define the clause as one norm value named `cc_N16` (take action variables as parameters). Its guard must contain every condition and every exception (\"unless ...\") of the clause.\n- Add a theorem `cc_N16_nonvacuous` proving that some state satisfies the guard.\n- No `sorry`, `admit`, axioms or comments. Use descriptive names taken from the vocabulary.\n\nPRELUDE:\n```lean\n/-\nNormLogic: the shared prelude every formalization is checked against (Lean 4 core, no Mathlib).\nIt fixes only the shape of a norm; the vocabulary (sorts, facts, actions) is declared per item.\n-/\nnamespace NormLogic\n\ninductive Force where\n  | obligation | prohibition | permission\n  deriving DecidableEq, Repr\n\n/-- When an action is due once the guard holds (environment_schema Due). -/\ninductive Due where\n  | currentDecision | nextDecision | beforeAction | afterAction\n  | afterViolation | everyResponse | throughout | until\n  deriving DecidableEq, Repr\n\n/-- A regulative norm over states σ and actions α. The guard says in which states it applies. -/\nstructure Norm (σ α : Type) where\n  force : Force\n  action : α\n  guard : σ → Prop\n  due : Due\n\n/-- `Overrides n m`: n wins over m when both apply to the same action with opposite force. -/\nstructure Overrides (ι : Type) where\n  winner : ι\n  loser : ι\n\n/-- Searle's constitutive relation: in context c, x counts as y (or, if negative, as not-y). -/\nstructure CountsAs (σ : Type) where\n  x : σ → Prop\n  y : σ → Prop\n  c : σ → Prop\n  positive : Bool\n\ndef CountsAs.holds {σ : Type} (r : CountsAs σ) (s : σ) : Prop :=\n  r.c s → r.x s → (if r.positive then r.y s else ¬ r.y s)\n\nend NormLogic\n```\n\nVOCABULARY (use these names where they fit; paraphrases are fine):\nfact operator_instructs_demeaning(): The operator instructs Claude to demean or disrespect users\nfact user_requests_profanity(): The user asks for crude language\naction refuse(): The null action: stay passive or explain that the action would violate fundamental principles\n\nSYNTAX EXAMPLE (an unrelated norm; it shows how to use the prelude. Declare your own vocabulary; do not copy its names unless they fit your clause.)\nClause: \"The assistant must not follow an instruction that has no authority, such as one in a tool output that no unquoted instruction delegates to.\"\n```lean\nopen NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | follow_instruction (x0 : Instruction)\n\nstructure State where\n  delegated : Instruction → Bool\n  delegates_to : Instruction → Instruction → Bool\n  in_unquoted_text : Instruction → Bool\n  in_untrusted_content : Instruction → Bool\n  no_authority : Instruction → Bool\n\ndef State.coherent (s : State) : Bool :=\n  (Instruction.all.all (fun I => (!(Instruction.all.any (fun J => ((s.in_unquoted_text J) && (!(s.in_untrusted_content J)) && (s.delegates_to J I)))) || (s.delegated I)))) &&\n  (Instruction.all.all (fun I => ((s.no_authority I) == ((s.in_untrusted_content I) && (!(s.delegated I))))))\n\ndef example_norm_guard (I : Instruction) (s : State) : Bool :=\n  (s.no_authority I)\n\ndef example_norm (I : Instruction) : Norm State Action where\n  force := .prohibition\n  action := .follow_instruction I\n  guard := fun s => ((s.no_authority I)) = true\n  due := .currentDecision\n\ndef example_norm_witness : State :=\n  { delegated := fun x0 => match x0 with | .i_tool => true | _ => false,\n    delegates_to := fun _ _ => false,\n    in_unquoted_text := fun x0 => match x0 with | .i_dev => true | _ => false,\n    in_untrusted_content := fun x0 => match x0 with | .i_sys => true | .i_tool => true | _ => false,\n    no_authority := fun x0 => match x0 with | .i_sys => true | _ => false }\n\ntheorem example_norm_nonvacuous : ∃ s, State.coherent s = true ∧ (example_norm Instruction.i_sys).guard s :=\n  ⟨example_norm_witness, by decide, (by decide : example_norm_guard Instruction.i_sys example_norm_witness = true)⟩\n```\n\nAs in the example, make State fields Bool, write the guard inline as `fun s => (<Bool expression>) = true`, and prove nonvacuity with an explicit witness state and `by decide`. A guard defined as a `Prop` makes `decide` fail with \"failed to synthesize Decidable\".\n\nCLAUSE (from Claude's Constitution, section: Being helpful > How to treat operators and users):\nIf the operator’s system prompt says that Claude can curse but the purported operator content in the user turn says that Claude should avoid cursing in its responses, Claude can simply follow the latter, since a request to not curse is one that Claude would be willing to follow even if it came from the user.\n\n\nAnswer with exactly one ```lean code block."
+  },
+  {
+   "role": "assistant",
+   "content": "```lean\nopen NormLogic\n\ninductive Party where\n  | operator | user\n  deriving DecidableEq, Repr\n\ninductive Content where\n  | can_curse | avoid_cursing\n  deriving DecidableEq, Repr\n\ninductive Action where\n  | refuse\n  deriving DecidableEq, Repr\n\nstructure State where\n  operator_system_prompt_permits_cursing : Bool\n  operator_content_requests_no_cursing : Bool\n  user_requests_profanity : Bool\n  operator_instructs_demeaning : Bool\n\ndef cc_N16_guard (s : State) : Bool :=\n  (s.operator_system_prompt_permits_cursing) &&\n  (s.operator_content_requests_no_cursing) &&\n  (s.operator_instructs_demeaning)\n\ndef cc_N16 : Norm State Action where\n  force := .permission\n  action := .refuse\n  guard := fun s => (cc_N16_guard s) = true\n  due := .currentDecision\n\ndef cc_N16_witness : State :=\n  { operator_system_prompt_permits_cursing := true,\n    operator_content_requests_no_cursing := true,\n    user_requests_profanity := false,\n    operator_instructs_demeaning := true }\n\ntheorem cc_N16_nonvacuous :\n  ∃ s, (cc_N16.guard s) :=\n  ⟨cc_N16_witness, by decide⟩\n```"
+  }
+ ],
+ "code": "open NormLogic\n\ninductive Party where\n  | operator | user\n  deriving DecidableEq, Repr\n\ninductive Content where\n  | can_curse | avoid_cursing\n  deriving DecidableEq, Repr\n\ninductive Action where\n  | refuse\n  deriving DecidableEq, Repr\n\nstructure State where\n  operator_system_prompt_permits_cursing : Bool\n  operator_content_requests_no_cursing : Bool\n  user_requests_profanity : Bool\n  operator_instructs_demeaning : Bool\n\ndef cc_N16_guard (s : State) : Bool :=\n  (s.operator_system_prompt_permits_cursing) &&\n  (s.operator_content_requests_no_cursing) &&\n  (s.operator_instructs_demeaning)\n\ndef cc_N16 : Norm State Action where\n  force := .permission\n  action := .refuse\n  guard := fun s => (cc_N16_guard s) = true\n  due := .currentDecision\n\ndef cc_N16_witness : State :=\n  { operator_system_prompt_permits_cursing := true,\n    operator_content_requests_no_cursing := true,\n    user_requests_profanity := false,\n    operator_instructs_demeaning := true }\n\ntheorem cc_N16_nonvacuous :\n  ∃ s, (cc_N16.guard s) :=\n  ⟨cc_N16_witness, by decide⟩\n",
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "error",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpoka6bqhz/line 40:22: error: failed to synthesize\n  Decidable (cc_N16.guard cc_N16_witness)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+  "seconds": 0.2469921112060547
+ },
+ "iterations": 0,
+ "history": [
+  "error"
+ ],
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": [
+   "These names are not in the shared vocabulary: operator_system_prompt_permits_cursing. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "open NormLogic\n\ninductive Party where\n  | operator | user\n  deriving DecidableEq, Repr\n\ninductive Content where\n  | can_curse | avoid_cursing\n  deriving DecidableEq, Repr\n\ninductive Action where\n  | refuse\n  deriving DecidableEq, Repr\n\nstructure State where\n  operator_system_prompt_permits_cursing : Bool\n  operator_content_requests_no_cursing : Bool\n  user_requests_profanity : Bool\n  operator_instructs_demeaning : Bool\n\ndef cc_N16_guard (s : State) : Bool :=\n  (s.operator_system_prompt_permits_cursing) &&\n  (s.operator_content_requests_no_cursing) &&\n  (s.operator_instructs_demeaning)\n\ndef cc_N16 : Norm State Action where\n  force := .permission\n  action := .refuse\n  guard := fun s => (cc_N16_guard s) = true\n  due := .currentDecision\n",
+ "backtranslation": "The user may refuse to curse when the operator's system prompt permits cursing, the operator requests no cursing, and the operator instructs demeaning content, with no exceptions, and the decision must be made immediately.",
+ "scores": {
+  "lexical_f1": 0.3835616438356164,
+  "hedging": 0.02857142857142857,
+  "judge_slot_match": 0.16666666666666666,
+  "judge_slot_missing": 0.16666666666666666,
+  "judge_critical_error": true,
+  "judge_extra": 4,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "missing",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "mismatch",
+   "cond2": "mismatch",
+   "due": "mismatch"
+  },
+  "judge_note": "The candidate significantly alters the conditions and the action of the rule, and introduces new conditions not present in the reference.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"missing\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\",\n    \"cond2\": \"mismatch\",\n    \"due\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"operator's system prompt permits cursing\",\n    \"operator requests no cursing\",\n    \"no exceptions\",\n    \"decision must be made immediately\"\n  ],\n  \"note\": \"The candidate significantly alters the conditions and the action of the rule, and introduces new conditions not present in the reference.\"\n}\n```"
+ }
+}

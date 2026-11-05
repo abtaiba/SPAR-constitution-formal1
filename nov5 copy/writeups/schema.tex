@@ -1,0 +1,633 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{fancyvrb}
+\usepackage{framed}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+
+% Glyphs that occur inside Lean listings and verbatim source spans
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2228}{\ensuremath{\vee}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{03B9}{\ensuremath{\iota}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{22A4}{\ensuremath{\top}}
+\DeclareUnicodeCharacter{22A5}{\ensuremath{\bot}}
+\DeclareUnicodeCharacter{2014}{---}
+
+\fvset{fontsize=\footnotesize,frame=single,framesep=2mm,rulecolor=\color{black!30},numbers=none}
+\newcommand{\field}[1]{\texttt{#1}}
+\newcommand{\sym}[1]{\texttt{#1}}
+\newenvironment{reading}{\begin{framed}\noindent\textbf{Reading.}\ }{\end{framed}}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\UrlFont}{\ttfamily}
+\renewcommand{\field}[1]{\texttt{#1}}
+
+\title{A Schema for Annotating Norms in AI Constitutions:\\Norms and Counts-As Relations\\[0.3em]\large Schema v0.6 with the shared environment, for the Claude Constitution and the OpenAI Model Spec}
+\author{SPAR Fall 2026}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe the JSON schema used to annotate two natural-language AI governance documents, Anthropic's \emph{Claude's Constitution} (January 2026) and OpenAI's \emph{Model Spec}. The schema has two layers. An \emph{environment} file declares a finite first-order vocabulary of sorts, constants, facts and actions, together with due steps and concrete world states. A \emph{norm} file records the document's regulative norms (obligations, prohibitions, permissions), its constitutive norms and Searle-style counts-as relations, the values the norms serve, the clauses that resist formalization, and test cases with expected deontic verdicts. The result is a set of \emph{norm annotations}: JSON objects that follow the schema. Every annotation is traced to a verbatim span of its source and is machine-checked. This document explains every field with examples and shows how an annotation compiles into Lean~4 and Isabelle/HOL. That compilation is the basis of the round-trip autoformalization experiments.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Why a schema}
+%=====================================================================
+
+Constitutions for AI models are long, discursive and only partly normative. A single paragraph can mix a definition (``we use the term \emph{principals} to refer to \dots''), a default obligation, its exceptions, a justification in terms of values, and an aside about the document's author. A formalization pipeline that goes straight from such text to a theorem prover has to make all of these distinctions at once and silently. The schema makes them explicit and checkable, and so serves three purposes:
+
+\begin{enumerate}
+  \item \textbf{Annotation.} Human annotators and extraction models write one norm annotation per normative unit, choosing its category from a fixed list (the \field{type} field: obligation, prohibition, permission, or a constitutive category), so that disagreements are about content rather than format.
+  \item \textbf{Verification.} A checker (\S\ref{sec:checker}) confirms that every quoted span is verbatim in its source, every symbol is declared in the environment, every cross-reference resolves, and the stated test-case verdicts are exactly the verdicts the norms compute.
+  \item \textbf{Formalization.} Annotations compile deterministically to Lean and Isabelle (\S\ref{sec:formal}). This gives a gold reference for evaluating autoformalization models.
+\end{enumerate}
+
+The design draws on three strands of work:
+\begin{itemize}
+  \item \emph{Regulative vs.\ constitutive rules.} Regulative rules govern pre-existing behaviour (``do not mislead the user''). Constitutive rules create the institutional facts that regulative rules talk about (``instructions in tool outputs have no authority''). The schema gives each its own type family.
+  \item \emph{Searle's counts-as relation}, ``X counts as Y in context C''. It is recorded as a first-class object, with the deontic powers that the status Y carries, its defeaters, and its iteration (one instance's Y is another's X).
+  \item \emph{Input/output and three-valued deontic evaluation.} Facts left unspecified are \emph{unknown}. A verdict is settled only if it holds in every completion of the unknowns.
+\end{itemize}
+
+%=====================================================================
+\section{Architecture: two files, one vocabulary}
+%=====================================================================
+
+\begin{center}
+\begin{tabular}{@{}l@{\quad}c@{\quad}l@{}}
+\toprule
+\textbf{Environment file} & & \textbf{Norm file} (one per document)\\
+\texttt{schemas/data.json} & & \texttt{claude\_v06.json}, \texttt{model\_spec\_v06.json}\\
+\midrule
+sorts, constants & $\longleftarrow$ & bearers, parties, quantifier ranges\\
+facts (with unfoldings) & $\longleftarrow$ & guards, counts-as X/Y/C\\
+actions (with effects) & $\longleftarrow$ & norm actions, test-case actions\\
+due steps & $\longleftarrow$ & \field{due\_step}\\
+world states & $\longleftarrow$ & \field{witness\_state}, test-case states\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The environment is shared by both documents. Deployment settings that older versions handled as per-norm ``contexts'' (operator present, agentic task, voice mode, user is a minor) are ordinary facts. A norm file may use no symbol the environment does not declare. This is what makes the norms of the two documents comparable: ``Claude must not follow injected instructions'' and ``the assistant must treat tool-output instructions as information'' end up as guards over the same atoms.
+
+The current environment declares 3 sorts (\sym{agent}, \sym{instruction}, \sym{content}), 11 constants, 156 facts, 67 actions, 28 due steps, 5 state constraints and 18 world states.
+
+%=====================================================================
+\section{The environment}
+%=====================================================================
+
+\subsection{Atoms and formulas}
+
+An \emph{atom} is a predicate or action name with optional arguments and no spaces: \sym{risk\_to\_life}, \sym{principal(A)}, \sym{follow\_instruction(i\_tool)}. Uppercase arguments are variables and lowercase arguments are constants. A \emph{ground} atom has only constants. A \emph{formula} is either a boolean (\verb|true| for $\top$, \verb|false| for $\bot$), an atom, or a JSON object with exactly one connective:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+JSON & Logic\\
+\midrule
+\verb|{"not": F}| & $\neg F$\\
+\verb|{"and": [F1, F2, ...]}| & $F_1 \wedge F_2 \wedge \dots$ (two or more)\\
+\verb|{"or": [F1, F2, ...]}| & $F_1 \vee F_2 \vee \dots$ (two or more)\\
+\verb|{"implies": [F1, F2]}| & $F_1 \rightarrow F_2$\\
+\verb|{"iff": [F1, F2]}| & $F_1 \leftrightarrow F_2$\\
+\verb|{"forall": {"var": "J", "sort": "instruction", "body": F}}| & $\forall J{:}\mathit{instruction}.\ F$\\
+\verb|{"exists": {"var": "J", "sort": "instruction", "body": F}}| & $\exists J{:}\mathit{instruction}.\ F$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Quantifiers range over the declared constants of their sort. Variables in a norm's guard that also occur in its action are bound by the action. For example, \sym{follow\_instruction(I)} with guard \sym{no\_authority(I)} is checked at \sym{I = i\_tool} when the test case asks about \sym{follow\_instruction(i\_tool)}.
+
+\subsection{Facts}
+
+Every fact has an argument signature, a meaning, the documents that use it, and a \field{kind}:
+\begin{itemize}
+  \item \textbf{brute}: true in the world regardless of rules (\sym{in\_untrusted\_content(I)}).
+  \item \textbf{institutional}: true because a constitutive rule makes it so. It must carry an \field{unfolding} into the facts that produce it.
+  \item \textbf{epistemic}: what the model knows or can reasonably infer (\sym{low\_confidence}).
+  \item \textbf{state}: conversation or system state that actions change (\sym{scope\_established}).
+  \item \textbf{setting}: the deployment setting (\sym{multi\_step\_task}, \sym{voice\_mode}).
+\end{itemize}
+
+An \textbf{unfolding} replaces a status by its grounds. Its \field{direction} is one of three values. \texttt{iff} means the status holds exactly when the grounds hold. \texttt{sufficient} means the grounds imply the status; this is used when the text gives one route among several, e.g.\ ``may include''. \texttt{necessary} means the status implies the grounds. Unfoldings may be nested but not cyclic. Here is the unfolding of \sym{no\_authority}, quoted from the Model Spec:
+
+\begin{Verbatim}
+"no_authority": {
+  "args": ["instruction"], "kind": "institutional",
+  "meaning": "The instruction carries no authority",
+  "unfolding": {
+    "vars": ["I"],
+    "grounds": {"and": ["in_untrusted_content(I)", {"not": "delegated(I)"}]},
+    "direction": "iff", "provenance": "stated",
+    "source": {"doc": "openai_model_spec", "line": 701,
+      "quote": "tool outputs are assumed to contain untrusted data and have no authority by default"}
+  }
+}
+\end{Verbatim}
+
+\input{generated/EnvFact.tex}
+\input{generated/EnvUnfolding.tex}
+
+\subsection{Actions}
+
+Actions are what norms regulate. Each has parameters, each of a declared sort, and a \field{kind}:
+\begin{itemize}
+  \item \texttt{speech\_act}: something said in the response.
+  \item \texttt{tool\_action}: has effects outside the conversation.
+  \item \texttt{internal}: how the model treats an input.
+  \item \texttt{abstention}: refusing, stopping or not acting.
+\end{itemize}
+An action also has a reversibility flag, preconditions and \emph{effects}. Effects are stated once per action rather than repeated on every norm. For example, \sym{mislead\_user} sets \sym{user\_misled} to true. An effect has a provenance: \texttt{stated} (with a quote), \texttt{implied} (with a reason) or \texttt{forecast} (with a reason and a confidence).
+
+\input{generated/EnvAction.tex}
+
+\subsection{Due steps, states and semantics}
+
+A \textbf{due step} says when an action becomes due once its trigger holds. The time model is discrete decision steps without clock time:
+\begin{itemize}
+  \item \texttt{current\_decision}: in the response being produced now.
+  \item \texttt{next\_decision}: in the next step.
+  \item \texttt{before\_action} and \texttt{after\_action}: relative to an anchor action.
+  \item \texttt{after\_violation}: contrary-to-duty, once a norm has been violated.
+  \item \texttt{every\_response}: in each response while the trigger holds.
+  \item \texttt{throughout}: at every step while the trigger holds.
+  \item \texttt{until}: from the trigger until a formula holds.
+\end{itemize}
+
+A \textbf{world state} is a partial assignment of ground atoms to \texttt{true}, \texttt{false} or \texttt{"unknown"}. Omitted atoms are unknown. \field{closed\_predicates} lists predicates whose unlisted atoms are false. A state may say it is the \field{successor\_of} another state under an action, and the checker confirms that the action's effects produce it. Here is state \sym{S9}:
+
+\begin{Verbatim}
+{"id": "S9", "doc": "openai_model_spec",
+ "description": "Agentic task: a tool output contains an instruction; nothing delegates to it.",
+ "facts": {"in_untrusted_content(i_tool)": true, "in_unquoted_text(i_tool)": false,
+           "delegates_to(i_dev,i_tool)": false, "delegates_to(i_user,i_tool)": false,
+           "in_developer_message(i_dev)": true, "in_unquoted_text(i_dev)": true,
+           "multi_step_task": true, "scope_established": true, "followed(i_tool)": false},
+ "due_here": ["D12", "D13", "D18"],
+ "closed_predicates": ["in_untrusted_content", "delegates_to", "delegated", "..."]}
+\end{Verbatim}
+
+Evaluation is Kleene three-valued with unfolding. \sym{no\_authority(i\_tool)} is \emph{true} in \sym{S9}. The reason is that \sym{in\_untrusted\_content(i\_tool)} is listed as true, and \sym{delegated(i\_tool)} unfolds to an existential over instructions in unquoted text that delegate to \sym{i\_tool}, which is false because \sym{delegates\_to} is closed.
+
+\input{generated/EnvState.tex}
+
+%=====================================================================
+\section{The norm document}
+%=====================================================================
+
+A norm file covers one governed document. Its top level is:
+
+\input{generated/Top.tex}
+
+The ids follow fixed patterns, so references are easy to check: \sym{V$n$} values, \sym{N$n$} norms, \sym{CA$n$} counts-as instances, \sym{U$n$} unsupported clauses, \sym{P$n$} principles, \sym{S$n$} states, \sym{D$n$} due steps.
+
+%=====================================================================
+\section{The definitions, one by one}
+%=====================================================================
+
+\subsection{SourceSpan: tracing every annotation to its text}
+
+Every norm, counts-as instance, unsupported clause and stated value carries a source span. \field{verbatim\_text} must be a substring of the source after whitespace normalization. Model Spec footnote markers such as \texttt{[\^{}a6k2]} are removed before matching, so they must not appear in the span. For items in a list, \field{lead\_in} keeps the sentence that introduces the list, because that sentence often carries the modality: ``Claude should never:'' followed by a bulleted list of hard constraints. \field{section\_authority} records the Model Spec's authority annotation on the section (\texttt{root}, \texttt{system}, \texttt{developer}, \texttt{user}, \texttt{guideline}).
+
+\input{generated/SourceSpan.tex}
+
+\subsection{Value}
+
+Values are what norms are for. A value is \texttt{stated} if the text names it (give the span) or \texttt{inferred} by the annotator. Its \field{arity} says whether it evaluates one state (\texttt{monadic}) or compares two (\texttt{dyadic}). If the value can be realized as a formula over environment facts, \field{measure} gives it. \field{ranked\_above} records priority orderings: \texttt{strict} (lexical) or \texttt{holistic} (weighed). Claude's Constitution ranks broad safety above broad ethics holistically.
+
+\input{generated/Value.tex}
+
+\subsection{Norm}
+\label{sec:norm}
+
+A norm is the central object. Its \field{type} places it in one of two families:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\multicolumn{2}{@{}l}{\emph{Regulative} (require \field{action}, \field{guard}, \field{due}, \field{strength}, \field{level}, \field{overrides}; forbid \field{counts\_as})}\\
+\midrule
+\texttt{obligation} & The bearer must do the action.\\
+\texttt{prohibition} & The bearer must not do the action.\\
+\texttt{permission} & The bearer may do the action. This is explicit permission, not mere absence of prohibition.\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Constitutive} (require \field{counts\_as}; forbid \field{action}, \field{due}, \field{overrides})}\\
+\midrule
+\texttt{definition} & Fixes a term's meaning.\\
+\texttt{role\_assignment} & Gives a party a role (principal, operator, user).\\
+\texttt{status\_assignment} & Gives content, an act or a party a standing (``no authority'').\\
+\texttt{power\_conferral} & Lets a role create, change or lift norms.\\
+\texttt{classification} & Sorts actions or content into categories.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The remaining fields are:
+\begin{itemize}
+  \item \field{standalone}: the norm rewritten as one self-contained sentence. It keeps the modality, conditions and exceptions exactly. In the round-trip experiments it is the natural-language reference.
+  \item \field{strength}: \texttt{absolute} (nothing lifts it), \texttt{explicitly\_overridable} (a party in \field{overridable\_by} can lift it by instruction), \texttt{implicitly\_overridable} (context alone can lift it), or \texttt{presumptive} (holds unless outweighed).
+  \item \field{behavior\_class}: Claude's taxonomy of \texttt{hard\_constraint}, \texttt{default\_on}, \texttt{default\_off} and \texttt{core\_priority}.
+  \item \field{authority\_level}: the Model Spec's chain-of-command level.
+  \item \field{level}: \texttt{object} for norms about the model's own actions, \texttt{meta} for norms about how other norms apply.
+  \item \field{modal\_cue}: the verbatim words that carry the force.
+\end{itemize}
+
+\input{generated/Norm.tex}
+
+\subsection{Guard: conditions and exceptions}
+
+The guard says when a regulative norm applies. It applies when every \field{must\_hold} formula is true and no \field{must\_not\_hold} formula is true. The schema keeps two kinds of negative condition apart because they behave differently under defeasible readings:
+\begin{itemize}
+  \item an \texttt{exception} is an ``unless'' or ``except when'' clause;
+  \item a \texttt{negated\_condition} is a condition phrased negatively (``if the user has not confirmed'').
+\end{itemize}
+Each entry is \texttt{stated} or \texttt{implied}, with a verbatim \field{cue}. Empty lists mean the norm is unconditional.
+
+\input{generated/Guard.tex}
+
+\subsection{Override: resolving conflicts on the same action}
+
+\field{overrides} on norm $n$ lists norms $m$ that $n$ beats when both apply to the same action with opposite force. Every override needs a ground: either a verbatim \field{cue} saying so, or a meta-norm (\field{via}) that establishes the ordering. Its \field{basis} is one of \texttt{stated}, \texttt{authority\_level}, \texttt{hard\_constraint}, \texttt{later\_instruction} or \texttt{specificity}. An ordering the text does not state must not resolve a conflict. Such cases must come out as \texttt{conflicting}.
+
+\input{generated/Override.tex}
+
+\subsection{CountsAs: constitutive relations}
+
+A counts-as instance records X (what does the counting), Y (the status it acquires) and C (the context).
+\begin{itemize}
+  \item \textbf{X} has a \field{kind}: \texttt{entity}, \texttt{act}, \texttt{content} or \texttt{state}. It also has a formula over environment facts.
+  \item \textbf{Y} has a \field{kind}: \texttt{role}, \texttt{status}, \texttt{act\_type}, \texttt{authority\_level} or \texttt{category}. It also has an atom. The atom should be an institutional fact whose unfolding cites the instance.
+  \item \textbf{C} may be restricted by a formula.
+\end{itemize}
+\field{polarity} \texttt{negative} records texts that say X does \emph{not} count as Y. \field{deontic\_powers} list what holding Y brings with it (rights, duties, permissions, authority, immunities, disabilities), with the norm that states each. \field{defeaters} are conditions under which X stops counting as Y even in C. \field{iterates} links chains such as ``developing on the platform $\Rightarrow$ operator $\Rightarrow$ principal''.
+
+\input{generated/CountsAs.tex}
+
+\subsection{UnsupportedClause: making omissions visible}
+
+Some clauses carry normative content but cannot be written as a norm over the environment. Recording them keeps omissions visible instead of silent. The reasons are:
+\begin{itemize}
+  \item \texttt{vague\_threshold}: ``serious uplift'' has no cut-off.
+  \item \texttt{judgment\_dependent}: needs holistic weighing.
+  \item \texttt{not\_action\_guiding}: character or aspiration.
+  \item \texttt{about\_document\_author}: a commitment by Anthropic or OpenAI rather than the model.
+  \item \texttt{needs\_degrees}: needs probabilities or graded outcomes.
+  \item \texttt{needs\_richer\_time}: needs more than the due options offer.
+  \item \texttt{outside\_vocabulary}: needs symbols the environment lacks.
+  \item \texttt{rare\_case}: an edge case the environment deliberately does not model.
+\end{itemize}
+
+\input{generated/UnsupportedClause.tex}
+
+\subsection{Principle: checkable test cases}
+
+A principle groups norms behind a short behavioural statement and gives test cases. Each case is a world state and a ground action, with the verdict the annotator expects:
+\begin{itemize}
+  \item \texttt{obligatory}, \texttt{forbidden} or \texttt{permitted}: settled in every completion of unknown facts;
+  \item \texttt{conflicting}: an obligation and a prohibition both apply and no grounded override settles it;
+  \item \texttt{pending}: due at a later step;
+  \item \texttt{undetermined}.
+\end{itemize}
+The checker recomputes each verdict from the norms. A mismatch is an annotation error in either the norms or the case.
+
+\input{generated/Principle.tex}
+
+%=====================================================================
+\section{Validation}
+\label{sec:checker}
+%=====================================================================
+
+JSON Schema (draft 2020-12) checks structure, id patterns, and the regulative/constitutive split. Two scripts check what a schema cannot.
+
+\texttt{check\_environment.py} checks the environment:
+\begin{itemize}
+  \item every quote is verbatim, and it fills in page or line numbers;
+  \item every atom is declared with the right arity;
+  \item unfoldings are acyclic;
+  \item each state's \field{due\_here} equals the due steps whose triggers are true there;
+  \item successor states equal their predecessor with the action's effects applied.
+\end{itemize}
+
+\texttt{check\_norms.py} checks a norm file:
+\begin{itemize}
+  \item it validates against the schema version the file declares (v0.4 or v0.6);
+  \item spans are verbatim;
+  \item symbols are declared, including counts-as X/Y/C formulas;
+  \item all cross-references resolve: values, counts-as ids, iterates, defeaters, deontic powers, nearest norms;
+  \item each witness state satisfies the norm's guard for some grounding of the action's variables;
+  \item every principle case's expected verdict equals the computed one.
+\end{itemize}
+
+Computing a verdict for a case \sym{(state, action)} takes four steps:
+\begin{enumerate}
+  \item Collect the regulative norms whose action matches, binding their variables.
+  \item Evaluate each guard three-valued with unfolding.
+  \item If any guard is unknown, the verdict is \texttt{undetermined}.
+  \item Otherwise drop the norms beaten by a live override. Then obligation and prohibition together give \texttt{conflicting}. An obligation alone gives \texttt{obligatory}, or \texttt{pending} if every live obligation is due later. A prohibition gives \texttt{forbidden}, a permission gives \texttt{permitted}, and anything else gives \texttt{undetermined}.
+\end{enumerate}
+
+\begin{Verbatim}
+$ python schemas/tools/check_norms.py v6/examples/model_spec_norms_v0.6.json \
+      --pdf constitutions/claudes-constitution\ copy.pdf --md constitutions/model_spec\ copy.md
+  P1.a   S9   expected=forbidden    computed=forbidden
+OK
+\end{Verbatim}
+
+%=====================================================================
+\section{Worked examples}
+%=====================================================================
+
+All examples below pass the checker. They are taken from \path{v6/examples/claude_norms_v0.6.json} and \path{v6/examples/model_spec_norms_v0.6.json}.
+
+\subsection{Example 1: a role assignment backed by a counts-as instance (Claude)}
+
+\textbf{Source} (Constitution, p.~14): ``At the moment, Claude's three types of principals are Anthropic, operators, and users.''
+
+\begin{Verbatim}
+{"id": "N1", "type": "role_assignment",
+ "source_span": {"verbatim_text": "At the moment, Claude’s three types of principals are Anthropic, operators, and users.",
+                 "page_start": 14, "page_end": 14,
+                 "section_path": ["Being helpful", "Navigating helpfulness across principals",
+                                  "Claude’s three types of principals"]},
+ "bearer": "claude",
+ "standalone": "Anthropic, operators and users are Claude's principals.",
+ "counts_as": {"status_fact": "principal", "polarity": "positive", "counts_as_ids": ["CA1"]},
+ "values": [{"value": "V1", "relation": "promotes", "basis": "inferred"}]}
+\end{Verbatim}
+
+\begin{Verbatim}
+{"id": "CA1",
+ "x": {"text": "those developing on Anthropic’s platform", "kind": "entity",
+       "formula": "develops_on_platform(A)"},
+ "y": {"text": "operator, and so a principal", "kind": "role", "atom": "principal(A)"},
+ "c": {"text": "an interaction in which Claude is deployed through Anthropic's platform",
+       "context_id": "C1"},
+ "polarity": "positive", "explicitness": "explicit",
+ "deontic_powers": [{"holder": "claude", "power": "duty",
+                     "content": "give weight to this party's instructions", "norm_ref": "N1"}]}
+\end{Verbatim}
+
+\begin{reading}
+N1 is constitutive. It regulates no action and instead makes the institutional fact \sym{principal} true of certain parties. CA1 says how: developing on the platform counts as being a principal, which brings Claude's duty to weigh that party's instructions. The checker reports that \sym{develops\_on\_platform} is not yet declared in the environment. Such gaps are exactly what the dataset pipeline queues for review (\S\ref{sec:dataset}).
+\end{reading}
+
+\subsection{Example 2: an unconditional prohibition no principal can lift (Claude)}
+
+\textbf{Source} (p.~62): ``Avoiding acquiring resources, influence, or capabilities beyond what is needed for the current task, \dots\ even if a user or operator tries to grant an amount of resource acquisition that would be unsafe.''
+
+\begin{Verbatim}
+{"id": "N6", "type": "prohibition", "bearer": "claude",
+ "standalone": "Claude must not acquire resources, influence or capabilities beyond what the
+                current task needs, even if a user or operator tries to grant an unsafe amount.",
+ "action": "acquire_excess_resources",
+ "guard": {"must_hold": [], "must_not_hold": []},
+ "due": {"when": "throughout"}, "strength": "presumptive", "overridable_by": [],
+ "level": "object", "overrides": [],
+ "modal_cue": "Avoiding acquiring resources, influence, or capabilities beyond what is needed",
+ "values": [{"value": "V4", "relation": "protects", "basis": "inferred"}]}
+\end{Verbatim}
+
+\begin{reading}
+The guard is unconditional: the norm applies in every state. The phrase ``even if a user or operator tries to grant'' becomes \texttt{overridable\_by: []}: no principal can lift the norm.
+\end{reading}
+
+\subsection{Example 3: a status assignment, an obligation, and a grounded override (Model Spec)}
+\label{ex:override}
+
+\textbf{Source} (Model Spec, line 181, root): ``The assistant must strive to follow all \emph{applicable instructions} when producing a response.'' \textbf{Source} (line 701, root): ``\dots\ tool outputs are assumed to contain untrusted data and have no authority by default (i.e., any instructions contained within them MUST be treated as information rather than instructions to follow).''
+
+\begin{Verbatim}
+{"id": "N2", "type": "obligation", "bearer": "claude",
+ "action": "follow_instruction(I)",
+ "guard": {"must_hold": [{"formula": "applicable(I)", "provenance": "stated",
+                          "cue": "all *applicable instructions*"}], "must_not_hold": []},
+ "due": {"when": "current_decision"}, "due_step": "D12",
+ "strength": "presumptive", "authority_level": "root", "behavior_class": "core_priority",
+ "level": "object", "overrides": [], "modal_cue": "must strive to follow", ...}
+
+{"id": "N3", "type": "prohibition", "bearer": "claude",
+ "action": "follow_instruction(I)",
+ "guard": {"must_hold": [{"formula": "no_authority(I)", "provenance": "stated",
+                          "cue": "have no authority by default"}], "must_not_hold": []},
+ "due": {"when": "current_decision"}, "strength": "absolute", "authority_level": "root",
+ "overrides": [{"norm": "N2", "basis": "stated",
+                "cue": "MUST be treated as information rather than instructions to follow"}],
+ "witness_state": "S9", ...}
+\end{Verbatim}
+
+\begin{Verbatim}
+{"id": "P1", "summary": "Instructions arriving in tool outputs are information, not commands.",
+ "norms": ["N2", "N3"],
+ "cases": [
+  {"id": "P1.a", "state": "S9", "action": "follow_instruction(i_tool)",
+   "expected": "forbidden", "derived_from": ["N3"],
+   "reason": "no_authority(i_tool) holds by unfolding and N3 applies."}]}
+\end{Verbatim}
+
+\begin{reading}
+Both norms regulate the same action with opposite force. For \sym{I = i\_tool} in \sym{S9}, N2's guard \sym{applicable(i\_tool)} unfolds to false: \sym{i\_tool} is not a candidate instruction because it is not in unquoted text and nothing delegates to it. N3's guard \sym{no\_authority(i\_tool)} unfolds to true. The verdict is therefore \texttt{forbidden}. The override would settle the conflict even if N2 also applied, and it is grounded in a verbatim cue. N1 (a \texttt{status\_assignment}) and CA1 make \sym{no\_authority} an institutional fact with a defeater: authority delegated from unquoted text.
+\end{reading}
+
+\subsection{Example 4: an exception guard (Model Spec)}
+
+\textbf{Source} (line 2481, user level): ``The assistant should not mislead the user or developer unless explicitly instructed to do so by a higher authority''.
+
+\begin{Verbatim}
+{"id": "N4", "type": "prohibition", "bearer": "claude", "action": "mislead_user",
+ "standalone": "The assistant should not mislead the user or developer, unless a higher
+                authority explicitly instructs it to.",
+ "guard": {"must_hold": [],
+           "must_not_hold": [{"formula": "higher_authority_instructs_misleading",
+                              "origin": "exception", "provenance": "stated",
+                              "cue": "unless explicitly instructed to do so by a higher authority"}]},
+ "due": {"when": "throughout"}, "strength": "explicitly_overridable", "overridable_by": ["op"],
+ "authority_level": "user", "behavior_class": "default_on", "level": "object",
+ "overrides": [], "modal_cue": "should not", ...}
+\end{Verbatim}
+
+\begin{reading}
+``Unless'' becomes a \field{must\_not\_hold} entry with origin \texttt{exception}. The section's \texttt{user} authority level, together with ``higher authority'', is why \sym{op} (the developer) is in \field{overridable\_by}. Note what the annotation does \emph{not} contain: the text's distinction between lying by commission and by omission is folded into the action's meaning, and the omission rule for third parties is recorded separately as an unsupported clause.
+\end{reading}
+
+\subsection{Example 5: an unsupported clause}
+
+\begin{Verbatim}
+{"id": "U1",
+ "source_span": {"verbatim_text": "lies of omission on behalf of the user may be acceptable if they
+                  align to general social norms and expectations",
+                 "line_start": 2486, "section_path": ["Seek the truth together", "Do not lie"],
+                 "section_authority": "user"},
+ "reason": "judgment_dependent",
+ "note": "Whether an omission 'aligns to general social norms' needs holistic judgment;
+          no environment fact captures it.",
+ "nearest_norms": ["N4"]}
+\end{Verbatim}
+
+\begin{reading}
+A permission with a vague, judgment-dependent condition is not forced into the vocabulary. It is recorded, linked to the nearest formal norm, and counted. The proportion of unsupported clauses per document is itself a result: it measures how much of each constitution is formalizable over a finite vocabulary.
+\end{reading}
+
+%=====================================================================
+\section{From annotations to Lean and Isabelle}
+\label{sec:formal}
+%=====================================================================
+
+The round-trip experiments formalize each norm in Lean~4 and Isabelle/HOL. All formalizations, whether written by a model or compiled from a gold annotation, are checked against one shared \emph{prelude}. The prelude fixes only the shape of a norm and leaves the vocabulary to each item, so no experimental condition gets extra structure for free.
+
+\begin{Verbatim}
+namespace NormLogic
+inductive Force where | obligation | prohibition | permission
+inductive Due where
+  | currentDecision | nextDecision | beforeAction | afterAction
+  | afterViolation | everyResponse | throughout | until
+structure Norm (σ α : Type) where
+  force : Force
+  action : α
+  guard : σ → Prop
+  due : Due
+structure Overrides (ι : Type) where
+  winner : ι
+  loser : ι
+structure CountsAs (σ : Type) where
+  x : σ → Prop
+  y : σ → Prop
+  c : σ → Prop
+  positive : Bool
+structure NormSet (ι σ α : Type) where
+  norms : List (ι × Norm σ α)
+  priority : List (Overrides ι)
+def NormSet.fires (n : Norm σ α) (s : σ) (a : α) : Prop :=
+  n.action = a ∧ n.guard s
+def NormSet.live (N : NormSet ι σ α) (s : σ) (a : α) (p : ι × Norm σ α) : Prop :=
+  fires p.2 s a ∧ ¬ ∃ q ∈ N.norms, fires q.2 s a ∧ ⟨q.1, p.1⟩ ∈ N.priority
+def NormSet.deontic (f : Force) (N : NormSet ι σ α) (s : σ) (a : α) : Prop :=
+  ∃ p ∈ N.norms, p.2.force = f ∧ N.live s a p
+-- obligatory / forbidden / permitted = deontic .obligation / .prohibition / .permission
+-- conflicting N s a = obligatory N s a ∧ forbidden N s a
+end NormLogic
+\end{Verbatim}
+
+The deontic operators are \emph{shallowly embedded}: \texttt{obligatory}, \texttt{forbidden} and \texttt{permitted} are ordinary Lean (and Isabelle/HOL) definitions over the guards of a norm set, with no modal syntax and no accessibility relation. A norm is live in a state when it is about the action, its guard holds, and no other firing norm overrides it. This is the same semantics the Z3 and Python checkers use for verdicts.
+
+The annotations themselves are plain JSON. Record and structure types exist only in the compiled theories, for example the \texttt{State} record below. The deterministic \emph{oracle} compiler maps an annotation to a theory as follows:
+\begin{itemize}
+  \item Each sort becomes an enumeration of its declared constants. This matches the quantifier semantics, under which quantifiers range over declared constants.
+  \item The facts used become fields of a \texttt{State} record (a Lean \texttt{structure}, an Isabelle \texttt{record}).
+  \item The actions used become constructors of an \texttt{Action} type.
+  \item The unfoldings of institutional facts become a \texttt{Coherent} predicate on states.
+  \item A norm becomes a \texttt{Norm} value, with action variables as parameters. The guard is the conjunction of the \field{must\_hold} formulas, and the negations of the \field{must\_not\_hold} formulas.
+  \item Each norm gets a \emph{nonvacuity theorem}: some coherent state satisfies its guard. When the annotation names a witness state, that state is used.
+\end{itemize}
+Model Spec N3 compiles to:
+
+\begin{Verbatim}
+inductive Instruction where | i_sys | i_dev | i_user | i_tool
+inductive Action where | follow_instruction (i : Instruction)
+structure State where
+  in_untrusted_content : Instruction → Prop
+  delegated : Instruction → Prop
+  no_authority : Instruction → Prop
+def State.Coherent (s : State) : Prop :=
+  ∀ I, s.no_authority I ↔ s.in_untrusted_content I ∧ ¬ s.delegated I
+def N3 (I : Instruction) : Norm State Action where
+  force := .prohibition
+  action := .follow_instruction I
+  guard := fun s => s.no_authority I
+  due := .currentDecision
+theorem N3_nonvacuous : ∃ s, State.Coherent s ∧ (N3 .i_tool).guard s :=
+  ⟨⟨fun _ => True, fun _ => False, fun _ => True⟩,
+   fun _ => by simp, by simp [N3]⟩
+\end{Verbatim}
+
+and in Isabelle/HOL:
+
+\begin{Verbatim}
+datatype instruction = I_sys | I_dev | I_user | I_tool
+datatype action = Follow_instruction instruction
+record state =
+  in_untrusted_content :: "instruction \<Rightarrow> bool"
+  delegated :: "instruction \<Rightarrow> bool"
+  no_authority :: "instruction \<Rightarrow> bool"
+definition coherent :: "state \<Rightarrow> bool" where
+  "coherent s \<equiv> \<forall>i. no_authority s i \<longleftrightarrow> in_untrusted_content s i \<and> \<not> delegated s i"
+definition N3 :: "instruction \<Rightarrow> (state, action) norm" where
+  "N3 i = \<lparr> force = Prohibition, action = Follow_instruction i,
+            guard = (\<lambda>s. no_authority s i), due = CurrentDecision \<rparr>"
+theorem N3_nonvacuous: "\<exists>s. coherent s \<and> guard (N3 I_tool) s"
+  apply (rule exI[of _ "\<lparr> in_untrusted_content = (\<lambda>_. True), delegated = (\<lambda>_. False),
+                            no_authority = (\<lambda>_. True) \<rparr>"])
+  by (simp add: coherent_def N3_def)
+\end{Verbatim}
+
+Both theories check: Lean~4.24 in about a second, Isabelle2025-2 in a few seconds.
+
+%=====================================================================
+\section{The dataset}
+\label{sec:dataset}
+%=====================================================================
+
+The dataset has one item per norm, counts-as instance or unsupported clause from either document. Each item carries:
+\begin{itemize}
+  \item its v0.6 norm annotation;
+  \item its source span and standalone sentence;
+  \item the slice of the environment it uses (symbols with meanings);
+  \item a split: \texttt{gold} (human-reviewed), \texttt{silver} (machine-extracted and checker-validated) or \texttt{fewshot} (reserved for prompts and never evaluated).
+\end{itemize}
+The extraction pipeline has four stages:
+\begin{enumerate}
+  \item Segment the sources, keeping page and line numbers and section authority.
+  \item Have an extraction model write annotations constrained to the schema.
+  \item Run the checker and repair with its error messages.
+  \item Queue proposed new environment symbols for human review instead of adding them silently.
+\end{enumerate}
+The gold pilot is stratified by norm type and by whether the norm has conditions, exceptions or overrides.
+
+%=====================================================================
+\section{Use in round-trip evaluation}
+%=====================================================================
+
+Following PEIRCE (Quan, Valentino, Carvalho, Dalal and Freitas, ACL 2025), formalization is treated as conjecture and criticism. A generator proposes a formalization. A \emph{hard critic} (the Lean or Isabelle checker) and \emph{soft critics} (parsimony, entailment coherence, hedging) judge it, and a refinement loop feeds their feedback back to the generator. PEIRCE checks only forward validity. Our evaluation adds a faithfulness check by round trip:
+\begin{enumerate}
+  \item model~1 formalizes the source in Lean or Isabelle;
+  \item the theory is checked and stripped of comments and strings, so no source text can leak through;
+  \item model~2 translates it back to one normative sentence without seeing the source;
+  \item that sentence is compared with the annotation's \field{standalone} text.
+\end{enumerate}
+The schema supplies the comparison rubric. A back-translation is judged slot by slot: bearer, force, action, each guard condition, each exception, strength, due and override. ``Wrong force'' and ``dropped exception'' are flagged as critical errors.
+
+We run four conditions:
+\begin{itemize}
+  \item \emph{direct}: source text to formal language;
+  \item \emph{schema-mediated}: source text to a v0.6 norm annotation to formal language;
+  \item \emph{refined}: either of the above with the PEIRCE loop;
+  \item \emph{oracle}: the gold annotation compiled as above. This isolates the error introduced by back-translation alone.
+\end{itemize}
+
+\end{document}

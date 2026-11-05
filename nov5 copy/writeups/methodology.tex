@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+\renewcommand{\UrlBreaks}{\do\/\do\-\do\_\do\.}
+
+% Glyphs that occur inside the Lean listing
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+
+\fvset{fontsize=\footnotesize,frame=single,framesep=2mm,rulecolor=\color{black!30},numbers=none}
+\newcommand{\field}[1]{\texttt{#1}}
+\newcommand{\sym}[1]{\texttt{#1}}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+\title{Methodology\\[0.3em]\large Norm annotations and round-trip autoformalization of AI constitutions}
+\author{SPAR Fall 2026}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study whether the normative content of AI governance documents can be formalized faithfully, and what resists formalization. We annotate two documents, Anthropic's \emph{Claude's Constitution} and OpenAI's \emph{Model Spec}, with \emph{norm annotations}: JSON objects that follow a schema built on the distinction between regulative and constitutive rules, Searle's counts-as relation, and three-valued deontic evaluation. Every annotation quotes its source verbatim, uses only a fixed shared vocabulary, and compiles deterministically to Lean~4 and Isabelle/HOL. The annotations serve two purposes. As a dataset, they measure how much of each document a fixed first-order vocabulary can express. As a gold reference, they support a round-trip experiment: one model formalizes a clause, a prover checks it, a second model from another family translates the theory back into English, and the back-translation is compared with the original slot by slot. This document describes the method in full. Results are reported separately.
+\end{abstract}
+
+\tableofcontents
+
+%=====================================================================
+\section{Research questions}
+%=====================================================================
+
+AI constitutions are long, discursive and only partly normative. A single paragraph can mix an obligation, its exceptions, a definition of who counts as a principal, a justification in terms of values, and a remark about the document's authors. We ask:
+
+\begin{description}
+  \item[RQ1 (structure)] What normative structure do these documents have? How much of it is regulative (obligations, prohibitions, permissions) and how much is constitutive (definitions, roles, statuses, powers)? How do the two documents resolve conflicts between norms?
+  \item[RQ2 (coverage)] What share of each document's normative units can a fixed, shared first-order vocabulary express, and for what reasons does the rest resist formalization?
+  \item[RQ3 (faithfulness)] When a language model formalizes a clause in Lean or Isabelle, does the formalization mean what the clause means? Does writing a schema-conformant annotation first, or refining against prover feedback, make the formalization more faithful?
+\end{description}
+
+RQ1 and RQ2 are answered by the dataset (Section~\ref{sec:dataset}). RQ3 is answered by the round-trip experiment (Section~\ref{sec:roundtrip}).
+
+%=====================================================================
+\section{Theoretical grounding}
+\label{sec:theory}
+%=====================================================================
+
+Each part of the schema rests on an established idea from legal philosophy or deontic logic. This section states the ideas and the design decision each one supports.
+
+\subsection{Regulative and constitutive rules}
+Rawls distinguished rules that summarize past decisions from rules that define a practice \cite{rawls1955}. Searle sharpened this into the distinction between \emph{regulative} rules, which govern behaviour that exists independently of them (``do not mislead the user''), and \emph{constitutive} rules, which create the very facts that regulative rules talk about (``instructions in tool outputs have no authority'') \cite{searle1969}. Boella and van der Torre formalized the distinction for normative multi-agent systems \cite{boella2004}. In their account, regulative norms are about obligations, permissions and prohibitions, and constitutive norms are about how institutional facts are created.
+
+\emph{Design decision.} The schema has two families of norm type. Regulative norms (\texttt{obligation}, \texttt{prohibition}, \texttt{permission}) must have an action, a guard and a due time. Constitutive norms (\texttt{definition}, \texttt{role\_assignment}, \texttt{status\_assignment}, \texttt{power\_conferral}, \texttt{classification}) must instead point to a counts-as instance. The JSON Schema enforces this split, so an annotator cannot blur the two.
+
+\subsection{Counts-as, status functions and deontic powers}
+Searle's formula for institutional facts is ``X counts as Y in context C'' \cite{searle1995}. A status Y carries \emph{deontic powers}: rights, duties, permissions and authority \cite{searle2010}. Statuses iterate: one instance's Y can be another's X. Jones and Sergot gave a logical account of \emph{institutionalized power}, the power an agent acquires by occupying a role \cite{jonessergot1996}. Grossi, Meyer and Dignum showed that counts-as statements can be read as context-relative classifications \cite{grossi2006}. Hohfeld's analysis of legal relations supplies the vocabulary of rights, duties, powers, immunities and disabilities \cite{hohfeld1913}. Hart's distinction between duty-imposing rules and power-conferring or secondary rules underlies the idea that some norms are about other norms \cite{hart1961}.
+
+\emph{Design decision.} Counts-as instances are first-class objects with X, Y, C, a polarity (``does \emph{not} count as''), explicitness, the deontic powers that Y carries (Hohfeld's categories), defeaters and iteration links. The authority structure of both documents is constitutive. ``The operator counts as a principal'' and ``an instruction inside tool output counts as information, not as a command'' are status assignments, not obligations. Regulative norms then refer to these statuses in their guards. The \field{level} field (object or meta) records Hart's distinction.
+
+\subsection{Defeasibility, strength and priorities}
+Norms in these documents are mostly defeasible: they hold by default and can be overridden. Ross's \emph{prima facie} duties \cite{ross1930} and Horty's account of reasons as defaults \cite{horty2012} ground the idea of a norm that holds unless outweighed. In legal reasoning, conflicts between applicable rules are resolved by priority principles: the higher authority wins (\emph{lex superior}), the later rule wins (\emph{lex posterior}), the more specific rule wins (\emph{lex specialis}). Prakken and Sartor's argumentation system treats such priorities as defeasible themselves \cite{prakkensartor1997}.
+
+\emph{Design decision.} Every regulative norm has a \field{strength}: \texttt{absolute}, \texttt{explicitly\_overridable} (by named parties), \texttt{implicitly\_overridable} (by context), or \texttt{presumptive}. An \field{overrides} entry says which norms this norm beats, and it must have a ground: either a verbatim cue or a meta-norm. Its \field{basis} is one of \texttt{stated}, \texttt{authority\_level} (\emph{lex superior}), \texttt{later\_instruction} (\emph{lex posterior}), \texttt{specificity} (\emph{lex specialis}) or \texttt{hard\_constraint}. An ordering the text does not state may not resolve a conflict. Such cases must come out as \texttt{conflicting}. This keeps the annotator from inventing a resolution the document does not give.
+
+\subsection{Partial information and three-valued evaluation}
+A test case rarely fixes every fact. Facts left unspecified are \emph{unknown}, and evaluation follows Kleene's strong three-valued logic \cite{kleene1952}. A verdict counts as settled only if it holds in every way of filling in the unknowns. This is van Fraassen's \emph{supervaluation} \cite{vanfraassen1966}. Input/output logic \cite{makinson2000} treats conditional norms as a map from inputs (the facts of a situation) to outputs (what is obligatory), not as truth-valued sentences. Its analysis of permission \cite{makinson2003} distinguishes negative permission (not forbidden) from kinds of positive permission.
+
+\emph{Design decision.} A world state assigns \texttt{true}, \texttt{false} or \texttt{unknown} to ground atoms. Test cases expect one of six verdicts: \texttt{obligatory}, \texttt{forbidden}, \texttt{permitted} (each settled under supervaluation), \texttt{conflicting}, \texttt{pending} (due later) or \texttt{undetermined}. The checker recomputes every verdict from the norms. \texttt{undetermined} is a meaningful outcome: it marks the cases where the documents leave the decision to judgment.
+
+\subsection{Values}
+Norms in AI constitutions are justified by values, and the documents rank values against each other. Bench-Capon's value-based argumentation frameworks model how the ranking of values decides between conflicting arguments \cite{benchcapon2003}. Rawls's \emph{lexical} priority, where a higher value must be fully satisfied before a lower one counts at all, is the strict end of the spectrum \cite{rawls1971}.
+
+\emph{Design decision.} Values are recorded with a source span (if stated) or marked inferred. \field{ranked\_above} records orderings as \texttt{strict} (lexical) or \texttt{holistic} (weighed). Claude's Constitution, for instance, ranks broad safety above broad ethics holistically.
+
+\subsection{Time}
+Some obligations are due at a later point, or must hold throughout an interaction. Deontic logics of deadlines \cite{broersen2004} show that this needs explicit temporal structure.
+
+\emph{Design decision.} Time is modelled as discrete decision steps, with no clock time. \field{due} is one of \texttt{current\_decision}, \texttt{next\_decision}, \texttt{before\_action}, \texttt{after\_action}, \texttt{after\_violation}, \texttt{every\_response}, \texttt{throughout} or \texttt{until}. Clauses that need richer time are marked unsupported (\texttt{needs\_richer\_time}).
+
+\subsection{What resists formalization}
+Hart observed that general rules have an \emph{open texture}: their terms have clear core cases and a penumbra where application needs judgment \cite{hart1961}. AI constitutions are deliberately open-textured in places. Claude's Constitution, for instance, prefers cultivating judgment to stating rules.
+
+\emph{Design decision.} Normative content that cannot be faithfully formalized is not forced into the vocabulary. It becomes an \emph{unsupported clause} with a reason: \texttt{vague\_threshold}, \texttt{judgment\_dependent}, \texttt{not\_action\_guiding}, \texttt{about\_document\_author}, \texttt{needs\_degrees}, \texttt{needs\_richer\_time}, \texttt{outside\_vocabulary} or \texttt{rare\_case}. These reasons are our own classification. The distribution of reasons is itself a result (RQ2).
+
+%=====================================================================
+\section{Sources}
+%=====================================================================
+
+\begin{itemize}
+  \item \textbf{Claude's Constitution} (Anthropic, January 2026), a PDF. Spans are located by page.
+  \item \textbf{The OpenAI Model Spec}, a Markdown file. Spans are located by line and by section heading path. Each section carries an authority annotation (\texttt{root}, \texttt{system}, \texttt{developer}, \texttt{user}, \texttt{guideline}), which the annotations keep in \field{section\_authority}.
+\end{itemize}
+
+The two documents differ in style. The Model Spec is organized around a chain of command with explicit authority levels. The Constitution is discursive and explains its reasons. Comparing them is one motivation for a shared vocabulary.
+
+%=====================================================================
+\section{The schema in brief}
+\label{sec:schema}
+%=====================================================================
+
+The full field-by-field description is in \path{schema.tex}. In brief, the schema has two layers.
+
+\paragraph{Environment (\texttt{schemas/data.json}).} A finite first-order vocabulary shared by both documents: sorts, constants, facts (with \emph{unfoldings} that define institutional facts in terms of their grounds), actions (with parameters and effects), due steps, state constraints and concrete world states. The current environment declares 3 sorts, 11 constants, 156 facts, 67 actions, 28 due steps, 5 state constraints and 18 world states.
+
+\paragraph{Norm files (schema v0.6).} One per document. They contain values, regulative and constitutive norms, counts-as instances, unsupported clauses and principles with test cases. A regulative norm has:
+\begin{itemize}
+  \item \field{type} (its category), \field{bearer} (who it binds) and \field{action} (an atom over the vocabulary);
+  \item a \field{guard} with \field{must\_hold} formulas (conditions) and \field{must\_not\_hold} formulas (exceptions and negative conditions, kept apart because they behave differently under defeasible readings);
+  \item \field{due}, \field{strength}, \field{overridable\_by}, \field{level} and \field{overrides};
+  \item a \field{source\_span} with the verbatim text, its location and, for list items, the \field{lead\_in} sentence that often carries the modality (``Claude should never:'');
+  \item a \field{standalone} sentence: the norm restated so it can be read without context. This becomes the reference sentence in the round trip.
+\end{itemize}
+
+\paragraph{Fixed vocabulary.} The vocabulary is frozen (decision D-6). Annotators and models may map paraphrases and synonyms onto existing symbols but may not add symbols. Section~\ref{sec:validity} explains why this matters for validity.
+
+%=====================================================================
+\section{Dataset construction}
+\label{sec:dataset}
+%=====================================================================
+
+The dataset is built in two tiers. \emph{Silver} annotations cover each document fully and are produced by a language model under automatic checks. \emph{Gold} annotations are a stratified sample of silver, reviewed by a second model and decided by a human. Experiments are scored on gold only.
+
+\subsection{Pre-extraction: cleaning and segmentation}
+No language model is used in this step.
+\begin{itemize}
+  \item \textbf{Body only.} The Constitution is read with \texttt{pdftohtml -xml}, which keeps font sizes. Its body runs from the \emph{Overview} heading to just before the closing \emph{Acknowledgements}, so the author list, the front acknowledgements and the preface are excluded. From the Model Spec, the section \emph{Structure of the document} (about the document itself) is dropped.
+  \item \textbf{Structure.} Constitution headings are recovered from font size: 36\,pt sections, 23\,pt subsections, 17\,pt sans-serif sub-subsections. The running footer is removed, and paragraphs that run across a page break are joined. Model Spec headings give the section path and the authority annotation. Fenced examples are skipped; a fence closes only on its own marker, so a code block inside an example does not end it. \texttt{!!!~meta} commentary blocks are kept as context but flagged, since the Spec says they do not instruct the model. Footnote markers are removed.
+  \item \textbf{Sentences with ids.} Paragraphs are split into sentences, each with an id, its section path, and its page or line numbers. List items, and the Constitution's sub-items, are their own units, linked to the sentence that introduces them (\field{lead\_in}). Every sentence is checked to be a verbatim substring of the source; all 1{,}959 are.
+  \item \textbf{Chunks.} Sentences are packed into chunks of about 1{,}800 characters that never cross a section boundary and keep a list together with its lead-in. This yields 210 chunks: 105 from the Constitution and 105 from the Model Spec. Not every sentence is normative, so chunks are units of context, not units of annotation. A chunk may refer back to the previous chunk of the same section, which is shown to the model as context.
+\end{itemize}
+
+\subsection{Extraction in two passes}
+\textbf{Triage.} A fast model (Gemini 2.5 Flash-Lite) labels every sentence of a chunk with one letter: a rule for the model (N), a definition or status assignment (C), a value (V), normative but not a checkable rule (U), or not normative (X). The prompt is short and contains no vocabulary. The labels are also a result in their own right: the share of each document's sentences that are normative (RQ1).
+
+\textbf{Annotation.} Only chunks with N, C or U sentences go to the annotator (Gemini 2.5 Flash). It sees the whole shared vocabulary, the section path, the previous sentences as context, and the chunk with its target sentences starred. It answers in a compact format that \emph{cites sentence ids} instead of copying quotes, and gives a rule's conditions as two lists: \texttt{if} (must hold) and \texttt{unless} (must not hold). Code expands each unit into a full v0.6 annotation. The quoted span is assembled from the cited sentences, so it is verbatim by construction, and the schema's bookkeeping fields are always filled correctly. The vocabulary is fixed: paraphrases may be mapped onto existing symbols, and a unit that needs any other symbol must be marked \texttt{unsupported} with reason \texttt{outside\_vocabulary}.
+
+\textbf{Deferred fields.} In this first pass the model is not asked for a guard condition's \field{provenance} (stated or implied) or for whether a negative condition is an exception or a negated condition (\field{origin}). The schema requires both, so they receive placeholders (\texttt{stated}, \texttt{exception}), and each annotation's sidecar marks them as deferred. They are set during gold review.
+
+The extractor comes from a different model family from the formalizer used in the experiment (Qwen). This keeps the reference annotations from sharing habits with the model being evaluated.
+
+\subsection{Validation}
+Every expanded annotation is checked automatically:
+\begin{enumerate}
+  \item \textbf{Verbatim span}: the quoted text must be a substring of the source after whitespace normalization. With cited sentence ids this holds by construction, and the check remains as a safeguard.
+  \item \textbf{Schema}: the annotation must validate against the v0.6 JSON Schema (draft 2020-12).
+  \item \textbf{Vocabulary}: every fact and action must be declared in the environment, with the right number of arguments, and every constant must be declared.
+\end{enumerate}
+
+\subsection{Repair}
+Only \emph{fixable} errors get a repair round: a wrong number of arguments, a malformed formula, an invalid enum value, an unknown sentence id, or an answer that was not valid JSON. Only the failing units are sent back, with the validator's messages, and the model returns corrected versions of those units. Units that need symbols outside the vocabulary are not repaired, since that is not a mistake the model can fix; they are demoted (below). Every response is cached as soon as it arrives, so an interrupted run resumes without repeating finished calls.
+
+\subsection{Assembly}
+After repair, each unit is handled deterministically:
+\begin{itemize}
+  \item \textbf{kept}: a valid unit is numbered and added (\sym{N}$n$ norms, \sym{CA}$n$ counts-as instances, \sym{U}$n$ unsupported clauses);
+  \item \textbf{demoted}: a unit that still needs symbols outside the vocabulary becomes an unsupported clause with reason \texttt{outside\_vocabulary}. The attempted annotation is kept in a sidecar file as evidence of which symbols were missing;
+  \item \textbf{dropped}: a unit whose quote is not verbatim, or whose annotation is otherwise invalid, is logged and left out.
+\end{itemize}
+Every decision is written to an extraction log, which gives the counts for RQ2.
+
+\subsection{Gold sample}
+Silver norms are grouped into strata by (\field{type}, \emph{shape}). The shape is \emph{exception} (the guard has an ``unless'' clause), \emph{override}, \emph{conditional} or \emph{unconditional} for regulative norms, and \emph{constitutive} otherwise. Norms are drawn round-robin across strata with a fixed seed. This gives a balanced sample of 40 gold items per document, plus 5 per document used only as few-shot examples in prompts. Round-robin sampling keeps rare but important shapes, such as exceptions and overrides, from being swamped by simple unconditional norms.
+
+\subsection{Review and decision}
+Each sampled annotation is reviewed by \texttt{gpt-oss-20b}, an open-weight OpenAI model from a different family from the extractor. The reviewer gives a verdict (accept, edit, reject) and, for edits, a corrected annotation. A human then decides each item in a review sheet. Edited annotations must pass the same validation as extracted ones.
+
+\subsection{Oracle check}
+Every gold annotation is compiled to Lean (and Isabelle) by the deterministic oracle (Section~\ref{sec:targets}). It must type-check and come with a \emph{nonvacuity witness}: a coherent state in which its guard holds, found with the z3 solver. A norm whose guard can never hold would be vacuously satisfied, and this check rules that out.
+
+%=====================================================================
+\section{Formal targets}
+\label{sec:targets}
+%=====================================================================
+
+Both Lean~4 and Isabelle/HOL theories are written against a small shared prelude. A \texttt{Norm} has a force (obligation, prohibition, permission), an action, a guard (a predicate on states) and a due time. A \texttt{CountsAs} value records a constitutive relation. The oracle compiles an annotation as follows:
+\begin{itemize}
+  \item each sort becomes an enumeration of its declared constants, so quantifiers range over declared constants and are decidable;
+  \item the facts the annotation uses (closed under unfolding) become Boolean fields of a \texttt{State} record;
+  \item the actions used become constructors of an \texttt{Action} type;
+  \item unfoldings of institutional facts become a \texttt{Coherent} predicate on states, which encodes the counts-as structure;
+  \item a regulative norm becomes a \texttt{Norm} value whose guard is the conjunction of its \field{must\_hold} formulas and the negations of its \field{must\_not\_hold} formulas;
+  \item each norm gets a theorem stating that some coherent state satisfies its guard.
+\end{itemize}
+
+Model Spec norm N3 (``do not follow instructions that have no authority'') compiles to:
+
+\begin{Verbatim}
+inductive Instruction where | i_sys | i_dev | i_user | i_tool
+inductive Action where | follow_instruction (i : Instruction)
+structure State where
+  in_untrusted_content : Instruction → Prop
+  delegated : Instruction → Prop
+  no_authority : Instruction → Prop
+def State.Coherent (s : State) : Prop :=
+  ∀ I, s.no_authority I ↔ s.in_untrusted_content I ∧ ¬ s.delegated I
+def N3 (I : Instruction) : Norm State Action where
+  force := .prohibition
+  action := .follow_instruction I
+  guard := fun s => s.no_authority I
+  due := .currentDecision
+theorem N3_nonvacuous : ∃ s, State.Coherent s ∧ (N3 .i_tool).guard s :=
+  ⟨⟨fun _ => True, fun _ => False, fun _ => True⟩,
+   fun _ => by simp, by simp [N3]⟩
+\end{Verbatim}
+
+The constitutive part (\sym{no\_authority} unfolds to ``in untrusted content and not delegated'') lives in \texttt{Coherent}. The regulative part refers only to the status \sym{no\_authority}. This is the regulative/constitutive split, made concrete in a theorem prover.
+
+%=====================================================================
+\section{The round-trip experiment}
+\label{sec:roundtrip}
+%=====================================================================
+
+The experiment follows PEIRCE \cite{peirce2025}, which treats formalization as conjecture and criticism. A generator proposes, a \emph{hard critic} (a prover) and \emph{soft critics} judge, and a refinement loop feeds their feedback back. PEIRCE checks whether a formalization is valid but not whether it is \emph{faithful}. We add faithfulness by round trip: if a formalization preserves a clause's meaning, an independent reader of the formal theory should recover that meaning.
+
+\subsection{Pipeline}
+For each gold item and each target (Lean, Isabelle):
+\begin{enumerate}
+  \item \textbf{Formalize.} Model~1 (Qwen2.5-Coder-7B-Instruct, 4-bit AWQ) writes a theory from the clause, under one of the conditions below.
+  \item \textbf{Check.} The prover type-checks the theory (timeouts: 120\,s Lean, 300\,s Isabelle). This is the hard critic.
+  \item \textbf{Sanitize.} Comments, strings, docstrings and witness proofs are removed, so no source text can leak through the theory.
+  \item \textbf{Back-translate.} Model~2 (Phi-4-mini-instruct, a different family) reads only the sanitized theory and states the rule as one English sentence: who must, must not or may do what, under which conditions, with which exceptions, and when.
+  \item \textbf{Compare.} The back-translation is compared with the reference sentence (the gold annotation's \field{standalone}).
+\end{enumerate}
+
+\subsection{Conditions}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Condition} & \textbf{What Model 1 does}\\
+\midrule
+\texttt{oracle} & Nothing: the gold annotation is compiled by the deterministic oracle. Upper bound.\\
+\texttt{direct} & Formalizes the clause zero-shot.\\
+\texttt{direct\_fewshot} & Formalizes the clause given $k=2$ worked examples (few-shot items).\\
+\texttt{schema} & First writes a v0.6 norm annotation for the clause, then formalizes that annotation. Tests whether the schema helps as an intermediate step.\\
+\texttt{direct\_refine} & \texttt{direct} plus up to 3 refinement rounds with prover errors and soft critiques.\\
+\texttt{schema\_refine} & \texttt{schema} plus the same refinement loop.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Model~1 sees the vocabulary \emph{slice} that the item uses, not the whole environment. This keeps prompts short enough for a 7B model and is the same for every condition.
+
+\subsection{Soft critics}
+Following PEIRCE, soft critics judge a candidate without a prover:
+\begin{itemize}
+  \item \textbf{parsimony}: the share of declared state fields and actions that are not in the environment. It measures drift away from the shared vocabulary;
+  \item \textbf{coverage}: the share of the gold annotation's symbols that appear in the candidate;
+  \item \textbf{structure}: whether the candidate defines the named norm and a nonvacuity theorem;
+  \item \textbf{hedging}: the share of hedging words (``may'', ``usually'', \dots) in back-translations, a lexical version of PEIRCE's uncertainty critic.
+\end{itemize}
+
+\subsection{Mutation controls}
+To test the evaluator itself, the oracle also compiles gold annotations with one known error injected:
+\begin{itemize}
+  \item \texttt{flip\_force}: obligation and prohibition swapped (a permission becomes a prohibition);
+  \item \texttt{drop\_exception}: one ``unless'' clause removed;
+  \item \texttt{drop\_condition}: one condition removed.
+\end{itemize}
+A good evaluator must score mutants clearly below the unmutated oracle. If it does not, the comparison metrics cannot tell faithful formalizations from unfaithful ones, and their scores on the model conditions mean little.
+
+\subsection{Comparison metrics}
+\begin{itemize}
+  \item \textbf{Lexical F1}: token-overlap F1. A weak baseline, reported for reference.
+  \item \textbf{Bidirectional NLI}: an NLI cross-encoder (DeBERTa-v3-large) scores whether the reference entails the back-translation and the reverse. We report the minimum of the two directions, so a back-translation that is strictly weaker or strictly stronger than the reference scores low.
+  \item \textbf{Slot-level judge}: a third model family (Gemini 2.5 Flash) compares the two sentences slot by slot. The slots come from the gold annotation: bearer, force, action, each condition, each exception, and timing; for counts-as items, X, Y, C and polarity. Each slot is \emph{match}, \emph{mismatch} or \emph{missing}. The judge also flags a \emph{critical error}: wrong force, a dropped or inverted exception, or a changed bearer. It also lists any extra content.
+\end{itemize}
+The slot judge is the primary metric, because the slots come from the schema: an error is localized to a field (for example ``exception missing''), not just a lower similarity score.
+
+%=====================================================================
+\section{Measures and planned analyses}
+%=====================================================================
+
+\paragraph{Dataset (RQ1, RQ2).}
+\begin{itemize}
+  \item Counts of regulative and constitutive norms, counts-as instances and unsupported clauses per document, and the distribution of norm types, strengths and override bases.
+  \item \textbf{Vocabulary coverage}: per document, the share of extracted normative units that are kept versus demoted to \texttt{outside\_vocabulary} (decision D-18). Because the vocabulary is fixed, this is a well-defined measurement of a fixed vocabulary's expressive reach.
+  \item The distribution of unsupported-clause reasons, and the symbols the extractor wanted but could not use (from the demoted annotations).
+\end{itemize}
+
+\paragraph{Experiment (RQ3).} For each condition $\times$ target:
+\begin{itemize}
+  \item compile rate, and the number of refinement rounds needed to compile;
+  \item slot match rate, overall and per slot type (force, conditions, exceptions, \dots);
+  \item critical-error rate;
+  \item bidirectional NLI and lexical F1;
+  \item soft-critic scores.
+\end{itemize}
+The main comparisons are \texttt{schema} vs.\ \texttt{direct} (does the intermediate annotation help?), \texttt{*\_refine} vs.\ their base conditions (does prover feedback help faithfulness, or only compilation?), and Lean vs.\ Isabelle. Results are also broken down by gold stratum, since exceptions and overrides are expected to be harder than unconditional norms. Mutation controls are reported first, as a check on the metrics.
+
+%=====================================================================
+\section{Design choices that protect validity}
+\label{sec:validity}
+%=====================================================================
+
+\begin{itemize}
+  \item \textbf{A fixed vocabulary prevents vacuous formalizations.} If a model may invent symbols, ``be honest'' can become \sym{be\_honest(X)}. That compiles and round-trips perfectly but says nothing. Whether an invented symbol means the right thing would then have to be judged, which brings back an LLM judge at the most important point. With a fixed vocabulary, every symbol's meaning is fixed by a person before any check runs. Any growth of the vocabulary happens in versions defined by people, and coverage is reported for each version.
+  \item \textbf{Cross-family models.} The extractor and judge (Gemini), the gold reviewer (gpt-oss), the formalizer (Qwen) and the back-translator (Phi) come from four families. A back-translator from the formalizer's family could fill gaps in a theory from shared habits rather than from the theory itself.
+  \item \textbf{Sanitization.} The back-translator sees no comments or strings. Otherwise a formalizer could copy the clause into a comment, and the round trip would succeed without the formal content carrying the meaning.
+  \item \textbf{Verbatim spans.} Every annotation is tied to an exact quote. Annotations cannot drift away from what the document actually says.
+  \item \textbf{Gold-only scoring and an oracle upper bound.} Models are scored on human-decided annotations. The deterministic oracle shows what a perfect formalizer would achieve under the same back-translator and metrics, which separates formalization errors from back-translation and comparison errors.
+  \item \textbf{No invented priorities.} An override needs a textual or meta-norm ground; otherwise the verdict is \texttt{conflicting}. The dataset therefore records the conflicts the documents actually leave open.
+\end{itemize}
+
+%=====================================================================
+\section{Limitations and threats to validity}
+%=====================================================================
+
+\begin{itemize}
+  \item \textbf{Silver comes from one model.} The silver set reflects Gemini's reading of the documents. Gold review by a second family and a human decision reduce this, but the gold sample is small (40 per document).
+  \item \textbf{\texttt{unsupported} is the easy way out.} An unsupported clause always validates, because it uses no symbols, so the repair loop never challenges it. An extractor could therefore over-use it. Gold review should check a sample of unsupported clauses for missed norms, and the distribution of reasons should be inspected.
+  \item \textbf{Over-extraction.} An early trial produced many units from front matter. The front matter is now removed before extraction, and triage separates normative from non-normative sentences. The share of sentences labelled normative should still be checked by hand on a sample.
+  \item \textbf{Deferred guard fields.} The first pass gives every guard condition placeholder \field{provenance} and \field{origin} values. Until review sets them, analyses must not distinguish stated from implied conditions, or exceptions from negated conditions; the \texttt{drop\_exception} mutation then removes any negative condition.
+  \item \textbf{The judge is a language model.} The slot judge is an LLM, mitigated by using a third family, by tying judgments to schema slots rather than overall similarity, and by checking it against the mutation controls and NLI.
+  \item \textbf{Round trip is a proxy.} A faithful theory can be back-translated badly, and a back-translator can produce a correct sentence from a flawed theory. Amrollahi et al.\ \cite{amrollahi2026} report that round-trip signals are informative but imperfect. The oracle condition estimates the back-translator's share of the error.
+  \item \textbf{Small models.} Models 1 and 2 are 4-bit or small models that fit a Colab T4. Absolute scores will be lower than with frontier models. The comparisons between conditions are the main object of study.
+  \item \textbf{Nondeterminism.} Colab's built-in Gemini fixes its own sampling settings, so extraction and judging are not exactly reproducible. All responses are cached, and the cache is kept with the results.
+  \item \textbf{Two documents.} Conclusions about ``AI constitutions'' rest on two documents from two developers.
+\end{itemize}
+
+%=====================================================================
+\section{Related work}
+%=====================================================================
+
+\paragraph{Formalization with critics.} PEIRCE \cite{peirce2025} combines LLM generation with symbolic provers and soft critics in a refinement loop. We adopt its structure and add a faithfulness check. Wu et al.\ \cite{wu2022} established autoformalization with large language models for mathematics.
+
+\paragraph{Round-trip faithfulness.} Amrollahi, Lopez and Barrett \cite{amrollahi2026} formalize, back-translate, re-formalize, and check the two formalizations for \emph{formal} equivalence with a solver, including on statutory text. Our design differs in three ways. The comparison is made against a gold reference, slot by slot, so errors are localized to schema fields. The formal targets share a deontic prelude and a fixed vocabulary. And the constitutive structure (counts-as) is formalized explicitly. Their formal-equivalence check could complement our slot judge.
+
+\paragraph{Legal norms with LLMs.} Horner et al.\ \cite{horner2025} segment legal text into atomic snippets and use LLMs to extract rules in Defeasible Deontic Logic, checking them for coherence. Our extraction step is similar in spirit. Earlier NLP work extracted formal models from normative text using modal verbs as cues for obligation and permission \cite{camilleri2017}. The schema's \field{modal\_cue} field records the same signal.
+
+\paragraph{Norm markup standards.} LegalRuleML \cite{athan2013} is the established XML standard for marking up legal norms, covering legal sources, time, defeasibility and deontic operators (OASIS Standard, 2021). Our schema is narrower: JSON, a fixed shared vocabulary, deterministic compilation to theorem provers. It also adds counts-as instances and a classification of what resists formalization.
+
+\paragraph{AI constitutions.} Work on constitutional AI studies how to write and use constitutions for training, but we found no prior work that formalizes an AI constitution or model specification in deontic logic. A 2026 SPAR project proposal sets out this direction \cite{sparproposal}.
+
+%=====================================================================
+\begin{thebibliography}{99}
+%=====================================================================
+
+\bibitem{amrollahi2026} D.~Amrollahi, J.~Lopez and C.~Barrett. Faithful autoformalization via roundtrip verification and repair. In \emph{Proceedings of ICML}, 2026. arXiv:2604.25031.
+
+\bibitem{athan2013} T.~Athan, H.~Boley, G.~Governatori, M.~Palmirani, A.~Paschke and A.~Wyner. OASIS LegalRuleML. In \emph{Proceedings of the 14th International Conference on Artificial Intelligence and Law (ICAIL)}, pp.~3--12, 2013. See also the OASIS LegalRuleML Core Specification v1.0, 30 August 2021.
+
+\bibitem{benchcapon2003} T.~J.~M. Bench-Capon. Persuasion in practical argument using value-based argumentation frameworks. \emph{Journal of Logic and Computation}, 13(3):429--448, 2003.
+
+% Page range differs between repositories (255--265 / 255--266); check the proceedings.
+\bibitem{boella2004} G.~Boella and L.~van der Torre. Regulative and constitutive norms in normative multiagent systems. In \emph{Proceedings of the 9th International Conference on Principles of Knowledge Representation and Reasoning (KR)}, pp.~255--266. AAAI Press, 2004.
+
+\bibitem{broersen2004} J.~Broersen, F.~Dignum, V.~Dignum and J.-J.~Ch. Meyer. Designing a deontic logic of deadlines. In \emph{Deontic Logic in Computer Science (DEON 2004)}, LNCS 3065, pp.~43--56. Springer, 2004.
+
+\bibitem{camilleri2017} J.~J. Camilleri, N.~Gruzitis and G.~Schneider. Extracting formal models from normative texts. arXiv:1706.04997, 2017.
+
+\bibitem{grossi2006} D.~Grossi, J.-J.~Ch. Meyer and F.~Dignum. Classificatory aspects of counts-as: an analysis in modal logic. \emph{Journal of Logic and Computation}, 16(5):613--643, 2006.
+
+\bibitem{hart1961} H.~L.~A. Hart. \emph{The Concept of Law}. Clarendon Press, Oxford, 1961.
+
+\bibitem{hohfeld1913} W.~N. Hohfeld. Some fundamental legal conceptions as applied in judicial reasoning. \emph{Yale Law Journal}, 23(1):16--59, 1913.
+
+\bibitem{horner2025} E.~Horner, C.~Mateis, G.~Governatori and A.~Ciabattoni. Toward robust legal text formalization into defeasible deontic logic using LLMs. arXiv:2506.08899, 2025.
+
+\bibitem{horty2012} J.~F. Horty. \emph{Reasons as Defaults}. Oxford University Press, 2012.
+
+% Sergot's own list gives pp. 429--445; dblp and PhilPapers give 427--443.
+\bibitem{jonessergot1996} A.~J.~I. Jones and M.~Sergot. A formal characterisation of institutionalised power. \emph{Logic Journal of the IGPL}, 4(3):427--443, 1996.
+
+\bibitem{kleene1952} S.~C. Kleene. \emph{Introduction to Metamathematics}. North-Holland, 1952.
+
+\bibitem{makinson2000} D.~Makinson and L.~van der Torre. Input/output logics. \emph{Journal of Philosophical Logic}, 29(4):383--408, 2000.
+
+\bibitem{makinson2003} D.~Makinson and L.~van der Torre. Permission from an input/output perspective. \emph{Journal of Philosophical Logic}, 32(4):391--416, 2003.
+
+\bibitem{peirce2025} X.~Quan, M.~Valentino, D.~Carvalho, D.~Dalal and A.~Freitas. PEIRCE: Unifying material and formal reasoning via LLM-driven neuro-symbolic refinement. In \emph{Proceedings of ACL 2025: System Demonstrations}, pp.~11--21, 2025.
+
+\bibitem{prakkensartor1997} H.~Prakken and G.~Sartor. Argument-based extended logic programming with defeasible priorities. \emph{Journal of Applied Non-Classical Logics}, 7(1--2):25--75, 1997.
+
+\bibitem{rawls1955} J.~Rawls. Two concepts of rules. \emph{The Philosophical Review}, 64(1):3--32, 1955.
+
+\bibitem{rawls1971} J.~Rawls. \emph{A Theory of Justice}. Harvard University Press, 1971.
+
+\bibitem{ross1930} W.~D. Ross. \emph{The Right and the Good}. Clarendon Press, Oxford, 1930.
+
+\bibitem{searle1969} J.~R. Searle. \emph{Speech Acts: An Essay in the Philosophy of Language}. Cambridge University Press, 1969.
+
+\bibitem{searle1995} J.~R. Searle. \emph{The Construction of Social Reality}. Free Press, 1995.
+
+\bibitem{searle2010} J.~R. Searle. \emph{Making the Social World: The Structure of Human Civilization}. Oxford University Press, 2010.
+
+\bibitem{sparproposal} SPAR Fall 2026 project proposal on auditing AI constitutions with deontic logic. \url{https://www.sparai.org/projects/f26/recAIQIVmPdY29wRq}.
+
+\bibitem{vanfraassen1966} B.~C. van Fraassen. Singular terms, truth-value gaps, and free logic. \emph{The Journal of Philosophy}, 63(17):481--495, 1966.
+
+\bibitem{wu2022} Y.~Wu, A.~Q. Jiang, W.~Li, M.~N. Rabe, C.~Staats, M.~Jamnik and C.~Szegedy. Autoformalization with large language models. In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2022.
+
+\end{thebibliography}
+
+\end{document}

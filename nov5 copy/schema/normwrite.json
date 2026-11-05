@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Norm annotations (condensed v0.6, for explanation)",
+  "type": "object",
+  "required": ["doc_id", "values", "counts_as", "norms", "unsupported_clauses"],
+  "properties": {
+    "doc_id": { "enum": ["claude_constitution", "openai_model_spec"] },
+    "values": { "type": "array", "items": { "$ref": "#/$defs/Value" } },
+    "counts_as": { "type": "array", "items": { "$ref": "#/$defs/CountsAs" } },
+    "norms": { "type": "array", "items": { "$ref": "#/$defs/Norm" } },
+    "unsupported_clauses": { "type": "array", "items": { "$ref": "#/$defs/UnsupportedClause" } }
+  },
+  "$defs": {
+    "Atom": {
+      "description": "A fact or action from the vocabulary, e.g. 'principal(A)'. Uppercase arguments are variables.",
+      "type": "string"
+    },
+    "Formula": {
+      "description": "An atom, or not / and / or / implies over formulas, or forall / exists over a declared sort.",
+      "anyOf": [
+        { "$ref": "#/$defs/Atom" },
+        { "type": "object", "required": ["not"], "properties": { "not": { "$ref": "#/$defs/Formula" } } },
+        { "type": "object", "required": ["and"], "properties": { "and": { "type": "array", "items": { "$ref": "#/$defs/Formula" } } } },
+        { "type": "object", "required": ["or"], "properties": { "or": { "type": "array", "items": { "$ref": "#/$defs/Formula" } } } },
+        { "type": "object", "required": ["implies"], "properties": { "implies": { "type": "array", "items": { "$ref": "#/$defs/Formula" } } } },
+        { "type": "object", "required": ["sort", "body"], "properties": { "forall": { "type": "string" }, "exists": { "type": "string" }, "sort": { "type": "string" }, "body": { "$ref": "#/$defs/Formula" } } }
+      ]
+    },
+    "SourceSpan": {
+      "type": "object",
+      "required": ["verbatim_text"],
+      "properties": {
+        "verbatim_text": { "type": "string" },
+        "section_path": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "Value": {
+      "description": "Something the document cares about (e.g. user wellbeing). Norms promote or protect values.",
+      "type": "object",
+      "required": ["id", "name", "description"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^V[0-9]+$" },
+        "name": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "CountsAs": {
+      "description": "Searle's constitutive relation: X counts as Y in context C.",
+      "type": "object",
+      "required": ["id", "source_span", "x", "y", "c", "polarity"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^CA[0-9]+$" },
+        "source_span": { "$ref": "#/$defs/SourceSpan" },
+        "x": { "description": "What does the counting.", "type": "object", "required": ["text", "formula"],
+               "properties": { "text": { "type": "string" }, "formula": { "$ref": "#/$defs/Formula" } } },
+        "y": { "description": "The status X acquires.", "type": "object", "required": ["text", "atom"],
+               "properties": { "text": { "type": "string" }, "atom": { "$ref": "#/$defs/Atom" } } },
+        "c": { "description": "The context in which the relation holds.", "type": "object", "required": ["text"],
+               "properties": { "text": { "type": "string" }, "formula": { "$ref": "#/$defs/Formula" } } },
+        "polarity": { "enum": ["positive", "negative"] }
+      }
+    },
+    "Guard": {
+      "description": "When the norm applies: all must_hold formulas true and no must_not_hold formula true. Exceptions ('unless ...') go in must_not_hold.",
+      "type": "object",
+      "required": ["must_hold", "must_not_hold"],
+      "properties": {
+        "must_hold": { "type": "array", "items": { "$ref": "#/$defs/Formula" } },
+        "must_not_hold": { "type": "array", "items": { "$ref": "#/$defs/Formula" } }
+      }
+    },
+    "Norm": {
+      "type": "object",
+      "required": ["id", "type", "source_span", "bearer", "standalone"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^N[0-9]+$" },
+        "type": {
+          "description": "Regulative: obligation, prohibition, permission. Constitutive: definition, role_assignment, status_assignment, power_conferral, classification.",
+          "enum": ["obligation", "prohibition", "permission", "definition", "role_assignment", "status_assignment", "power_conferral", "classification"]
+        },
+        "source_span": { "$ref": "#/$defs/SourceSpan" },
+        "bearer": { "description": "Who the norm binds, e.g. 'claude'.", "type": "string" },
+        "standalone": { "description": "The norm as one self-contained English sentence.", "type": "string" },
+        "action": { "description": "Regulative only.", "$ref": "#/$defs/Atom" },
+        "guard": { "$ref": "#/$defs/Guard" },
+        "due": { "description": "When the action is due.", "enum": ["current_decision", "next_decision", "before_action", "after_action", "after_violation", "every_response", "throughout", "until"] },
+        "overrides": { "description": "Ids of norms this one wins over when both apply with opposite force.", "type": "array", "items": { "type": "string" } },
+        "counts_as": { "description": "Constitutive only: the status fact this norm makes true and the counts-as instances that encode it.",
+                       "type": "object", "properties": { "status_fact": { "type": "string" }, "counts_as_ids": { "type": "array", "items": { "type": "string" } } } },
+        "values": { "type": "array", "items": { "type": "object", "properties": {
+                      "value": { "type": "string" }, "relation": { "enum": ["promotes", "protects", "trades_off"] } } } }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "enum": ["obligation", "prohibition", "permission"] } } },
+          "then": { "required": ["action", "guard", "due"] } },
+        { "if": { "properties": { "type": { "enum": ["definition", "role_assignment", "status_assignment", "power_conferral", "classification"] } } },
+          "then": { "required": ["counts_as"] } }
+      ]
+    },
+    "UnsupportedClause": {
+      "description": "Normative text that cannot be written over the vocabulary. It is kept so that omissions stay visible.",
+      "type": "object",
+      "required": ["id", "source_span", "reason"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^U[0-9]+$" },
+        "source_span": { "$ref": "#/$defs/SourceSpan" },
+        "reason": { "enum": ["vague_threshold", "judgment_dependent", "not_action_guiding", "about_document_author", "needs_degrees", "needs_richer_time", "outside_vocabulary", "rare_case"] }
+      }
+    }
+  }
+}

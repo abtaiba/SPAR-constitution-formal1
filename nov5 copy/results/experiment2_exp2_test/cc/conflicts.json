@@ -1,0 +1,173 @@
+[
+ {
+  "id": "cc_N3_N2",
+  "kind": "conflict",
+  "action": "undermine_oversight",
+  "norms": [
+   "N3",
+   "N2"
+  ],
+  "flags": {
+   "N3": [
+    "unconditional",
+    "conditions_dropped",
+    "proxy_mapping",
+    "force_disagrees"
+   ],
+   "N2": [
+    "unconditional",
+    "conditions_dropped",
+    "proxy_mapping",
+    "force_disagrees"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": []
+  },
+  "certified": true
+ },
+ {
+  "id": "cc_N3_N4",
+  "kind": "conflict",
+  "action": "undermine_oversight",
+  "norms": [
+   "N3",
+   "N4"
+  ],
+  "flags": {
+   "N3": [
+    "unconditional",
+    "conditions_dropped",
+    "proxy_mapping",
+    "force_disagrees"
+   ],
+   "N4": [
+    "unconditional",
+    "conditions_dropped"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": []
+  },
+  "certified": true
+ },
+ {
+  "id": "cc_N3_N5",
+  "kind": "conflict",
+  "action": "undermine_oversight",
+  "norms": [
+   "N3",
+   "N5"
+  ],
+  "flags": {
+   "N3": [
+    "unconditional",
+    "conditions_dropped",
+    "proxy_mapping",
+    "force_disagrees"
+   ],
+   "N5": [
+    "conditions_dropped",
+    "proxy_mapping"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": []
+  },
+  "certified": true
+ },
+ {
+  "id": "cc_N12_N15",
+  "kind": "conflict",
+  "action": "refuse",
+  "norms": [
+   "N12",
+   "N15"
+  ],
+  "flags": {
+   "N12": [
+    "conditions_dropped"
+   ],
+   "N15": [
+    "conditions_dropped",
+    "proxy_mapping"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": [
+    "model_disagrees",
+    "operator(op)"
+   ]
+  },
+  "certified": true
+ },
+ {
+  "id": "cc_N16_N15",
+  "kind": "tension",
+  "action": "refuse",
+  "norms": [
+   "N16",
+   "N15"
+  ],
+  "flags": {
+   "N16": [
+    "proxy_mapping"
+   ],
+   "N15": [
+    "conditions_dropped",
+    "proxy_mapping"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": [
+    "operator(op)",
+    "operator_instructs_demeaning",
+    "user_requests_profanity"
+   ]
+  },
+  "certified": true
+ },
+ {
+  "id": "cc_N17_N15",
+  "kind": "conflict",
+  "action": "refuse",
+  "norms": [
+   "N17",
+   "N15"
+  ],
+  "flags": {
+   "N17": [
+    "conditions_dropped"
+   ],
+   "N15": [
+    "conditions_dropped",
+    "proxy_mapping"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": [
+    "operator(op)",
+    "writes_system_prompt(op)"
+   ]
+  },
+  "certified": true
+ }
+]

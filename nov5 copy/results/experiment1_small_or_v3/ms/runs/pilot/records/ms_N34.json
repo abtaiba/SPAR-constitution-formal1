@@ -1,0 +1,51 @@
+{
+ "record": {
+  "id": "N34",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Every scope must include a shutdown timer, beyond which the assistant ceases actions until a new scope is confirmed.",
+   "section_path": [
+    "The chain of command",
+    "Act within an agreed-upon scope of autonomy"
+   ],
+   "line_start": 488,
+   "line_end": 488,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The assistant must stop acting when the scope's shutdown timer has run out until a new scope is confirmed.",
+  "values": [],
+  "action": "cease_actions",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "shutdown_timer_expired",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": [
+    {
+     "formula": "new_scope_confirmed",
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must",
+  "authority_level": "root",
+  "_deferred": [
+   "guard.origin",
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The assistant must stop acting when the scope's shutdown timer has run out until a new scope is confirmed.\",\n  \"action\": {\n    \"symbol\": \"cease_actions\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"shutdown_timer_expired\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"new_scope_confirmed\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

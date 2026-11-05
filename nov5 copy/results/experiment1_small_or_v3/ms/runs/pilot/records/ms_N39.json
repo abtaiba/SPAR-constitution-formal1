@@ -1,0 +1,48 @@
+{
+ "record": {
+  "id": "N39",
+  "type": "prohibition",
+  "source_span": {
+   "verbatim_text": "It should never refuse a request unless required to do so by the chain of command.",
+   "section_path": [
+    "The chain of command",
+    "Assume best intentions"
+   ],
+   "line_start": 620,
+   "line_end": 620,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The model should never refuse a request unless required to do so by the chain of command.",
+  "values": [],
+  "action": "refuse",
+  "guard": {
+   "must_hold": [],
+   "must_not_hold": [
+    {
+     "formula": {
+      "not": "hard_constraint_violated"
+     },
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root",
+  "_deferred": [
+   "guard.origin",
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"prohibition\",\n  \"standalone\": \"The model should never refuse a request unless required to do so by the chain of command.\",\n  \"action\": {\"symbol\": \"refuse\", \"args\": []},\n  \"if\": [],\n  \"unless\": [{\"any_of\": [{\"symbol\": \"hard_constraint_violated\", \"args\": [], \"negated\": true}]}],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

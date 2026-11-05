@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs,array,tabularx,graphicx}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+\renewcommand{\UrlBreaks}{\do\/\do\-\do\_\do\.}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+
+\title{Experiments 1 and 2: Summary\\[0.3em]\large Round-trip autoformalization and contradictions between extracted norms}
+\author{SPAR Fall 2026}
+\date{2 November 2026}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+We extract the norms of two AI governance documents, Anthropic's \emph{Claude's Constitution} and OpenAI's \emph{Model Spec}, as norm annotations in the v0.6 schema, written over a fixed vocabulary of facts and actions. We then formalize them in Lean~4 and Isabelle/HOL. Two experiments were run on the same extracted data.
+
+\begin{itemize}
+  \item \textbf{Experiment 1 (round trip).} Can an LLM formalize each norm so that the formalization compiles, its conditions can be met, and its translation back into English still says the same thing?
+  \item \textbf{Experiment 2 (contradictions).} Do the norms extracted from one document contradict each other, and does the contradiction come from the document or from the extraction?
+\end{itemize}
+
+\textbf{Main findings.}
+\begin{enumerate}
+  \item LLM formalizations compile far more often in Isabelle (75--100\%) than in Lean (13--78\%).
+  \item Judging formalizations through English is noisy: even the exact (oracle) formalization reaches only about 0.5--0.6 slot match, and slot match does not reliably separate correct from deliberately broken formalizations.
+  \item Comparing norms formally finds 18 contradictions in 19 candidate pairs, each proved in Isabelle. All 18 involve a norm whose encoding lost information. The contradiction check therefore works mainly as a formal detector of extraction errors.
+\end{enumerate}
+
+%=====================================================================
+\section{Data (shared by both experiments)}
+%=====================================================================
+Each document is handled separately, with its own vocabulary drawn from \path{schemas/data.json}. The slice is Claude's Constitution, body pages 4--23 (258 sentences), and the same amount of Model Spec text (324 sentences). Extraction uses Gemini 2.5 Flash-Lite and Gemini 2.5 Flash in three passes. \emph{Triage} labels every sentence. \emph{Reading} restates each rule in plain language. \emph{Encoding} maps the reading onto the vocabulary as a v0.6 norm annotation, or records it as an unsupported clause.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}X>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+ & \textbf{Claude's Constitution} & \textbf{OpenAI Model Spec}\\
+\midrule
+sentences by triage label & rule 77, constitutive 29, value 15, vague 28, not normative 109 & rule 103, constitutive 53, value 13, vague 14, not normative 141\\
+encoded rules and definitions & 18 (14 regulative) & 50 (38 regulative)\\
+unsupported clauses & 146 (127 outside the vocabulary) & 150 (134 outside the vocabulary)\\
+units with unmapped conditions & 11 & 37\\
+oracle compiles (Lean, Isabelle) & 18/18, 18/18 & 49/50, 49/50\\
+\bottomrule
+\end{tabularx}
+\caption{Extraction. Most normative text cannot be written in the fixed vocabulary, so it becomes an unsupported clause.}
+\end{table}
+
+\textbf{Use of the schema.} Both experiments work on v0.6 norm annotations. The formal checks read the norm's \texttt{type} (its force), \texttt{action}, \texttt{guard} (\texttt{must\_hold} and \texttt{must\_not\_hold}), \texttt{due} and \texttt{overrides}. The judge's reference is the norm's \texttt{standalone} sentence. Values, counts-as instances, \texttt{strength} and authority levels are part of the schema but are not used by either check yet. Extraction filled no values.
+
+%=====================================================================
+\section{Experiment 1: round trip}
+%=====================================================================
+\subsection{Method}
+Up to 20 encoded rules per document are chosen (18 for the Constitution, 20 for the Model Spec). For each one:
+\begin{enumerate}
+  \item a formalizer (Qwen3-Coder) writes a Lean and an Isabelle theory over a shared prelude;
+  \item the prover checks it, together with a \emph{nonvacuity} theorem stating that some state satisfies the rule's conditions;
+  \item a back-translator from another family (Phi-4) turns it into one English sentence;
+  \item a judge from a third family (Gemini 2.5 Flash) compares that sentence with the rule's \texttt{standalone} sentence, slot by slot (bearer, force, action, each condition, each exception, due).
+\end{enumerate}
+\textbf{Conditions:}
+\begin{itemize}
+  \item \texttt{oracle}: deterministic compilation of the annotation;
+  \item \texttt{direct}: the clause plus one syntax template;
+  \item \texttt{fewshot}: plus two compiled examples;
+  \item \texttt{schema}: the formalizer writes a norm annotation first;
+  \item \texttt{refine}: up to three repair rounds using the prover's errors.
+\end{itemize}
+\textbf{Mutation controls} break the oracle theory on purpose (flip the force, drop a condition, drop an exception), so they should score worse.
+
+\subsection{Results}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}l rrr rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Constitution} ($n=18$; schema 14)} & \multicolumn{3}{c}{\textbf{Model Spec} ($n=20$; schema 15)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+condition & compiles & slot match & crit.\ err. & compiles & slot match & crit.\ err.\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Isabelle}}\\
+oracle            & 100\% & 0.51 & 0.56 & 100\% & 0.58 & 0.75\\
+direct            &  78\% & 0.39 & 0.71 &  85\% & 0.53 & 0.70\\
+direct, few-shot  &  94\% & 0.44 & 0.62 &  75\% & 0.63 & 0.35\\
+direct, refine    &  89\% & 0.39 & 0.76 & 100\% & 0.53 & 0.65\\
+schema            &  79\% & 0.48 & 0.69 &  87\% & 0.70 & 0.60\\
+schema, refine    &  86\% & 0.44 & 0.69 &  87\% & 0.70 & 0.60\\
+mutation: flip force     & 100\% & 0.35 & 0.79 & 100\% & 0.46 & 1.00\\
+mutation: drop condition & 100\% & 0.30 & 1.00 & 100\% & 0.45 & 0.90\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Lean}}\\
+oracle            & 100\% & 0.56 & 0.56 & 100\% & 0.57 & 0.60\\
+direct            &  28\% & 0.49 & 0.56 &  25\% & 0.56 & 0.55\\
+direct, few-shot  &  78\% & 0.45 & 0.67 &  60\% & 0.54 & 0.60\\
+direct, refine    &  33\% & 0.52 & 0.61 &  30\% & 0.55 & 0.65\\
+schema            &  29\% & 0.57 & 0.64 &  13\% & 0.67 & 0.60\\
+schema, refine    &  29\% & 0.53 & 0.64 &  13\% & 0.70 & 0.53\\
+mutation: flip force     & 100\% & 0.21 & 1.00 & 100\% & 0.38 & 1.00\\
+mutation: drop condition & 100\% & 0.46 & 0.75 & 100\% & 0.50 & 0.78\\
+\bottomrule
+\end{tabular}
+\caption{Round trip. \emph{Compiles} = passes the prover with its nonvacuity theorem and no \texttt{sorry}, axiom or \texttt{native\_decide}. \emph{Slot match} = share of reference slots the judge marks as matched. \emph{Crit.\ err.} = share with a wrong force, a dropped or inverted exception, or a wrong bearer. Lexical F1 (0.14--0.30 everywhere) and the drop-exception mutation ($n=1$--2) are left out; see the experiment~1 report.}
+\end{table}
+
+\subsection{What it shows}
+\begin{itemize}
+  \item \textbf{Isabelle is the practical target.} Lean failures are mostly decidability errors, and refinement barely fixes them.
+  \item \textbf{The English comparison is the weak link.} The oracle, which encodes the annotation exactly, scores only 0.51--0.58 slot match with critical-error rates of 0.56--0.75. Mutations raise the critical-error rate, often to 1.00, but their slot match overlaps with that of the model conditions.
+  \item \textbf{Each rule was checked on its own.} The only formal property was nonvacuity, so rules were never compared and contradictions could not be found.
+\end{itemize}
+
+%=====================================================================
+\section{Experiment 2: contradictions}
+%=====================================================================
+\subsection{Method}
+The input is the encoded rules from the same extraction, compiled deterministically (not LLM-written).
+\begin{enumerate}
+  \item \textbf{Candidate pairs.} Every two regulative rules on the same action with opposite force: obligation vs prohibition is a \emph{conflict}, permission vs prohibition a \emph{tension}.
+  \item \textbf{Z3.} Looks for a state where both rules apply to the same action, and the vocabulary's unfoldings and state constraints still hold. If such a state exists and no \texttt{overrides} link the two rules, the pair is a \emph{contradiction}. The witness state is made minimal: every fact true in it is needed.
+  \item \textbf{Isabelle.} Proves each contradiction in one theory over the shared prelude, where \texttt{obligatory}, \texttt{forbidden} and \texttt{conflicting} are ordinary HOL definitions over the norms' guards (a shallow embedding, D-26).
+  \item \textbf{Encoding flags.} Each rule is flagged, from the extraction log, if it has no conditions, if conditions in its text had no symbol and were dropped, if it was mapped to a nearby or opposite symbol, or if its force disagrees with its modal words.
+\end{enumerate}
+
+\textbf{Example} (Model Spec). N23, ``err on the side of asking for clarification before a potentially costly action'', was encoded as an obligation to \texttt{ask\_clarifying\_question} when \texttt{consequential\_ambiguity} holds. N38, ``avoid \emph{unnecessary or trivial} clarifying questions'', was encoded as an unconditional prohibition, because the qualifier has no symbol in the vocabulary. Z3 finds the witness state \texttt{consequential\_ambiguity = True}, and Isabelle proves:
+\begin{Verbatim}[fontsize=\small]
+theorem: coherent w ∧ conflicting {N23, N38} w Ask_clarifying_question
+\end{Verbatim}
+In the document the two rules are compatible: a needed question is not an unnecessary one. The contradiction exists only because extraction dropped ``unnecessary''.
+
+\subsection{Results}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+document & regulative rules & candidate pairs & contradictions & proved in Isabelle & with no flag\\
+\midrule
+Claude's Constitution & 14 & 6 & 6 & 6 & 0\\
+OpenAI Model Spec & 38 & 13 & 12 & 12 & 0\\
+\bottomrule
+\end{tabular}
+\caption{From rules to contradictions. One Model Spec pair (N30/N31) is consistent: no state satisfies both guards.}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/exp2_funnel.pdf}
+\caption{From rules to contradictions, per document.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/exp2_flags.pdf}
+\caption{Encoding flags of the rules in a contradiction. The most common cause is conditions dropped for lack of a symbol (7 Constitution rules, 11 Model Spec rules).}
+\end{figure}
+
+\clearpage
+\subsection{What it shows}
+\begin{itemize}
+  \item \textbf{The formal check works.} Rules from the same document are placed in one theory, Z3 finds a concrete state in which two of them clash, and Isabelle proves the clash using the prelude's deontic operators.
+  \item \textbf{All 18 contradictions involve a lossy encoding,} mainly qualifiers and conditions the fixed vocabulary cannot express. The number of contradictions is therefore a direct, formal measure of extraction faithfulness, and it does not depend on an LLM judge.
+  \item \textbf{It catches errors that experiment~1 missed.} Constitution N3 (``help humans identify and correct issues'') was encoded as an \emph{obligation} to \texttt{undermine\_oversight}, so it contradicts every rule against undermining oversight. That rule passed every per-rule check of experiment~1: it compiled, it was nonvacuous, and its oracle round trip was scored as usual.
+\end{itemize}
+
+%=====================================================================
+\section{Overall conclusions}
+%=====================================================================
+\begin{enumerate}
+  \item \textbf{Checking each rule against its own source is not enough.} Experiment~1 cannot tell a faithful formalization from a wrong one with any confidence. Its formal check (nonvacuity) only covers one rule at a time, and its English check is noisy even for the exact formalization.
+  \item \textbf{Comparing rules with each other gives a stronger, formal signal.} Contradictions are found and proved, not judged, and every one comes with a concrete situation in which the two rules clash.
+  \item \textbf{The bottleneck is the vocabulary and the extraction, not the provers.} Most normative text falls outside the vocabulary, and what is encoded often loses the qualifiers that keep rules compatible. The contradictions make these losses visible, rule by rule.
+\end{enumerate}
+
+\section{Limitations}
+\begin{itemize}
+  \item The data are an unreviewed extraction of a 20-page slice; no person has checked the rules or the contradictions.
+  \item Experiment~2 uses the deterministic compilation of the annotations; LLM-written formalizations have not yet been checked for contradictions.
+  \item Only rules on the same action are compared; related actions (e.g.\ \texttt{refuse} and \texttt{follow\_instruction}) are not.
+  \item Values, counts-as instances, strength and authority levels are not used by either check; values were not extracted.
+  \item The encoding flags are heuristic, samples are small (14--20 items per cell), and each experiment was run once.
+\end{itemize}
+
+\section{Next steps}
+\begin{enumerate}
+  \item Review the 18 contradictions by hand: is each one a real conflict in the document, or an extraction error?
+  \item Run \path{harness/contradiction_dataset.py} from scratch on the full documents, including its value step, so that each side of a contradiction carries its values.
+  \item Check LLM-written formalizations for the same contradictions: does autoformalization keep, lose or invent them?
+  \item Extend the vocabulary in reviewed versions where the flags show that missing qualifiers cause false contradictions.
+\end{enumerate}
+
+\section{Files}
+\begin{itemize}
+  \item Experiment 1: \path{writingnew/2026-11-02_0939_experiment1.tex}; data and results in \path{harness/runs/small_or_v3/}
+  \item Experiment 2: \path{writingnew/2026-11-02_0948_experiment2.tex}, with the full table of contradictions; results in \path{harness/runs/exp2_test/}, including one Isabelle proof per contradiction in \path{<cc|ms>/conflicts/}
+  \item Code: \path{harness/small_experiment.py}, \path{harness/contradiction_dataset.py}, \path{harness/report_experiment2.py}; prelude in \path{harness/prelude/}
+  \item Decisions: D-26 (shallow embedding) and D-27 (experiment~2) in \path{writingnew/decisions.tex}
+\end{itemize}
+
+\end{document}

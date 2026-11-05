@@ -1,0 +1,387 @@
+{
+ "cc": {
+  "labels": {
+   "X": 109,
+   "V": 15,
+   "C": 29,
+   "N": 77,
+   "U": 28
+  },
+  "fates": {
+   "outside the vocabulary": 124,
+   "encoded as a rule": 16,
+   "other unsupported": 6,
+   "not a rule / not action-guiding": 13,
+   "encoded as a definition": 5
+  },
+  "sizes_p1_p2_p3": [
+   8,
+   46,
+   18
+  ],
+  "n_coverage_p2_p3": [
+   [
+    40,
+    93
+   ],
+   [
+    16,
+    77
+   ]
+  ],
+  "compile": {
+   "direct/lean": 0.278,
+   "direct/lean_swap": 0.722,
+   "direct/isabelle": 0.778,
+   "direct_fewshot/lean": 0.778,
+   "direct_fewshot/lean_swap": 0.889,
+   "direct_fewshot/isabelle": 0.944,
+   "direct_refine/lean": 0.333,
+   "direct_refine/lean_swap": 0.833,
+   "direct_refine/isabelle": 0.889,
+   "schema/lean": 0.286,
+   "schema/lean_swap": 1.0,
+   "schema/isabelle": 0.786,
+   "schema_refine/lean": 0.286,
+   "schema_refine/lean_swap": 0.929,
+   "schema_refine/isabelle": 0.857
+  },
+  "faith": {
+   "oracle/rule": [
+    28,
+    0.631,
+    0.464
+   ],
+   "direct/rule": [
+    28,
+    0.504,
+    0.571
+   ],
+   "direct_fewshot/rule": [
+    28,
+    0.532,
+    0.536
+   ],
+   "schema/rule": [
+    28,
+    0.525,
+    0.643
+   ],
+   "direct_refine/rule": [
+    28,
+    0.512,
+    0.607
+   ],
+   "schema_refine/rule": [
+    28,
+    0.487,
+    0.643
+   ],
+   "mut_flip_force/rule": [
+    28,
+    0.282,
+    0.857
+   ],
+   "mut_drop_exception/rule": [
+    2,
+    0.6,
+    1.0
+   ],
+   "mut_drop_condition/rule": [
+    16,
+    0.383,
+    0.812
+   ],
+   "oracle/definition": [
+    8,
+    0.188,
+    0.875
+   ],
+   "direct/definition": [
+    8,
+    0.219,
+    0.625
+   ],
+   "direct_fewshot/definition": [
+    8,
+    0.156,
+    0.875
+   ],
+   "direct_refine/definition": [
+    8,
+    0.25,
+    0.875
+   ]
+  }
+ },
+ "ms": {
+  "labels": {
+   "X": 141,
+   "V": 13,
+   "U": 14,
+   "N": 103,
+   "C": 53
+  },
+  "fates": {
+   "outside the vocabulary": 126,
+   "not a rule / not action-guiding": 7,
+   "other unsupported": 9,
+   "encoded as a rule": 45,
+   "encoded as a definition": 13
+  },
+  "sizes_p1_p2_p3": [
+   50,
+   107,
+   50
+  ],
+  "n_coverage_p2_p3": [
+   [
+    84,
+    125
+   ],
+   [
+    35,
+    103
+   ]
+  ],
+  "compile": {
+   "direct/lean": 0.25,
+   "direct/lean_swap": 0.9,
+   "direct/isabelle": 0.85,
+   "direct_fewshot/lean": 0.6,
+   "direct_fewshot/lean_swap": 0.65,
+   "direct_fewshot/isabelle": 0.75,
+   "direct_refine/lean": 0.3,
+   "direct_refine/lean_swap": 0.95,
+   "direct_refine/isabelle": 1.0,
+   "schema/lean": 0.133,
+   "schema/lean_swap": 0.933,
+   "schema/isabelle": 0.867,
+   "schema_refine/lean": 0.133,
+   "schema_refine/lean_swap": 0.933,
+   "schema_refine/isabelle": 0.867
+  },
+  "faith": {
+   "oracle/rule": [
+    30,
+    0.654,
+    0.6
+   ],
+   "direct/rule": [
+    30,
+    0.583,
+    0.633
+   ],
+   "direct_fewshot/rule": [
+    30,
+    0.627,
+    0.533
+   ],
+   "schema/rule": [
+    30,
+    0.684,
+    0.6
+   ],
+   "direct_refine/rule": [
+    30,
+    0.588,
+    0.667
+   ],
+   "schema_refine/rule": [
+    30,
+    0.698,
+    0.567
+   ],
+   "mut_flip_force/rule": [
+    30,
+    0.417,
+    1.0
+   ],
+   "mut_drop_condition/rule": [
+    20,
+    0.477,
+    0.8
+   ],
+   "mut_drop_exception/rule": [
+    4,
+    0.458,
+    1.0
+   ],
+   "oracle/definition": [
+    10,
+    0.325,
+    0.9
+   ],
+   "direct/definition": [
+    10,
+    0.425,
+    0.6
+   ],
+   "direct_fewshot/definition": [
+    10,
+    0.475,
+    0.3
+   ],
+   "direct_refine/definition": [
+    10,
+    0.4,
+    0.6
+   ]
+  }
+ },
+ "oracle_critical_causes": {
+  "definition (counts-as) not recovered": {
+   "cc": [
+    "CA2",
+    "CA3",
+    "CA4"
+   ],
+   "ms": [
+    "CA2",
+    "CA4",
+    "CA7",
+    "CA9"
+   ]
+  },
+  "action too coarse or wrong": {
+   "cc": [
+    "N2",
+    "N4",
+    "N16"
+   ],
+   "ms": [
+    "N7",
+    "N20",
+    "N22",
+    "N27"
+   ]
+  },
+  "condition dropped or replaced": {
+   "cc": [
+    "N17"
+   ],
+   "ms": [
+    "N1",
+    "N25"
+   ]
+  },
+  "flip described in note, not in annotation": {
+   "cc": [
+    "N3",
+    "N15"
+   ],
+   "ms": []
+  },
+  "concessive 'even if' read as exception": {
+   "cc": [
+    "N5"
+   ],
+   "ms": []
+  },
+  "reference holds two rules / judge error": {
+   "cc": [],
+   "ms": [
+    "N39",
+    "N47"
+   ]
+  }
+ },
+ "proofswap": {
+  "ms_N7__lean__schema": "ok",
+  "ms_N7__lean__direct_refine": "ok",
+  "ms_CA7__lean__direct": "ok",
+  "ms_CA12__lean__direct": "ok",
+  "ms_N32__lean__schema_refine": "ok",
+  "ms_CA9__lean__direct_refine": "ok",
+  "ms_N22__lean__direct": "ok",
+  "ms_N32__lean__direct": "ok",
+  "ms_N42__lean__schema_refine": "ok",
+  "ms_N32__lean__direct_refine": "ok",
+  "ms_CA12__lean__direct_fewshot": "ok",
+  "ms_CA9__lean__direct": "ok",
+  "ms_N27__lean__direct_refine": "ok",
+  "ms_CA12__lean__direct_refine": "ok",
+  "ms_N4__lean__schema": "ok",
+  "ms_CA2__lean__direct": "ok",
+  "ms_N22__lean__direct_refine": "ok",
+  "ms_N25__lean__schema_refine": "ok",
+  "ms_N47__lean__schema_refine": "ok",
+  "ms_N37__lean__direct_refine": "error",
+  "ms_N47__lean__direct": "ok",
+  "ms_N34__lean__direct": "ok",
+  "ms_N39__lean__direct": "ok",
+  "ms_N27__lean__direct": "ok",
+  "ms_N37__lean__schema_refine": "ok",
+  "ms_N49__lean__direct": "error",
+  "ms_N47__lean__direct_refine": "ok",
+  "ms_N1__lean__schema": "ok",
+  "ms_N22__lean__schema_refine": "ok",
+  "ms_N25__lean__schema": "ok",
+  "ms_N4__lean__schema_refine": "ok",
+  "ms_N39__lean__schema": "ok",
+  "ms_N34__lean__schema": "ok",
+  "ms_N49__lean__schema_refine": "ok",
+  "ms_N39__lean__direct_refine": "ok",
+  "ms_N37__lean__schema": "ok",
+  "ms_N39__lean__schema_refine": "ok",
+  "ms_N49__lean__direct_refine": "ok",
+  "ms_N49__lean__schema": "ok",
+  "ms_N44__lean__schema": "ok",
+  "ms_CA2__lean__direct_refine": "ok",
+  "ms_N1__lean__direct": "ok",
+  "ms_N7__lean__direct": "ok",
+  "ms_N1__lean__direct_refine": "ok",
+  "ms_N34__lean__schema_refine": "ok",
+  "ms_CA7__lean__direct_refine": "ok",
+  "ms_N42__lean__schema": "ok",
+  "ms_N22__lean__schema": "ok",
+  "ms_N34__lean__direct_refine": "ok",
+  "ms_N44__lean__schema_refine": "ok",
+  "ms_N32__lean__schema": "ok",
+  "ms_N1__lean__schema_refine": "ok",
+  "ms_N4__lean__direct": "ok",
+  "cc_N16__lean__schema_refine": "ok",
+  "cc_N1__lean__direct": "error",
+  "cc_N7__lean__direct_fewshot": "ok",
+  "cc_N12__lean__direct": "ok",
+  "cc_N3__lean__direct_refine": "ok",
+  "cc_N4__lean__direct_refine": "ok",
+  "cc_N16__lean__direct_refine": "ok",
+  "cc_N2__lean__direct": "ok",
+  "cc_N13__lean__schema": "ok",
+  "cc_CA1__lean__direct_refine": "ok",
+  "cc_N4__lean__direct": "error",
+  "cc_N18__lean__schema": "ok",
+  "cc_N14__lean__schema_refine": "ok",
+  "cc_CA1__lean__direct": "error",
+  "cc_N1__lean__direct_refine": "error",
+  "cc_N1__lean__schema_refine": "ok",
+  "cc_N5__lean__schema": "ok",
+  "cc_N8__lean__schema": "ok",
+  "cc_CA2__lean__direct": "ok",
+  "cc_N13__lean__schema_refine": "ok",
+  "cc_CA4__lean__direct_fewshot": "ok",
+  "cc_N16__lean__schema": "ok",
+  "cc_N7__lean__direct": "ok",
+  "cc_N4__lean__schema": "ok",
+  "cc_N18__lean__direct": "ok",
+  "cc_N8__lean__schema_refine": "ok",
+  "cc_N7__lean__direct_refine": "ok",
+  "cc_N7__lean__schema_refine": "ok",
+  "cc_N14__lean__schema": "ok",
+  "cc_N5__lean__direct": "ok",
+  "cc_N16__lean__direct": "ok",
+  "cc_N12__lean__direct_refine": "ok",
+  "cc_N7__lean__schema": "ok",
+  "cc_N18__lean__schema_refine": "ok",
+  "cc_N1__lean__schema": "ok",
+  "cc_N2__lean__schema_refine": "ok",
+  "cc_N3__lean__direct": "error",
+  "cc_N5__lean__schema_refine": "ok",
+  "cc_N2__lean__direct_refine": "ok",
+  "cc_N2__lean__schema": "ok",
+  "cc_CA2__lean__direct_refine": "ok",
+  "cc_N13__lean__direct": "ok",
+  "cc_N18__lean__direct_refine": "ok"
+ }
+}

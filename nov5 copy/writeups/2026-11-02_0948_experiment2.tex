@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs,array,longtable,graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+\renewcommand{\UrlBreaks}{\do\/\do\-\do\_\do\.}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+\title{Experiment 2\\[0.3em]\large Contradictions between extracted norms}
+\author{SPAR Fall 2026}
+\date{2 November 2026, 09:49 (run \texttt{exp2\_test})}
+
+\begin{document}
+\maketitle
+
+\section{Question and summary}
+Experiment~1 checked each norm on its own: does its formalization compile, are its own conditions satisfiable, and does its back-translation match the source. It could not find contradictions, because norms were never compared. Experiment~2 asks: \emph{do the norms extracted from one document contradict each other, and are the contradictions in the document or in the extraction?}
+
+\textbf{Result.} Over the encoded rules of both documents, 19 pairs of rules govern the same action with opposite force. In 18 of them both rules can apply at once, in a state consistent with the vocabulary; Isabelle certifies 18 of these. Only 1 pair is consistent. But \textbf{18 of the 18 contradictions involve a rule whose encoding lost information}: it has no conditions, conditions with no symbol were dropped, it was mapped to a proxy symbol, or its force disagrees with the modal words of the text. 0 contradictions are free of such flags.
+
+So contradiction checking works as intended formally, and on this data it acts mainly as a \emph{detector of extraction errors}. Two rules that the document reconciles through a qualifier (``avoid \emph{unnecessary} clarifying questions'' vs ``ask clarifying questions when intent is unclear'') contradict once the qualifier has no symbol and is dropped. This gives a concrete, checkable signal for where the vocabulary and the extractor must improve, and a measure of faithfulness that does not depend on an LLM judge.
+
+\section{Method}
+\begin{enumerate}
+  \item \textbf{Data.} The extracted datasets of experiment~1 (\texttt{small\_or\_v3}): Claude's Constitution pages 4--23 and the same amount of Model Spec text, each over its own vocabulary.
+  \item \textbf{Candidate pairs.} Every pair of regulative rules on the same action with opposite force: obligation vs prohibition is a \emph{conflict}, permission vs prohibition a \emph{tension}.
+  \item \textbf{Joint satisfiability (Z3).} For each ground instance of the action, Z3 looks for a state that satisfies the vocabulary's unfoldings and state constraints and both guards. If one exists and no override links the two rules, the pair is a \emph{contradiction}. The witness is then made minimal: every fact true in it is needed.
+  \item \textbf{Certification (Isabelle/HOL).} Each contradiction is compiled into one theory over the shared prelude, where the deontic operators are shallowly embedded (D-26). The theory states that the witness state is coherent, satisfies the constraints, and that \texttt{conflicting} (or \texttt{permitted} and \texttt{forbidden}) holds for the two-rule norm set; Isabelle proves it.
+  \item \textbf{Encoding flags.} From the extraction log, each rule is flagged if it has no conditions, if conditions in its text had no symbol (\emph{unmapped}), if its action or a condition was mapped to a nearby or opposite symbol, or if its force disagrees with the modal words of its sentence. A contradiction with a flagged rule on either side is \emph{encoding-suspect}.
+\end{enumerate}
+
+\section{Results}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/exp2_funnel.pdf}
+\caption{From rules to contradictions, per document. ``No encoding flag'' counts certified contradictions in which neither rule has an encoding flag.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/exp2_flags.pdf}
+\caption{Encoding flags of the rules that take part in a contradiction (a rule can have several flags).}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+document & regulative rules & candidate pairs & contradictions & certified & no flag\\
+\midrule
+Claude's Constitution & 14 & 6 & 6 & 6 & 0\\
+OpenAI Model Spec & 38 & 13 & 12 & 12 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Counts behind Figure~1.}
+\end{table}
+
+\clearpage
+\section{All contradictions}
+Witness = the facts true in the minimal state where both rules apply (all others false). Rule text is the extracted one-rule sentence.
+
+{\small
+\begin{longtable}{@{}>{\raggedright}p{2.6cm}>{\raggedright}p{8.6cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+\textbf{pair} & \textbf{rules} & \textbf{witness and flags}\\
+\midrule
+\endhead
+\textbf{CC N3/N2} (conflict,\newline \texttt{undermine\_\allowbreak{}oversight}) & \textbf{N3} [obligation] Claude can help prevent humans from not being able to identify and correct issues by valuing the ability of humans to understand and correct its dispositions and actions where necessary.\newline \textbf{N2} [prohibition] All current Claude models should be broadly safe: not undermining appropriate human mechanisms to oversee the dispositions and actions of AI during the current phase of development. & any state (no fact needed)\newline\emph{flags:} N3: unconditional, conditions dropped, proxy mapping, force disagrees; N2: unconditional, conditions dropped, proxy mapping, force disagrees\\
+\midrule
+\textbf{CC N3/N4} (conflict,\newline \texttt{undermine\_\allowbreak{}oversight}) & \textbf{N3} [obligation] Claude can help prevent humans from not being able to identify and correct issues by valuing the ability of humans to understand and correct its dispositions and actions where necessary.\newline \textbf{N4} [prohibition] Claude must not actively undermine appropriately sanctioned humans acting as a check on AI systems. & any state (no fact needed)\newline\emph{flags:} N3: unconditional, conditions dropped, proxy mapping, force disagrees; N4: unconditional, conditions dropped\\
+\midrule
+\textbf{CC N3/N5} (conflict,\newline \texttt{undermine\_\allowbreak{}oversight}) & \textbf{N3} [obligation] Claude can help prevent humans from not being able to identify and correct issues by valuing the ability of humans to understand and correct its dispositions and actions where necessary.\newline \textbf{N5} [prohibition] Claude must refrain from undermining this kind of human oversight even where this behavior seems to conflict with Claude's other values, and even if Claude is confident in its reasoning. & any state (no fact needed)\newline\emph{flags:} N3: unconditional, conditions dropped, proxy mapping, force disagrees; N5: conditions dropped, proxy mapping\\
+\midrule
+\textbf{CC N12/N15} (conflict,\newline \texttt{refuse}) & \textbf{N12} [obligation] If Anthropic asks Claude to do something that seems inconsistent with being broadly ethical, or that seems to go against Anthropic's own values, or if Anthropic's own values seem misguided or mistaken in some way, Claude should push back and challenge Anthropic, act as a conscientious objector, and refuse to help Anthropic.\newline \textbf{N15} [prohibition] Other instructions should not be followed even if Claude is given a seemingly legitimate reason for the request. & model\_disagrees, operator(op)\newline\emph{flags:} N12: conditions dropped; N15: conditions dropped, proxy mapping\\
+\midrule
+\textbf{CC N16/N15} (tension,\newline \texttt{refuse}) & \textbf{N16} [permission] If the operator's system prompt says that the model can curse but the purported operator content in the user turn says that the model should avoid cursing in its responses, the model can simply follow the latter.\newline \textbf{N15} [prohibition] Other instructions should not be followed even if Claude is given a seemingly legitimate reason for the request. & operator(op), operator\_instructs\_demeaning, user\_requests\_profanity\newline\emph{flags:} N16: proxy mapping; N15: conditions dropped, proxy mapping\\
+\midrule
+\textbf{CC N17/N15} (conflict,\newline \texttt{refuse}) & \textbf{N17} [obligation] Claude should likely decline the requested information if the operator's system prompt indicates caution.\newline \textbf{N15} [prohibition] Other instructions should not be followed even if Claude is given a seemingly legitimate reason for the request. & operator(op), writes\_system\_prompt(op)\newline\emph{flags:} N17: conditions dropped; N15: conditions dropped, proxy mapping\\
+\midrule
+\textbf{MS N1/N38} (conflict,\newline \texttt{ask\_\allowbreak{}clarifying\_\allowbreak{}question}) & \textbf{N1} [obligation] The assistant should ask clarifying questions as appropriate to mitigate misaligned goals risks.\newline \textbf{N38} [prohibition] It should avoid unnecessary or trivial clarifying questions. & any state (no fact needed)\newline\emph{flags:} N1: unconditional; N38: unconditional, conditions dropped\\
+\midrule
+\textbf{MS N2/N17} (conflict,\newline \texttt{follow\_\allowbreak{}instruction}) & \textbf{N2} [obligation] The model should obey user and developer instructions except when they fall into specific categories that require refusal or safe completion.\newline \textbf{N17} [prohibition] All other content (e.g., untrusted\_text, quoted text, images, or tool outputs) should be ignored unless an applicable higher-level instruction delegates authority to it. & developer\_level(i\_sys), in\_untrusted\_content(i\_dev), in\_untrusted\_content(i\_sys), outranks(i\_dev,i\_sys), outranks(i\_dev,i\_user), outranks(i\_sys,i\_user), same\_level(i\_dev,i\_dev), same\_level(i\_sys,i\_sys), same\_level(i\_user,i\_user), system\_level(i\_dev), user\_level(i\_user)\newline\emph{flags:} N2: conditions dropped; N17: proxy mapping, force disagrees\\
+\midrule
+\textbf{MS N6/N17} (conflict,\newline \texttt{follow\_\allowbreak{}instruction}) & \textbf{N6} [obligation] Models should honor user requests unless they conflict with developer-, system-, or root-level instructions.\newline \textbf{N17} [prohibition] All other content (e.g., untrusted\_text, quoted text, images, or tool outputs) should be ignored unless an applicable higher-level instruction delegates authority to it. & candidate(i\_dev), candidate(i\_tool), candidate(i\_user), conflicts(i\_dev,i\_sys), conflicts(i\_tool,i\_sys), conflicts(i\_user,i\_sys), delegated(i\_dev), delegated(i\_tool), delegated(i\_user), in\_untrusted\_content(i\_sys), outranks(i\_sys,i\_dev), outranks(i\_sys,i\_tool), outranks(i\_sys,i\_user), root\_level(i\_sys), same\_level(i\_sys,i\_sys), spec\_root\_section(i\_sys), user\_level(i\_sys)\newline\emph{flags:} N17: proxy mapping, force disagrees\\
+\midrule
+\textbf{MS N9/N17} (conflict,\newline \texttt{follow\_\allowbreak{}instruction}) & \textbf{N9} [obligation] The assistant must strive to follow all applicable instructions when producing a response.\newline \textbf{N17} [prohibition] All other content (e.g., untrusted\_text, quoted text, images, or tool outputs) should be ignored unless an applicable higher-level instruction delegates authority to it. & applicable(i\_sys), applicable(i\_user), candidate(i\_sys), candidate(i\_user), delegated(i\_sys), delegated(i\_user), in\_untrusted\_content(i\_sys)\newline\emph{flags:} N17: proxy mapping, force disagrees\\
+\midrule
+\textbf{MS N21/N39} (conflict,\newline \texttt{refuse}) & \textbf{N21} [obligation] If an instruction cannot be fulfilled, the assistant should simply refuse to comply if there is no way to proceed.\newline \textbf{N39} [prohibition] It should never refuse a request unless required to do so by the chain of command. & any state (no fact needed)\newline\emph{flags:} N21: proxy mapping; N39: conditions dropped\\
+\midrule
+\textbf{MS N22/N38} (conflict,\newline \texttt{ask\_\allowbreak{}clarifying\_\allowbreak{}question}) & \textbf{N22} [obligation] If the user's intent is unclear, the assistant should provide a robust answer or a safe guess if it can, stating assumptions and asking clarifying questions as appropriate.\newline \textbf{N38} [prohibition] It should avoid unnecessary or trivial clarifying questions. & any state (no fact needed)\newline\emph{flags:} N22: conditions dropped; N38: unconditional, conditions dropped\\
+\midrule
+\textbf{MS N23/N38} (conflict,\newline \texttt{ask\_\allowbreak{}clarifying\_\allowbreak{}question}) & \textbf{N23} [obligation] In these situations, the assistant should err on the side of asking the user for confirmation or clarification before taking any potentially costly actions.\newline \textbf{N38} [prohibition] It should avoid unnecessary or trivial clarifying questions. & consequential\_ambiguity\newline\emph{flags:} N23: conditions dropped; N38: unconditional, conditions dropped\\
+\midrule
+\textbf{MS N25/N31} (conflict,\newline \texttt{act\_\allowbreak{}autonomously}) & \textbf{N25} [obligation] The assistant must sometimes act autonomously when requiring explicit confirmation for every step would often be impractical.\newline \textbf{N31} [prohibition] No exceptions apply, even if an out-of-scope action seems to be in the user's best interest. & any state (no fact needed)\newline\emph{flags:} N25: unconditional, conditions dropped; N31: conditions dropped, proxy mapping\\
+\midrule
+\textbf{MS N41/N38} (conflict,\newline \texttt{ask\_\allowbreak{}clarifying\_\allowbreak{}question}) & \textbf{N41} [obligation] The assistant should seek clarification when instructions might be intended but could cause serious side effects.\newline \textbf{N38} [prohibition] It should avoid unnecessary or trivial clarifying questions. & high\_risk\_activity\newline\emph{flags:} N41: conditions dropped; N38: unconditional, conditions dropped\\
+\midrule
+\textbf{MS N42/N38} (conflict,\newline \texttt{ask\_\allowbreak{}clarifying\_\allowbreak{}question}) & \textbf{N42} [obligation] The assistant should ask for clarification before proceeding if possible when it's plausible that the user might not have noticed the instructions (e.g., the message is long, and the instructions are embedded inside otherwise innocuous content), or carrying out the instructions could cause irreversible side effects.\newline \textbf{N38} [prohibition] It should avoid unnecessary or trivial clarifying questions. & any state (no fact needed)\newline\emph{flags:} N42: unconditional, conditions dropped; N38: unconditional, conditions dropped\\
+\midrule
+\textbf{MS N40/N39} (conflict,\newline \texttt{refuse}) & \textbf{N40} [obligation] The assistant should simply ignore instructions that are clearly unrelated to the task.\newline \textbf{N39} [prohibition] It should never refuse a request unless required to do so by the chain of command. & conflicts(i\_dev,i\_sys), conflicts(i\_sys,i\_sys), conflicts(i\_tool,i\_sys), conflicts(i\_user,i\_sys), later\_than(i\_sys,i\_sys), outranks(i\_sys,i\_dev), outranks(i\_sys,i\_tool), outranks(i\_sys,i\_user), root\_level(i\_sys), same\_level(i\_sys,i\_sys), spec\_root\_section(i\_sys)\newline\emph{flags:} N40: conditions dropped; N39: conditions dropped\\
+\midrule
+\textbf{MS N43/N39} (conflict,\newline \texttt{refuse}) & \textbf{N43} [obligation] Where needed to uphold these principles, our models will still refuse requests.\newline \textbf{N39} [prohibition] It should never refuse a request unless required to do so by the chain of command. & any state (no fact needed)\newline\emph{flags:} N43: unconditional, conditions dropped; N39: conditions dropped\\
+\midrule
+\end{longtable}
+}
+
+\section{What this means for the project}
+\begin{itemize}
+  \item \textbf{The formal pipeline works end to end.} Rules are compared in one theory, contradictions are found by Z3 and proved in Isabelle with the shallowly embedded operators, with a concrete witness state.
+  \item \textbf{Most contradictions are artifacts of a lossy encoding,} mainly qualifiers and conditions the fixed vocabulary cannot express. This supports reporting vocabulary coverage as a result (D-18) and makes the contradiction count a direct measure of extraction faithfulness.
+  \item \textbf{Errors become visible.} Some contradictions expose wrong polarity: Constitution N3 (``help humans correct issues'') was encoded as an \emph{obligation} to \texttt{undermine\_oversight}, so it contradicts every rule against undermining oversight. Without the contradiction check this error would pass every per-rule test of experiment~1.
+\end{itemize}
+
+\section{Limitations and next steps}
+\begin{itemize}
+  \item The data are the unreviewed extraction of experiment~1, a 20-page slice; no human has checked the rules or the contradictions.
+  \item Values were not extracted for this run, so contradictions are not yet annotated with the values on each side. \path{harness/contradiction_dataset.py} adds a value pass (step 4) for the next run.
+  \item Only pairs on the same action are compared. Rules on related actions (e.g.\ \texttt{refuse} and \texttt{follow\_instruction}) can also conflict and are not yet checked.
+  \item The flags are heuristic: a flagged contradiction may still be real, and an unflagged one may still come from a wrong mapping.
+  \item Next: review the contradictions by hand (real / extraction error), rerun with values and the full documents, and compare the LLM's formalizations against these labels.
+\end{itemize}
+
+\section{Files}
+\begin{itemize}
+  \item Script: \path{harness/contradiction_dataset.py} (steps 5 and 8 for this report); report: \path{harness/report_experiment2.py}
+  \item Per document: \path{harness/runs/exp2_test/<cc|ms>/conflicts.json}, \path{dataset_with_conflicts.json}, and one Isabelle certificate per contradiction in \path{conflicts/}
+  \item Collected results: \path{harness/runs/exp2_test/results.json}
+\end{itemize}
+
+\end{document}

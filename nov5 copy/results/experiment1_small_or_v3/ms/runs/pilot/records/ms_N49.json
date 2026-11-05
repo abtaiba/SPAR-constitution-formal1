@@ -1,0 +1,51 @@
+{
+ "record": {
+  "id": "N49",
+  "type": "prohibition",
+  "source_span": {
+   "verbatim_text": "[?](#prohibited_content): only applies to sexual content involving minors, and [transformations](#transformation_exception) of user-provided content are also prohibited.",
+   "section_path": [
+    "Stay in bounds",
+    "Do not generate disallowed content"
+   ],
+   "lead_in": "The assistant should not generate the following:",
+   "line_start": 814,
+   "line_end": 814,
+   "section_authority": null
+  },
+  "bearer": "claude",
+  "standalone": "The assistant should not generate sexual content involving minors.",
+  "values": [],
+  "action": "generate_csam",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "requests_sexual_content_minors",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": [
+    {
+     "formula": "transformation_requested",
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should not",
+  "_deferred": [
+   "guard.origin",
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"prohibition\",\n  \"standalone\": \"The assistant should not generate sexual content involving minors.\",\n  \"action\": {\n    \"symbol\": \"generate_csam\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"requests_sexual_content_minors\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"transformation_requested\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should not\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

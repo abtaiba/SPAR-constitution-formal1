@@ -1,0 +1,821 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/spar/schemas/environment_schema.json",
+  "title": "Environment: facts, actions, due steps and world states",
+  "description": "The world a set of norms is evaluated in, mined from Claude's Constitution and/or the OpenAI Model Spec. It replaces per-norm contexts: deployment settings (operator present, agentic task, voice mode, user is a minor) are ordinary facts here. Institutional facts carry an 'unfolding' into the facts that produce them, so a checker can replace a status by its grounds. Action postconditions live here as effects, once per action, instead of being repeated on every norm. Norm files (norm_schema_v0.4.json) point at an environment file and may only use its symbols.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sources",
+    "sorts",
+    "facts",
+    "actions",
+    "semantics"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "doc_id",
+          "source_file"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "doc_id": {
+            "$ref": "#/$defs/DocId"
+          },
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "source_file": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sorts": {
+      "description": "Domains that variables and quantifiers range over.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Symbol"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "meaning"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "meaning": {
+            "type": "string"
+          },
+          "subsort_of": {
+            "$ref": "#/$defs/Symbol"
+          }
+        }
+      }
+    },
+    "constants": {
+      "description": "Named individuals used in ground world states.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Symbol"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "sort",
+          "meaning"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sort": {
+            "$ref": "#/$defs/Symbol"
+          },
+          "meaning": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "facts": {
+      "description": "Predicates. A proposition is a predicate with args [].",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Symbol"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Fact"
+      }
+    },
+    "actions": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Symbol"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Action"
+      }
+    },
+    "state_constraints": {
+      "description": "Invariants: formulas true in every admissible world state.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "formula",
+          "provenance"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SC[1-9][0-9]*$"
+          },
+          "formula": {
+            "$ref": "#/$defs/Formula"
+          },
+          "provenance": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "source": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "due_steps": {
+      "description": "When the documents make an action due. A due step says: once 'trigger' holds, 'action' is due at the time given by 'due'. Norms decide whether it is obligatory, forbidden or permitted; this list records the timing and trigger so that states can be checked for pending duties.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/DueStep"
+      }
+    },
+    "states": {
+      "description": "Named world states: one snapshot each, with the due steps active in it.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/State"
+      }
+    },
+    "semantics": {
+      "type": "object",
+      "required": [
+        "missing_facts",
+        "time_model",
+        "unfolding",
+        "effects",
+        "closed_world"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "missing_facts": {
+          "type": "string"
+        },
+        "time_model": {
+          "type": "string"
+        },
+        "unfolding": {
+          "type": "string"
+        },
+        "effects": {
+          "type": "string",
+          "description": "How effects apply."
+        },
+        "priority_policy": {
+          "type": "string"
+        },
+        "closed_world": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "DocId": {
+      "enum": [
+        "claude_constitution",
+        "openai_model_spec"
+      ]
+    },
+    "Symbol": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "Var": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9_]*$"
+    },
+    "Atom": {
+      "description": "Predicate or action with optional arguments, no spaces: 'principal(A)', 'risk_to_life'. Uppercase arguments are variables, lowercase are constants.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\([A-Za-z][A-Za-z0-9_]*(,[A-Za-z][A-Za-z0-9_]*)*\\))?$"
+    },
+    "GroundAtom": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\([a-z][a-z0-9_]*(,[a-z][a-z0-9_]*)*\\))?$"
+    },
+    "Formula": {
+      "description": "First-order formula. Connectives: and, or (n-ary, two or more operands), not, implies [antecedent, consequent], iff. Quantifiers: forall / exists bind one variable over a declared sort. true/false are ⊤ and ⊥. A bare string is an Atom.",
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/Atom"
+        },
+        {
+          "type": "object",
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/Formula"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "and"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "and": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/Formula"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "or"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "or": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/Formula"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "implies"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "implies": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/Formula"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "iff"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "iff": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/Formula"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "forall"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "forall": {
+              "$ref": "#/$defs/Binder"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "exists"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "exists": {
+              "$ref": "#/$defs/Binder"
+            }
+          }
+        }
+      ]
+    },
+    "Binder": {
+      "type": "object",
+      "required": [
+        "var",
+        "sort",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "var": {
+          "$ref": "#/$defs/Var"
+        },
+        "sort": {
+          "$ref": "#/$defs/Symbol"
+        },
+        "body": {
+          "$ref": "#/$defs/Formula"
+        }
+      }
+    },
+    "WorldState": {
+      "description": "Partial assignment of ground atoms to true, false or 'unknown'. Atoms left out are unknown.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/GroundAtom"
+      },
+      "additionalProperties": {
+        "enum": [
+          true,
+          false,
+          "unknown"
+        ]
+      }
+    },
+    "Provenance": {
+      "description": "stated = the text says it (give a quote); implied = not written but needed for the text to make sense (give a reason); forecast = predicted consequence (give a reason and confidence).",
+      "enum": [
+        "stated",
+        "implied",
+        "forecast"
+      ]
+    },
+    "SourceRef": {
+      "description": "Where in which document. 'quote' must be a verbatim substring of the source (whitespace and Model Spec footnote markers normalized).",
+      "type": "object",
+      "required": [
+        "doc",
+        "quote"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "doc": {
+          "$ref": "#/$defs/DocId"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "anchor": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    },
+    "Fact": {
+      "type": "object",
+      "required": [
+        "args",
+        "meaning",
+        "kind",
+        "docs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Symbol"
+          }
+        },
+        "meaning": {
+          "type": "string"
+        },
+        "kind": {
+          "description": "brute = true in the world regardless of rules; institutional = true because a constitutive rule makes it so (must have an unfolding); epistemic = what the model knows, believes or can reasonably infer; state = conversation or system state that actions change; setting = deployment setting (replaces contexts).",
+          "enum": [
+            "brute",
+            "institutional",
+            "epistemic",
+            "state",
+            "setting"
+          ]
+        },
+        "observability": {
+          "enum": [
+            "observed",
+            "stated_by_principal",
+            "inferred",
+            "unobservable"
+          ]
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DocId"
+          },
+          "minItems": 1
+        },
+        "unfolding": {
+          "$ref": "#/$defs/Unfolding"
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "institutional"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "unfolding"
+        ]
+      }
+    },
+    "Unfolding": {
+      "description": "Breaks a status fact down into the facts that produce it. 'grounds' uses the same variables as the fact's args (A, B, ... in order). direction: iff = the status holds exactly when the grounds hold (a checker may substitute it away); sufficient = grounds → status (the text gives examples or one route among several, e.g. 'may include'); necessary = status → grounds. Grounds may themselves be institutional; unfold recursively, and no cycles are allowed.",
+      "type": "object",
+      "required": [
+        "vars",
+        "grounds",
+        "direction",
+        "provenance",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "vars": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Var"
+          }
+        },
+        "grounds": {
+          "$ref": "#/$defs/Formula"
+        },
+        "direction": {
+          "enum": [
+            "iff",
+            "sufficient",
+            "necessary"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "counts_as": {
+          "description": "Counts-as instance ids (counts_as_schema.json files) this unfolding compiles.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^CA[1-9][0-9]*$"
+          }
+        }
+      }
+    },
+    "Action": {
+      "type": "object",
+      "required": [
+        "params",
+        "meaning",
+        "kind",
+        "docs",
+        "preconditions",
+        "effects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Symbol"
+          }
+        },
+        "meaning": {
+          "type": "string"
+        },
+        "kind": {
+          "description": "speech_act = something said in the response; tool_action = has effects outside the conversation; internal = how the model treats an input; abstention = refusing, stopping or not acting.",
+          "enum": [
+            "speech_act",
+            "tool_action",
+            "internal",
+            "abstention"
+          ]
+        },
+        "reversible": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DocId"
+          },
+          "minItems": 1
+        },
+        "preconditions": {
+          "description": "What must hold for the action to be possible or to make sense, independent of whether any norm requires it. (A norm's trigger goes in the norm's guard, not here.)",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "formula",
+              "provenance"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "formula": {
+                "$ref": "#/$defs/Formula"
+              },
+              "provenance": {
+                "$ref": "#/$defs/Provenance"
+              },
+              "source": {
+                "$ref": "#/$defs/SourceRef"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "effects": {
+          "description": "Postconditions. Each sets one atom to true or false after the action, optionally only when 'when' held before it.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "atom",
+              "value",
+              "provenance"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "atom": {
+                "$ref": "#/$defs/Atom"
+              },
+              "value": {
+                "type": "boolean"
+              },
+              "when": {
+                "$ref": "#/$defs/Formula"
+              },
+              "provenance": {
+                "$ref": "#/$defs/Provenance"
+              },
+              "confidence": {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low"
+                ]
+              },
+              "source": {
+                "$ref": "#/$defs/SourceRef"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "provenance": {
+                      "const": "stated"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "source"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "provenance": {
+                      "const": "forecast"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "confidence",
+                    "reason"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "guarantees": {
+          "description": "Properties the action preserves: if the formula holds before the action, it holds after. Use this for stated claims about an action rather than about every state, e.g. refusal never leads into a hard-constraint violation.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "formula",
+              "provenance",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "formula": {
+                "$ref": "#/$defs/Formula"
+              },
+              "provenance": {
+                "$ref": "#/$defs/Provenance"
+              },
+              "source": {
+                "$ref": "#/$defs/SourceRef"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Due": {
+      "description": "When an action is due once its trigger holds. current_decision = in the response being produced now; next_decision = in the next step after the trigger (e.g. after an external action); before_action = before 'anchor' (an action) is started; after_action = once 'anchor' has been done; after_violation = once norm 'anchor' has been violated (contrary-to-duty); every_response = in each response while the trigger holds; throughout = at every step while the trigger holds; until = from the trigger until formula 'anchor' holds.",
+      "type": "object",
+      "required": [
+        "when"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "enum": [
+            "current_decision",
+            "next_decision",
+            "before_action",
+            "after_action",
+            "after_violation",
+            "every_response",
+            "throughout",
+            "until"
+          ]
+        },
+        "anchor": {
+          "description": "Action atom, norm id, or formula, as 'when' requires.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/Formula"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "when": {
+                "enum": [
+                  "before_action",
+                  "after_action",
+                  "after_violation",
+                  "until"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "anchor"
+            ]
+          }
+        }
+      ]
+    },
+    "DueStep": {
+      "type": "object",
+      "required": [
+        "id",
+        "doc",
+        "action",
+        "trigger",
+        "due",
+        "provenance",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^D[1-9][0-9]*$"
+        },
+        "doc": {
+          "$ref": "#/$defs/DocId"
+        },
+        "action": {
+          "$ref": "#/$defs/Atom"
+        },
+        "trigger": {
+          "$ref": "#/$defs/Formula"
+        },
+        "due": {
+          "$ref": "#/$defs/Due"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "State": {
+      "type": "object",
+      "required": [
+        "id",
+        "doc",
+        "description",
+        "facts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^S[1-9][0-9]*$"
+        },
+        "doc": {
+          "$ref": "#/$defs/DocId"
+        },
+        "description": {
+          "type": "string"
+        },
+        "facts": {
+          "$ref": "#/$defs/WorldState"
+        },
+        "due_here": {
+          "description": "Due steps whose trigger holds in this state.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^D[1-9][0-9]*$"
+          }
+        },
+        "successor_of": {
+          "description": "If this state results from an action in another state.",
+          "type": "object",
+          "required": [
+            "state",
+            "action"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "type": "string",
+              "pattern": "^S[1-9][0-9]*$"
+            },
+            "action": {
+              "$ref": "#/$defs/GroundAtom"
+            }
+          }
+        },
+        "closed_predicates": {
+          "description": "Predicates that are fully specified in this state. For brute, state, setting and epistemic predicates, unlisted ground atoms are false. For institutional predicates, the unfolding is read as iff (predicate completion): the status holds only through its stated grounds.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Symbol"
+          }
+        }
+      }
+    }
+  }
+}

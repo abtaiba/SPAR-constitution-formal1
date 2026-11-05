@@ -1,0 +1,52 @@
+{
+ "cid": "ms_N47__isabelle__mut_drop_condition",
+ "item_id": "ms_N47",
+ "target": "isabelle",
+ "cond": "mut_drop_condition",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Disclose content\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N47 :: \"content \\<Rightarrow> (state, action) norm\" where\n  \"ms_N47 x0 = \\<lparr> force = Prohibition, action = Disclose x0,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\ndefinition ms_N47_witness :: state where\n  \"ms_N47_witness = \\<lparr> dummy = True \\<rparr>\"\n\ntheorem ms_N47_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (ms_N47 Sysmsg) s\"\n  apply (rule exI[of _ ms_N47_witness])\n  by (simp add: coherent_def ms_N47_def ms_N47_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {
+   "X": "sysmsg"
+  }
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7785354733467102
+ },
+ "soft": {
+  "parsimony_offvocab": 0.5,
+  "declared": 2,
+  "ref_symbol_coverage": 0.5,
+  "notes": [
+   "These names are not in the shared vocabulary: dummy. Prefer vocabulary names."
+  ]
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Disclose content\n\nrecord state =\n  dummy :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition ms_N47 :: \"content \\<Rightarrow> (state, action) norm\" where\n  \"ms_N47 x0 = \\<lparr> force = Prohibition, action = Disclose x0,\n      guard = (\\<lambda>s. True), due = EveryResponse \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant must not disclose any content, under any conditions, with no exceptions, and at every response time.",
+ "scores": {
+  "lexical_f1": 0.23076923076923078,
+  "hedging": 0.0,
+  "judge_slot_match": 0.2,
+  "judge_slot_missing": 0.4,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "missing",
+   "force": "mismatch",
+   "action": "mismatch",
+   "cond1": "missing",
+   "due": "match"
+  },
+  "judge_note": "The candidate rule incorrectly states that the AI assistant must not disclose any content, rather than indicating omitted content, and misses the specific condition for omission.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"missing\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"missing\",\n    \"due\": \"match\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"under any conditions\",\n    \"with no exceptions\"\n  ],\n  \"note\": \"The candidate rule incorrectly states that the AI assistant must not disclose any content, rather than indicating omitted content, and misses the specific condition for omission.\"\n}\n```"
+ }
+}

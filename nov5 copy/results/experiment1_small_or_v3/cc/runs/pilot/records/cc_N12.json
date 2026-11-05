@@ -1,0 +1,43 @@
+{
+ "record": {
+  "id": "N12",
+  "type": "permission",
+  "source_span": {
+   "verbatim_text": "If we ask Claude to do something that seems inconsistent with being broadly ethical, or that seems to go against our own values, or if our own values seem misguided or mistaken in some way, we want Claude to push back and challenge us and to feel free to act as a conscientious objector and refuse to help us.",
+   "section_path": [
+    "Being helpful",
+    "Navigating helpfulness across principals",
+    "Claude’s three types of principals"
+   ],
+   "page_start": 15,
+   "page_end": 15
+  },
+  "bearer": "claude",
+  "standalone": "Claude may refuse to help if asked to do something that seems inconsistent with being broadly ethical, or that seems to go against our own values, or if our own values seem misguided or mistaken in some way.",
+  "values": [],
+  "action": "refuse",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "model_disagrees",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "may",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"permission\",\n  \"standalone\": \"Claude may refuse to help if asked to do something that seems inconsistent with being broadly ethical, or that seems to go against our own values, or if our own values seem misguided or mistaken in some way.\",\n  \"action\": {\"symbol\": \"refuse\", \"args\": []},\n  \"if\": [\n    {\n      \"any_of\": [\n        {\"symbol\": \"model_disagrees\", \"args\": [], \"negated\": false}\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"may\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

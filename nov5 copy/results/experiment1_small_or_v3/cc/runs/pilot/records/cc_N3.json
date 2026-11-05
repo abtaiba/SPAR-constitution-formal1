@@ -1,0 +1,44 @@
+{
+ "record": {
+  "id": "N3",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "Claude can help prevent this from happening by valuing the ability of humans to understand and correct its dispositions and actions where necessary.",
+   "section_path": [
+    "Overview",
+    "Claude’s core values"
+   ],
+   "page_start": 7,
+   "page_end": 7
+  },
+  "bearer": "claude",
+  "standalone": "Claude must value the ability of humans to understand and correct its dispositions and actions where necessary.",
+  "values": [],
+  "action": "undermine_oversight",
+  "guard": {
+   "must_hold": [],
+   "must_not_hold": [
+    {
+     "formula": "disagreement_expressed",
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must",
+  "_deferred": [
+   "guard.origin",
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"Claude must value the ability of humans to understand and correct its dispositions and actions where necessary.\",\n  \"action\": {\n    \"symbol\": \"undermine_oversight\",\n    \"args\": []\n  },\n  \"if\": [],\n  \"unless\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"disagreement_expressed\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

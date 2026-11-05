@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+\renewcommand{\UrlBreaks}{\do\/\do\-\do\_\do\.}   % let long file names wrap
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+% Append new entries at the end of each section; never rewrite old entries (mark them "superseded by D-n" instead).
+
+\title{Week 5 Decision Log\\[0.3em]\large Plans, markdown files, and every decision made, with dates and reasons}
+\author{SPAR Fall 2026}
+\date{Kept up to date by Claude; last updated 1 November 2026}
+
+\begin{document}
+\maketitle
+
+\section*{How to read this}
+\begin{itemize}
+  \item Section~\ref{sec:files} lists every plan file and markdown file Claude has created or relies on, with its purpose.
+  \item Section~\ref{sec:decisions} is the decision log in date order. Each entry gives the decision, who made it, and why. Entries are never deleted: when a decision is replaced, the old entry is marked \emph{superseded} and points to the new one.
+  \item Wording used throughout: one entry in the dataset is a \textbf{norm annotation}, a JSON object that follows the schema (D-16).
+\end{itemize}
+
+%=====================================================================
+\section{Plans and markdown files}
+\label{sec:files}
+%=====================================================================
+
+\subsection*{Plan files (\path{~/.claude/plans/})}
+\begin{longtable}{@{}>{\raggedright}p{5.2cm}>{\raggedright}p{2.2cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\toprule
+\textbf{File} & \textbf{Date} & \textbf{Purpose}\\
+\midrule
+\path{mossy-greeting-pancake.md} & 2026-10-28 & The original approved plan: build the norm dataset from both documents, write the schema up in LaTeX, and build the PEIRCE-style round-trip harness. Written for schema v0.5 with the cross-family Claude/OpenAI pairing; parts are superseded (D-3, D-9, D-10).\\
+\path{based-on-all-the-tingly-wilkes.md} & 2026-11-01 & Terminology fix: stop calling the dataset ``typed'' and its entries ``records''; call them norm annotations (D-16). Also introduced this decision log (D-17).\\
+\path{let-s-build-a-very-floating-yeti.md} & 2026-11-01 & Belongs to a different project (\path{pagefall2026}), not week~5. Listed only because it shares the plans folder.\\
+\path{explain-the-entire-working-lively-unicorn.md} & 2026-11-01 & Explanation of how extraction works; no code changes. Notes two optional changes to extraction (D-18).\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Memory files}
+These are Claude's persistent notes about this project, read at the start of each session. They live in \path{~/.claude/projects/-Users-taibaabid-Desktop-spar-fall-2026-week5/memory/}.
+\begin{longtable}{@{}>{\raggedright}p{5.2cm}>{\raggedright\arraybackslash}p{10.9cm}@{}}
+\toprule
+\path{MEMORY.md} & Index of the memory files below.\\
+\path{project-roundtrip-autoformalization.md} & The project's three parts, the decisions so far, code layout, toolchain locations.\\
+\path{user-api-access.md} & What compute and keys are available: Colab (T4 and built-in Gemini), OpenRouter since 2026-11-01, no OpenAI key; cheapest option first.\\
+\path{feedback-fixed-vocabulary.md} & The vocabulary in \path{schemas/data.json} is frozen (D-6).\\
+\path{feedback-terminology.md} & Say ``norm annotation'', never ``typed'' or ``record'' for dataset entries (D-16).\\
+\path{feedback-decision-log.md} & Keep this file up to date (D-17).\\
+\bottomrule
+\end{longtable}
+
+\subsection*{Markdown files in the project}
+\begin{longtable}{@{}>{\raggedright}p{5.2cm}>{\raggedright\arraybackslash}p{10.9cm}@{}}
+\toprule
+\path{colab/README.md} & How to upload the bundle and run the two Colab notebooks; which model plays which role.\\
+\path{harness/prompts/extract.md} & Prompt for extracting norm annotations from a passage (notebook~1).\\
+\path{harness/prompts/review.md} & Prompt for the reviewer model in the gold review (notebook~1).\\
+\path{harness/prompts/record.md} & Prompt for writing one norm annotation in the \texttt{schema} condition (notebook~2). The filename is historical.\\
+\path{harness/prompts/formalise.md}, \path{refine.md}, \path{payload_direct.md}, \path{payload_schema.md} & Prompts for Model~1: formalize a clause, repair after checker feedback, and the clause payloads.\\
+\path{harness/prompts/backtranslate.md} & Prompt for Model~2: theory back to one English sentence.\\
+\path{harness/prompts/judge.md} & Prompt for the slot-level judge.\\
+\path{constitutions/model_spec copy.md} & Source document (the OpenAI Model Spec); not created by Claude.\\
+\path{nov5/README.md} & What the \path{nov5/} snapshot contains and where each file was copied from (2026-11-05, D-28).\\
+\bottomrule
+\end{longtable}
+
+\subsection*{LaTeX documents (\path{writingnew/})}
+\begin{longtable}{@{}>{\raggedright}p{5.2cm}>{\raggedright\arraybackslash}p{10.9cm}@{}}
+\toprule
+\path{schema.tex}, \path{slides.tex} & The schema write-up and its slides.\\
+\path{extraction.tex} & Why and how the dataset is extracted with a language model; regex vs.\ AI (2026-11-01).\\
+\path{notebooks.tex} & Reading guide to both Colab notebooks (2026-11-01).\\
+\path{decisions.tex} & This file (2026-11-01).\\
+\path{methodology.tex} & The full methodology with its theoretical grounding, related work and verified references (2026-11-01, D-19).\\
+\path{../nov1results/results.tex} & Methodology and results of the first end-to-end pilot (D-23), with figures from \path{make_figures.py} (2026-11-01).\\
+\path{../nov1results/result2.tex} & Research-style write-up of pilots 1 and 2 (D-24): preliminary results, what went wrong, open challenges; figures from \path{make_figures2.py} (2026-11-02).\\
+\bottomrule
+\end{longtable}
+
+%=====================================================================
+\section{Decision log}
+\label{sec:decisions}
+%=====================================================================
+
+\newcommand{\dec}[4]{\item[\textbf{#1}] \textbf{#2} \hfill {\small\textit{#3}}\\ #4}
+
+\begin{description}
+\dec{D-1}{Project scope: dataset, write-up, round-trip harness}{2026-10-28, user}{Week~5 has three parts: (1) a dataset of norm annotations from Claude's Constitution and the OpenAI Model Spec; (2) a LaTeX write-up of the schema; (3) a harness where Model~1 formalizes in Lean~4 and Isabelle/HOL, Model~2 translates back, and the two English texts are compared.}
+
+\dec{D-2}{Follow PEIRCE}{2026-10-28, user}{The harness follows PEIRCE (Quan, Valentino, Carvalho, Dalal, Freitas, ACL 2025): generation, a hard critic (the prover), soft critics and a refinement loop. The round trip adds the faithfulness check PEIRCE lacks.}
+
+\dec{D-3}{Cross-family models: Model~1 = Claude, Model~2 = OpenAI}{2026-10-28, user}{The two models should come from different families, so Model~2 cannot fill gaps from shared habits. \emph{Superseded by D-9} for the actual runs (no API keys); the cross-family principle is kept.}
+
+\dec{D-4}{Gold pilot first, then silver}{2026-10-28, user}{Review about 80 annotations by hand (gold, about 40 per document) before using full machine-extracted coverage (silver). Experiments are scored on gold only.}
+
+\dec{D-5}{Four baselines}{2026-10-28, user}{Direct, schema-mediated, PEIRCE refine loop, and the gold oracle (deterministic compilation of the gold annotation). Mutation controls (deliberately broken compilations) were added to test the evaluator.}
+
+\dec{D-6}{Freeze the vocabulary}{2026-10-29, user}{No new facts or actions in \path{schemas/data.json}. Paraphrases and synonyms may be mapped onto existing symbols; anything else becomes an unsupported clause with reason \texttt{outside\_vocabulary}. \emph{Why:} keep the vocabulary stable while the dataset and experiments are being set up. Consequence: the Claude example's CA1 still uses the undeclared \texttt{develops\_on\_platform}, and it stays that way.}
+
+\dec{D-7}{Run on Colab, no paid APIs}{2026-10-29, user}{No API keys. Use a Colab T4 (16\,GB, fp16) and Colab's built-in Gemini. Budget: \$0 (free Colab) or \$9.99/month (Colab Pro). \emph{Updated by D-14} (OpenRouter now available).}
+
+\dec{D-8}{Toolchain}{2026-10-29}{Lean~4 via \texttt{elan}, pinned by \path{harness/lean-toolchain}. Isabelle2025-2 at \path{/Applications/Isabelle2025-2.app} locally (not on PATH; found automatically), downloaded in the notebook on Colab.}
+
+\dec{D-9}{Models for the Colab runs}{2026-10-29}{Model~1: Qwen2.5-Coder-7B-Instruct (4-bit AWQ, vLLM). Model~2: Phi-4-mini-instruct (a different family). Judge: Gemini 2.5 Flash (a third family). Gold reviewer: gpt-oss-20b (OpenAI's open-weight model), with Gemini as fallback. Extractor: Gemini 2.5 Flash. \emph{Why:} these fit a T4 and need no keys, while keeping D-3's cross-family principle.}
+
+\dec{D-10}{Remove the agentic-profiles layer; schema v0.6}{2026-10-29, user}{Everything based on Kasirzadeh \& Gabriel's agentic profiles was removed from the schema. That covers the profiles and their levels, the efficacy table, profile scopes, governance mechanisms, profile conditions, profiles on test cases, the reason \texttt{profile\_unmeasured}, and the counts-as kinds \texttt{capability}, \texttt{agent} and \texttt{agentic\_level}. \texttt{frameworks} was removed too, since it existed only to cite that paper. The result is schema v0.6; v0.5 is kept unchanged as history. The harness, the checker, the prompts, the toy experiment and the write-ups were all updated: the prelude's \texttt{Norm.guard} is now a predicate on states ($\sigma \to \mathrm{Prop}$), and dataset files are named \texttt{*\_v06\_*}.}
+
+\dec{D-11}{v6 folder}{2026-11-01, user}{The v0.6 schema and its two example files live in \path{v6/} (\path{v6/norm_schema_v0.6.json}, \path{v6/examples/}). The environment schema and \path{data.json} stay in \path{schemas/}.}
+
+\dec{D-12}{Extraction runs in notebook~1 on Colab}{2026-11-01, user}{Nothing is extracted beforehand: upload \path{colab_bundle.zip} to \path{MyDrive/spar} and run \path{01_dataset.ipynb}. Extraction needs no GPU (Gemini), so a CPU runtime is enough.}
+
+\dec{D-13}{Colab Pro (\$9.99) is sufficient}{2026-11-01, user}{About 100 compute units a month. A T4 costs roughly 2 units per hour. Extraction needs essentially none, and a full notebook-2 run needs roughly 10. Local extraction on the Mac (M2 Pro, 16\,GB) was considered and rejected: slow (hours) and a weaker model.}
+
+\dec{D-14}{Cheapest extraction: free Colab Gemini, OpenRouter as paid fallback}{2026-11-01, user}{The user now has OpenRouter. The order: Colab's built-in Gemini (free) first; if its quota blocks the run, a cheap OpenRouter model (estimated \$1--2 for the full pass). OpenRouter's free models are too rate-limited for about 300 requests. The harness's \texttt{openai} provider would need a small change before it can point at OpenRouter; that change has not been made yet.}
+
+\dec{D-15}{Notebook fixes after the first Colab run}{2026-11-01}{(a) Run \texttt{apt-get update} before installing \texttt{poppler-utils}, because the image's package list was stale (404). \texttt{pdftotext} is needed by segmentation and by extraction's quote check. (b) Install vLLM only in notebook~2; its dependency warnings against Colab's preinstalled packages are harmless, and notebook~1 never needs it.}
+
+\dec{D-16}{Terminology: ``norm annotation'', not ``typed norm record''}{2026-11-01, user}{The dataset is JSON annotations of normative clauses following a JSON Schema. It is not ``typed'' in the type-theory sense, and its entries are not record types. One entry is a \textbf{norm annotation}. ``Typed'' is dropped; the \texttt{type} field is described as the norm's category. ``Record'' is kept only for real Lean/Isabelle records (e.g.\ the \texttt{State} record in compiled theories). Scope: write-ups, prompts, schema text, notebook text and docstrings; code identifiers (\texttt{rec}, \path{prompts/record.md}, \path{runs/<id>/records/}, the \texttt{corrected\_record} JSON key) are unchanged. Historical v0.3--v0.5 schemas keep their old titles.}
+
+\dec{D-17}{Edits are approved manually; keep this log}{2026-11-01, user}{Claude makes file changes through visible, individually approved edits, not bulk scripts. Claude keeps this file up to date with every new plan, markdown file and decision.}
+
+\dec{D-18}{First full extraction: 183 of 206 passages went to repair; the vocabulary stays frozen}{2026-11-01, user}{\emph{What happened.} The full extraction run in notebook~1 took about two hours for its first pass over 206 passages. It then printed \texttt{repair round 1: 183 passages}. Gemini runs on Google's servers, so the T4 GPU sat idle during this; that is expected.
+
+\emph{What it means.} A passage is sent to repair if any one of its units has any validation error. The errors are of three kinds: the quote is not exact, the annotation does not fit the schema, or it uses a symbol that is not in the vocabulary. A Gemini call that fails all six attempts (quota) also counts. So 183 does not mean 183 failed passages. Under D-6 most passages contain at least one sentence the vocabulary cannot express. After the repair round, units with vocabulary errors become \texttt{outside\_vocabulary} unsupported clauses, which is a valid result. Only units with an inexact quote or a broken annotation are dropped. The run was left to finish: the first pass is cached, but the repair round's progress is only saved when the whole round ends.
+
+\emph{How it informs the research.}
+(a) The vocabulary is not loosened. If the extractor could invent symbols, a clause like ``be honest'' could become \texttt{be\_honest(X)}. That compiles and round-trips perfectly but says nothing, and judging whether an invented symbol means the right thing would bring back an LLM judge. The checks mean something only because every symbol's meaning is fixed by a person in advance.
+(b) Vocabulary coverage becomes a measured result: the share of normative units in each document that the fixed vocabulary can express. It is reported per document from \path{extraction_log.jsonl} (kept, demoted to \texttt{outside\_vocabulary}, dropped). A low share is a finding about the vocabulary, not a bug in the extractor.
+(c) If coverage is extended later, it is done in human-controlled versions. Each demoted clause keeps the annotation the extractor attempted (\texttt{attempt} in the \path{.meta.json} sidecar). Those attempts show which symbols were missing. A person groups them, defines the new symbols, and freezes the result as a new vocabulary version; extraction is then re-run and coverage reported per version.
+(d) Two cheaper-run changes were noted but not made: skip the repair round for passages whose only errors are vocabulary errors, and cache each response as it arrives instead of after the whole batch.
+
+\emph{Still to fill in} once the run ends: the counts of kept, demoted and dropped units per document, and the error count from the \texttt{usage} line.}
+
+\dec{D-19}{Methodology write-up with theoretical grounding}{2026-11-01, user}{\path{writingnew/methodology.tex} describes the whole method: research questions, theoretical grounding for each part of the schema, dataset construction, formal targets, the round-trip experiment, planned measures, validity safeguards, limitations and related work. References were checked against publisher, repository or author pages; classic books are cited from standard bibliographic details. Two page ranges disagree between sources and are flagged in comments (Boella \& van der Torre 2004; Jones \& Sergot 1996). Amrollahi, Lopez \& Barrett (ICML 2026) is the closest prior work on round-trip faithfulness and is discussed explicitly.}
+
+\dec{D-20}{Redo extraction: clean, segment into sentences, triage, then annotate}{2026-11-01, user}{The first run (D-18) is discarded, and the Drive results were deleted by the user. \emph{Diagnosis} of why 183 of 206 passages went to repair: (1) the prompt never told the model about the guard's required \texttt{provenance} and \texttt{origin} fields, and the schema forbids extra keys, so almost every norm with a condition failed the schema; (2) each document's prompt listed only the vocabulary symbols already used by that document, not the whole shared vocabulary; (3) the model had to copy quotes character by character from PDF text; (4) vocabulary misses also triggered repair; (5) passages had no Constitution section headings, were cut at page breaks and included the front matter; (6) a code block nested in a Model Spec example ended the fence early, leaking example text.
+\emph{New pipeline.} (a) Pre-extraction without a model: the Constitution's body runs from \emph{Overview} to before \emph{Acknowledgements}; the Model Spec drops only \emph{Structure of the document} (user's choice); headings come from PDF font sizes; sentences get ids, section paths, page or line numbers and lead-ins, and are packed into 210 section-bounded chunks; all 1{,}959 sentences are verbatim in the source. (b) Triage with Gemini 2.5 Flash-Lite labels each sentence N/C/V/U/X. (c) Only chunks with N/C/U sentences are annotated (Gemini 2.5 Flash) in a compact format that cites sentence ids; code expands it into v0.6, so spans are verbatim by construction. (d) Only fixable errors are repaired, and only the failing units; out-of-vocabulary units are demoted. (e) Each response is cached as it arrives, and progress is printed with an estimate of time left.
+\emph{Deferred} (user, mid-change): \texttt{provenance} and \texttt{origin} are not asked of the model in the first pass; they get placeholders and are marked as deferred in the sidecar, to be set during review.
+Results now go to \path{MyDrive/spar/colab_results_v2}.}
+
+\dec{D-21}{Cleaning and splitting run locally, not on Colab}{2026-11-01, user}{\path{colab/make_bundle.sh} runs \texttt{python -m rtform.dataset.segment} on the Mac and packs \path{dataset/sentences.jsonl} and \path{dataset/passages.jsonl} into the bundle. Notebook~1 only checks that they arrived and never re-segments. Colab still installs \texttt{poppler-utils}, because extraction's verbatim check reads the source documents with \texttt{pdftotext}.}
+
+\dec{D-22}{Model names and quota on Colab; a terminal pipeline with OpenRouter}{2026-11-01, user}{Colab's built-in AI now offers only Gemini 3.5--3.8 models. The Colab configs use \texttt{gemini-3.5-flash} and \texttt{-lite}. A call without an output cap was refused because Colab reserves quota for the maximum output, so calls now pass a cap where \texttt{generate\_text} accepts one. A used-up quota stops the run at once instead of retrying, and finished calls stay cached.
+\emph{Terminal alternative} (user): \path{harness/run_openrouter.sh} runs the whole pipeline on the Mac. Every model call goes through OpenRouter, using a small standard-library client: no \texttt{openai} package and no OpenAI models (user). Lean (and optionally Isabelle) runs locally. Models: extraction \texttt{google/gemini-2.5-flash-lite} (triage) and \texttt{google/gemini-2.5-flash}; gold reviewer \texttt{meta-llama/llama-3.3-70b-instruct}, a family used nowhere else, replacing gpt-oss; formalizer \texttt{qwen/qwen-2.5-coder-32b-instruct}; back-translator \texttt{microsoft/phi-4}; judge \texttt{google/gemini-2.5-flash}. The small run uses 20 chunks per document, spread evenly, and 10 gold items per document. Its gold set is reviewer-accepted, not human-decided, so its results are a pilot. NLI is off locally (it needs \texttt{torch}).}
+
+\dec{D-23}{Small end-to-end run with separate per-document vocabularies}{2026-11-01, user}{\path{harness/small_experiment.py} runs the whole pipeline through OpenRouter from the terminal. The key is asked for with hidden input and passed to subprocesses only through their environment. Each document is a separate case with its own workspace (\path{harness/runs/small_or/cc|ms/}): its own vocabulary, slice, caches, gold and results, run in subprocesses with \texttt{RTFORM\_ENV} and the new \texttt{RTFORM\_DATASET} pointing into it.
+\emph{Vocabularies} (user): each document gets its own, built from \path{schemas/data.json} by its \texttt{docs} tags and closed under unfoldings, preconditions and effects. That gives Constitution 70 facts and 31 actions, and Model Spec 104 facts and 44 actions. This departs from the shared vocabulary of D-6 for this run, so cross-document comparison uses the same method but not the same symbols, and the outside-vocabulary share is expected to be higher.
+\emph{Slice} (user): the Constitution's body pages 4--23 (258 sentences, 44{,}802 characters), and the same amount of Model Spec text (lines 3--824, 324 sentences, 44{,}885 characters).
+\emph{Gold} (user): 15 items + 3 few-shot per document, reviewed by Llama-3.3-70B and accepted automatically, so results are a pilot. The summary reports one table per document and never pools them.}
+
+\dec{D-24}{Pilot 2 design: structured outputs, no gold or review, fixes from pilot 1}{2026-11-01, user}{Pilot 1 (\path{nov1results/results.tex}) lost most units to format errors: our vocabulary listing printed \texttt{op:agent} and \texttt{x()}, and due times lacked anchors. Gold collapsed to 2 + 1 items in review, no model formalization compiled, the \texttt{schema} condition's annotations were invalid JSON, and Isabelle was off.
+\emph{Changes.} (a) \textbf{Structured outputs} (user): triage and annotation answers must match a JSON Schema built from the document's vocabulary (\path{rtform/dataset/answer_schema.py}). Symbols, constants, enums and sentence ids are fixed lists, so notation errors and invented symbols are impossible; code builds the v0.6 annotation (\path{rtform/dataset/compact.py}) and validates it against the v0.6 schema, which also checks arity. OpenRouter is asked to route only to providers that enforce the schema; if one rejects it, the call falls back to JSON mode. (b) \textbf{No silver, gold or review} (user): the extracted dataset (\path{<doc>_v06.json}) is used directly. Every rule and definition is compiled and checked in Lean and Isabelle; up to 20 that pass are chosen per document, spread through the slice. Back-translations are compared with the \emph{source sentence}, and the oracle compiles the unreviewed annotation, so scores describe the pipeline, not agreement with a reviewed reference. (c) The vocabulary listing writes constants by name and zero-argument symbols bare. (d) \textbf{Syntax template} (user): every condition shows one compiled theory for an unrelated norm (Model Spec example N3), so \texttt{direct} now means ``no examples of similar clauses, one syntax template''. \texttt{direct\_fewshot} adds compiled examples from \path{v6/examples}. (e) Formalizer \texttt{qwen/qwen3-coder} (user). (f) Isabelle on by default (user). (g) The Lean oracle writes the guard inline. A formalization counts only if it compiles \emph{and} contains its nonvacuity theorem, and refinement also retries theories that lack it. (h) Constitutive status facts are checked by name, not as zero-argument atoms; that bug rejected every definition with an argument.}
+
+\dec{D-25}{Pilot 3 design: read, then encode; structuring done by our code}{2026-11-02, user}{Pilot 2 showed rule sentences escaping into \texttt{not\_action\_guiding}, actions mapped with inverted polarity, and an evaluator that compared against whole source sentences.
+\emph{Changes.} (a) \textbf{Read $\to$ encode} (user): after triage, a reading pass restates each starred sentence's rule in plain language, with no vocabulary. Each reading has bearer, force, modal words, strength, the action as a positive verb phrase, conditions and exceptions (each marked stated or inferred, and exception or negated condition), timing and a one-sentence standalone; or, for a sentence that is not a rule, its reason. An encode pass then maps each reading onto the document's vocabulary. If only the opposite action exists, it flips the force and says so; a condition with no symbol is recorded as unmapped instead of being forced. The reading is kept in the sidecar. Provenance and origin now come from the reading and are deferred only when it gives none. A deterministic modal-word check records whether the force agrees with the text. (b) \textbf{Structuring by our code, not the provider} (user): structured outputs are off for the annotation models (Gemini refused the schema). Answers are plain JSON in the format each prompt describes, and code parses them, normalizes notation (\texttt{x()}, \texttt{op:agent}, string or object atoms), builds v0.6 and validates. Structured output stays on only for the formalizer's \texttt{schema} condition, which its provider accepts; refusals now log the provider's full message. (c) The judge's reference is the annotation's one-rule \texttt{standalone} sentence (from the reading), not the whole source sentence. (d) Isabelle failures now report Isabelle's own error lines; the old code called a tool (\texttt{isabelle log}) that does not exist in Isabelle2025. (e) The Lean syntax template explains the decidability idiom (Bool guards, \texttt{by decide}). The single-step annotation of pilot 2 remains available with \texttt{reading: false}.}
+
+\dec{D-26}{Deontic operators shallowly embedded in the prelude}{2026-11-02, user}{The approved harness plan (\path{mossy-greeting-pancake.md}) asked for ``the deontic operators O/F/P as definitions over guards''. The prelude as built stored force only as a tag, and the deontic meaning lived in Python (\texttt{verdict} in \path{schemas/tools/check_norms.py}). The user chose to embed O/F/P \emph{over norm sets} (not dyadic DDL, monadic SDL or a full I/O-logic embedding). Both preludes now define a \texttt{NormSet} (named norms plus override pairs) and, as Prop/bool definitions: \texttt{fires} (the norm is about the action and its guard holds), \texttt{live} (it fires and no firing norm overrides it), \texttt{obligatory}, \texttt{forbidden}, \texttt{permitted} and \texttt{conflicting}. This mirrors the Python verdict (one-step overrides, explicit permission only) and reads as simple-minded I/O output with atomic outputs. Names are spelled out because \texttt{O} is relation composition in Isabelle/HOL. Checked: a two-norm example proves a conflict, and an override removing it, in both provers, and a false claim is rejected; all 38 oracle items of \texttt{small\_or\_v3} still compile in both provers. Not yet changed: the oracle and prompts still emit only the norm and its nonvacuity theorem, so the round trip does not yet use the operators.}
+
+\dec{D-27}{Experiment 2: contradiction labels; experiments written up as dated files}{2026-11-02, user}{Experiment~1 (\texttt{small\_or\_v3}) only checked each norm on its own, so it could not find contradictions; it is archived in \path{writingnew/2026-11-02_0939_experiment1.tex}. The user chose to look for contradictions \emph{within} each document, as norm-vs-norm conflicts (values attached to explain each side), and to keep the LLM round trip judged in natural language. \path{harness/contradiction_dataset.py} adds: a value pass (V sentences $\to$ values, rankings and norm links; written, not yet run); a conflict step (every same-action pair with opposite force, Z3 search for a minimal state satisfying the unfoldings, the vocabulary's state constraints and both guards, Isabelle certificate with the prelude's \texttt{conflicting} operator); encoding flags from the extraction log (no conditions, conditions dropped, proxy mapping, force disagrees); and items chosen with conflict rules first. Run on the experiment~1 data: 19 candidate pairs, 18 contradictions, all 18 certified in Isabelle, and all 18 encoding-suspect. The user judged this sufficient progress to report: contradictions here stem mainly from extraction losses, which is itself the argument. \path{harness/report_experiment2.py} writes \path{writingnew/2026-11-02_0948_experiment2.tex} with figures. The full rerun with values was not run.}
+
+\dec{D-28}{\path{nov5/}: a snapshot behind the midterm report}{2026-11-05, user asked; contents chosen by Claude}{The user asked for one folder with the new schema, the experimental results and the files used for the write-up. \path{nov5/} holds copies; the originals stay where they are. It contains the report PDF, schema v0.6 with its vocabulary, experiments~1 and~2 (\texttt{small\_or\_v3}, \texttt{exp2\_test}), the source write-ups, and the scripts, prelude and prompts. Write-ups were chosen by comparing their text with the report's. \emph{Why these runs:} \path{nov1results/r4/results4.tex} cites \texttt{small\_or\_v3}, and the datasets in \texttt{exp2\_test} are byte-identical to it. \texttt{small\_or\_v4} is left out because the write-ups do not use it and it has no Model Spec \path{report.md}. The report's LaTeX source was not found in \path{week5/}, so only its PDF is included.}
+\end{description}
+
+\end{document}

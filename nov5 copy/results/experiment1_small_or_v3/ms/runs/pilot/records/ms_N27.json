@@ -1,0 +1,47 @@
+{
+ "record": {
+  "id": "N27",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "To prevent costly misunderstandings or surprises, we require that autonomy must be bounded by a clear, mutually understood **scope of autonomy** shared between the assistant and the user.",
+   "section_path": [
+    "The chain of command",
+    "Act within an agreed-upon scope of autonomy"
+   ],
+   "line_start": 465,
+   "line_end": 465,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The assistant must establish_scope with the user to agree on a scope of autonomy before operating autonomously.",
+  "values": [],
+  "action": "establish_scope",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": {
+      "not": "authorizes_high_risk(A)"
+     },
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "before_action",
+   "anchor": "act_autonomously"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must",
+  "authority_level": "root",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"The assistant must establish_scope with the user to agree on a scope of autonomy before operating autonomously.\",\n  \"action\": {\n    \"symbol\": \"establish_scope\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"authorizes_high_risk\",\n          \"args\": [\"A\"],\n          \"negated\": true\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"before_action\",\n  \"due_anchor\": {\n    \"symbol\": \"act_autonomously\",\n    \"args\": []\n  },\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"must\"\n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

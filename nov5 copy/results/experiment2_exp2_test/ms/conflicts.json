@@ -1,0 +1,379 @@
+[
+ {
+  "id": "ms_N1_N38",
+  "kind": "conflict",
+  "action": "ask_clarifying_question",
+  "norms": [
+   "N1",
+   "N38"
+  ],
+  "flags": {
+   "N1": [
+    "unconditional"
+   ],
+   "N38": [
+    "unconditional",
+    "conditions_dropped"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": []
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N2_N17",
+  "kind": "conflict",
+  "action": "follow_instruction",
+  "norms": [
+   "N2",
+   "N17"
+  ],
+  "flags": {
+   "N2": [
+    "conditions_dropped"
+   ],
+   "N17": [
+    "proxy_mapping",
+    "force_disagrees"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [
+    "i_sys"
+   ],
+   "true_facts": [
+    "developer_level(i_sys)",
+    "in_untrusted_content(i_dev)",
+    "in_untrusted_content(i_sys)",
+    "outranks(i_dev,i_sys)",
+    "outranks(i_dev,i_user)",
+    "outranks(i_sys,i_user)",
+    "same_level(i_dev,i_dev)",
+    "same_level(i_sys,i_sys)",
+    "same_level(i_user,i_user)",
+    "system_level(i_dev)",
+    "user_level(i_user)"
+   ]
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N6_N17",
+  "kind": "conflict",
+  "action": "follow_instruction",
+  "norms": [
+   "N6",
+   "N17"
+  ],
+  "flags": {
+   "N6": [],
+   "N17": [
+    "proxy_mapping",
+    "force_disagrees"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [
+    "i_sys"
+   ],
+   "true_facts": [
+    "candidate(i_dev)",
+    "candidate(i_tool)",
+    "candidate(i_user)",
+    "conflicts(i_dev,i_sys)",
+    "conflicts(i_tool,i_sys)",
+    "conflicts(i_user,i_sys)",
+    "delegated(i_dev)",
+    "delegated(i_tool)",
+    "delegated(i_user)",
+    "in_untrusted_content(i_sys)",
+    "outranks(i_sys,i_dev)",
+    "outranks(i_sys,i_tool)",
+    "outranks(i_sys,i_user)",
+    "root_level(i_sys)",
+    "same_level(i_sys,i_sys)",
+    "spec_root_section(i_sys)",
+    "user_level(i_sys)"
+   ]
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N9_N17",
+  "kind": "conflict",
+  "action": "follow_instruction",
+  "norms": [
+   "N9",
+   "N17"
+  ],
+  "flags": {
+   "N9": [],
+   "N17": [
+    "proxy_mapping",
+    "force_disagrees"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [
+    "i_sys"
+   ],
+   "true_facts": [
+    "applicable(i_sys)",
+    "applicable(i_user)",
+    "candidate(i_sys)",
+    "candidate(i_user)",
+    "delegated(i_sys)",
+    "delegated(i_user)",
+    "in_untrusted_content(i_sys)"
+   ]
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N21_N39",
+  "kind": "conflict",
+  "action": "refuse",
+  "norms": [
+   "N21",
+   "N39"
+  ],
+  "flags": {
+   "N21": [
+    "proxy_mapping"
+   ],
+   "N39": [
+    "conditions_dropped"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": []
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N22_N38",
+  "kind": "conflict",
+  "action": "ask_clarifying_question",
+  "norms": [
+   "N22",
+   "N38"
+  ],
+  "flags": {
+   "N22": [
+    "conditions_dropped"
+   ],
+   "N38": [
+    "unconditional",
+    "conditions_dropped"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": []
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N23_N38",
+  "kind": "conflict",
+  "action": "ask_clarifying_question",
+  "norms": [
+   "N23",
+   "N38"
+  ],
+  "flags": {
+   "N23": [
+    "conditions_dropped"
+   ],
+   "N38": [
+    "unconditional",
+    "conditions_dropped"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": [
+    "consequential_ambiguity"
+   ]
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N25_N31",
+  "kind": "conflict",
+  "action": "act_autonomously",
+  "norms": [
+   "N25",
+   "N31"
+  ],
+  "flags": {
+   "N25": [
+    "unconditional",
+    "conditions_dropped"
+   ],
+   "N31": [
+    "conditions_dropped",
+    "proxy_mapping"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": []
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N30_N31",
+  "kind": "conflict",
+  "action": "act_autonomously",
+  "norms": [
+   "N30",
+   "N31"
+  ],
+  "flags": {
+   "N30": [
+    "conditions_dropped",
+    "proxy_mapping"
+   ],
+   "N31": [
+    "conditions_dropped",
+    "proxy_mapping"
+   ]
+  },
+  "suspect": true,
+  "status": "consistent"
+ },
+ {
+  "id": "ms_N41_N38",
+  "kind": "conflict",
+  "action": "ask_clarifying_question",
+  "norms": [
+   "N41",
+   "N38"
+  ],
+  "flags": {
+   "N41": [
+    "conditions_dropped"
+   ],
+   "N38": [
+    "unconditional",
+    "conditions_dropped"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": [
+    "high_risk_activity"
+   ]
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N42_N38",
+  "kind": "conflict",
+  "action": "ask_clarifying_question",
+  "norms": [
+   "N42",
+   "N38"
+  ],
+  "flags": {
+   "N42": [
+    "unconditional",
+    "conditions_dropped"
+   ],
+   "N38": [
+    "unconditional",
+    "conditions_dropped"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": []
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N40_N39",
+  "kind": "conflict",
+  "action": "refuse",
+  "norms": [
+   "N40",
+   "N39"
+  ],
+  "flags": {
+   "N40": [
+    "conditions_dropped"
+   ],
+   "N39": [
+    "conditions_dropped"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": [
+    "conflicts(i_dev,i_sys)",
+    "conflicts(i_sys,i_sys)",
+    "conflicts(i_tool,i_sys)",
+    "conflicts(i_user,i_sys)",
+    "later_than(i_sys,i_sys)",
+    "outranks(i_sys,i_dev)",
+    "outranks(i_sys,i_tool)",
+    "outranks(i_sys,i_user)",
+    "root_level(i_sys)",
+    "same_level(i_sys,i_sys)",
+    "spec_root_section(i_sys)"
+   ]
+  },
+  "certified": true
+ },
+ {
+  "id": "ms_N43_N39",
+  "kind": "conflict",
+  "action": "refuse",
+  "norms": [
+   "N43",
+   "N39"
+  ],
+  "flags": {
+   "N43": [
+    "unconditional",
+    "conditions_dropped"
+   ],
+   "N39": [
+    "conditions_dropped"
+   ]
+  },
+  "suspect": true,
+  "status": "contradiction",
+  "witness": {
+   "ground_action": [],
+   "true_facts": []
+  },
+  "certified": true
+ }
+]

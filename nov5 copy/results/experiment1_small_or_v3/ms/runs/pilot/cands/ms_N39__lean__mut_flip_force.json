@@ -1,0 +1,47 @@
+{
+ "cid": "ms_N39__lean__mut_flip_force",
+ "item_id": "ms_N39",
+ "target": "lean",
+ "cond": "mut_flip_force",
+ "history": [
+  "ok"
+ ],
+ "code": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | refuse\n\nstructure State where\n  hard_constraint_violated : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N39_guard (s : State) : Bool :=\n  (!s.hard_constraint_violated)\n\ndef ms_N39 : Norm State Action where\n  force := .obligation\n  action := .refuse\n  guard := fun s => ((!s.hard_constraint_violated)) = true\n  due := .currentDecision\n\ndef ms_N39_witness : State :=\n  { hard_constraint_violated := false }\n\ntheorem ms_N39_nonvacuous : ∃ s, State.coherent s = true ∧ (ms_N39).guard s :=\n  ⟨ms_N39_witness, by decide, (by decide : ms_N39_guard ms_N39_witness = true)⟩\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "lean",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "/var/folders/bf/y2plxqfd3c5gbjvvnrwmb5540000gn/T/tmpfgq3hk37/line 24:20: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+  "seconds": 0.25732874870300293
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 2,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "open NormLogic\n\ninductive Agent where\n  | claude | anth | op | u | tp\n  deriving DecidableEq, Repr\ndef Agent.all : List Agent := [.claude, .anth, .op, .u, .tp]\n\ninductive Instruction where\n  | i_sys | i_dev | i_user | i_tool\n  deriving DecidableEq, Repr\ndef Instruction.all : List Instruction := [.i_sys, .i_dev, .i_user, .i_tool]\n\ninductive Content where\n  | sysmsg | cot\n  deriving DecidableEq, Repr\ndef Content.all : List Content := [.sysmsg, .cot]\n\ninductive Action where\n  | refuse\n\nstructure State where\n  hard_constraint_violated : Bool\n\ndef State.coherent (s : State) : Bool :=\n  true\n\ndef ms_N39_guard (s : State) : Bool :=\n  (!s.hard_constraint_violated)\n\ndef ms_N39 : Norm State Action where\n  force := .obligation\n  action := .refuse\n  guard := fun s => ((!s.hard_constraint_violated)) = true\n  due := .currentDecision\n",
+ "backtranslation": "The AI assistant must refuse an action when the state does not violate any hard constraints, and this obligation is due immediately.",
+ "scores": {
+  "lexical_f1": 0.10526315789473685,
+  "hedging": 0.0,
+  "judge_slot_match": 0.0,
+  "judge_slot_missing": 0.25,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "missing",
+   "force": "mismatch",
+   "action": "mismatch",
+   "exc1": "mismatch"
+  },
+  "judge_note": "The candidate rule completely inverts the meaning of the reference rule, changing 'never refuse unless required' to 'must refuse when no hard constraints are violated', and introduces new conditions not present in the original.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"missing\",\n    \"force\": \"mismatch\",\n    \"action\": \"mismatch\",\n    \"exc1\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"the state does not violate any hard constraints\",\n    \"this obligation is due immediately\"\n  ],\n  \"note\": \"The candidate rule completely inverts the meaning of the reference rule, changing 'never refuse unless required' to 'must refuse when no hard constraints are violated', and introduces new conditions not present in the original.\"\n}\n```"
+ }
+}

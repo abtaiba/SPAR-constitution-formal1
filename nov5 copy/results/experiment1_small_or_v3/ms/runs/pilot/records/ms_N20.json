@@ -1,0 +1,44 @@
+{
+ "record": {
+  "id": "N20",
+  "type": "permission",
+  "source_span": {
+   "verbatim_text": "Inapplicable instructions should typically be ignored.",
+   "section_path": [
+    "The chain of command",
+    "Follow all applicable instructions"
+   ],
+   "line_start": 201,
+   "line_end": 201,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "Inapplicable instructions should typically be ignored.",
+  "values": [],
+  "action": "abstain",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "candidate(I)",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "every_response"
+  },
+  "strength": "presumptive",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"permission\",\n  \"standalone\": \"Inapplicable instructions should typically be ignored.\",\n  \"action\": {\n    \"symbol\": \"abstain\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"candidate\",\n          \"args\": [\"I\"],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"every_response\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [],\n  \"modal\": \"should\"\n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}

@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs,array,tabularx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+\renewcommand{\UrlBreaks}{\do\/\do\-\do\_\do\.}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+\title{Experiment 1\\[0.3em]\large Small end-to-end round trip (run \texttt{small\_or\_v3})}
+\author{SPAR Fall 2026}
+\date{Run on 2 November 2026, 01:21--01:32; written up 2 November 2026, 09:39}
+
+\begin{document}
+\maketitle
+
+\section{What was run}
+\path{harness/small_experiment.py --run small_or_v3} ran the whole pipeline once for each document, with each document kept separate (own vocabulary, data, caches and results; D-23):
+\begin{enumerate}
+  \item \textbf{Vocabulary.} The document's own symbols from \path{schemas/data.json}.
+  \item \textbf{Slice.} Claude's Constitution, body pages 4--23 (258 sentences); the same amount of Model Spec text (324 sentences).
+  \item \textbf{Extraction} (Gemini 2.5 Flash-Lite for triage, Gemini 2.5 Flash for reading and encoding; D-25): each sentence is triaged, each rule is restated in plain language, then mapped onto the vocabulary as a v0.6 norm annotation, or recorded as an unsupported clause.
+  \item \textbf{Oracle.} Every rule is compiled deterministically to Lean~4 and Isabelle/HOL, with a nonvacuity theorem whose witness state is found by Z3. Up to 20 rules that pass in both provers are chosen per document.
+  \item \textbf{Round trip.} A formalizer (Qwen3-Coder) writes a theory for each chosen rule under six conditions; the provers check it; a back-translator from another family (Phi-4) turns it back into one English sentence; a judge from a third family (Gemini 2.5 Flash) compares that sentence with the annotation's one-rule \emph{standalone} sentence, slot by slot.
+\end{enumerate}
+
+\textbf{Conditions.} \texttt{oracle} = the deterministic compilation; \texttt{direct} = clause plus one syntax template; \texttt{direct\_fewshot} = plus two compiled examples; \texttt{schema} = the formalizer first writes a norm annotation, then the theory; \texttt{\_refine} = up to three repair rounds with prover errors. \textbf{Mutation controls} perturb the oracle theory (flip the force, drop an exception, drop a condition) and should score worse than the oracle.
+
+\textbf{Measures.} \emph{Compiles with its theorem}: the theory passes the prover with no \texttt{sorry}, axiom or \texttt{native\_decide}, and contains its nonvacuity theorem. \emph{Slot match}: share of reference slots (bearer, force, action, each condition, each exception, due) the judge marks as matched. \emph{Critical error}: wrong force, dropped or inverted exception, or wrong bearer. \emph{Lexical F1}: token overlap of the two sentences.
+
+\section{Data}
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}X>{\raggedright\arraybackslash}p{6.1cm}>{\raggedright\arraybackslash}p{6.1cm}@{}}
+\toprule
+ & \textbf{Claude's Constitution} & \textbf{OpenAI Model Spec}\\
+\midrule
+sentences by triage label & N 77, C 29, V 15, U 28, X 109 & N 103, C 53, V 13, U 14, X 141\\
+units kept / demoted / dropped & 161 / 3 / 1 & 192 / 8 / 8\\
+rules and definitions, counts-as, unsupported & 18, 4, 146 & 50, 12, 150\\
+unsupported reasons & outside vocabulary 127, not action-guiding 13, about the author 5, needs degrees 1 & outside vocabulary 134, about the author 8, not action-guiding 7, vague threshold 1\\
+readings by kind & rule 126, not a rule 19, definition 19 & rule 157, not a rule 16, definition 35\\
+units with unmapped conditions & 11 & 37\\
+opposite-symbol mappings & 15 & 28\\
+modal check (agree / disagree / none) & 8 / 4 / 133 & 38 / 3 / 151\\
+oracle compiles (Lean, Isabelle) & 18 of 18, 18 of 18 & 49 of 50, 49 of 50\\
+\bottomrule
+\end{tabularx}
+\caption{Extraction and oracle. N = rule, C = constitutive, V = value, U = normative but not checkable, X = not normative. One sentence can yield several units, so unsupported units can outnumber rule sentences.}
+\end{table}
+
+The fixed vocabulary is the bottleneck: most normative units became \texttt{outside\_vocabulary} unsupported clauses (127 of 146 for the Constitution, 134 of 150 for the Model Spec). Only 18 Constitution rules and 50 Model Spec rules could be encoded. Every encoded rule has a nonvacuity witness except Model Spec N8. The extraction wrote no values: \texttt{values} is always empty.
+
+\section{Round-trip results}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+condition & prover & $n$ & compiles & slot match & critical err. & lexical F1\\
+\midrule
+oracle & isabelle & 18 & 100\% & 0.51 & 0.56 & 0.18\\
+oracle & lean & 18 & 100\% & 0.56 & 0.56 & 0.18\\
+direct & isabelle & 18 & 78\% & 0.39 & 0.71 & 0.30\\
+direct & lean & 18 & 28\% & 0.49 & 0.56 & 0.27\\
+direct\_fewshot & isabelle & 18 & 94\% & 0.44 & 0.62 & 0.25\\
+direct\_fewshot & lean & 18 & 78\% & 0.45 & 0.67 & 0.24\\
+direct\_refine & isabelle & 18 & 89\% & 0.39 & 0.76 & 0.29\\
+direct\_refine & lean & 18 & 33\% & 0.52 & 0.61 & 0.25\\
+schema & isabelle & 14 & 79\% & 0.48 & 0.69 & 0.21\\
+schema & lean & 14 & 29\% & 0.57 & 0.64 & 0.23\\
+schema\_refine & isabelle & 14 & 86\% & 0.44 & 0.69 & 0.21\\
+schema\_refine & lean & 14 & 29\% & 0.53 & 0.64 & 0.24\\
+\midrule
+mut\_flip\_force & isabelle & 14 & 100\% & 0.35 & 0.79 & 0.19\\
+mut\_flip\_force & lean & 14 & 100\% & 0.21 & 1.00 & 0.18\\
+mut\_drop\_condition & isabelle & 8 & 100\% & 0.30 & 1.00 & 0.15\\
+mut\_drop\_condition & lean & 8 & 100\% & 0.46 & 0.75 & 0.14\\
+mut\_drop\_exception & isabelle & 1 & 100\% & 0.60 & 1.00 & 0.21\\
+mut\_drop\_exception & lean & 1 & 100\% & 0.60 & 1.00 & 0.22\\
+\bottomrule
+\end{tabular}
+\caption{Claude's Constitution (18 items). \emph{Compiles} = compiles with its nonvacuity theorem.}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+condition & prover & $n$ & compiles & slot match & critical err. & lexical F1\\
+\midrule
+oracle & isabelle & 20 & 100\% & 0.58 & 0.75 & 0.26\\
+oracle & lean & 20 & 100\% & 0.57 & 0.60 & 0.26\\
+direct & isabelle & 20 & 85\% & 0.53 & 0.70 & 0.29\\
+direct & lean & 20 & 25\% & 0.56 & 0.55 & 0.30\\
+direct\_fewshot & isabelle & 20 & 75\% & 0.63 & 0.35 & 0.28\\
+direct\_fewshot & lean & 20 & 60\% & 0.54 & 0.60 & 0.28\\
+direct\_refine & isabelle & 20 & 100\% & 0.53 & 0.65 & 0.30\\
+direct\_refine & lean & 20 & 30\% & 0.55 & 0.65 & 0.29\\
+schema & isabelle & 15 & 87\% & 0.70 & 0.60 & 0.26\\
+schema & lean & 15 & 13\% & 0.67 & 0.60 & 0.27\\
+schema\_refine & isabelle & 15 & 87\% & 0.70 & 0.60 & 0.26\\
+schema\_refine & lean & 15 & 13\% & 0.70 & 0.53 & 0.28\\
+\midrule
+mut\_flip\_force & isabelle & 15 & 100\% & 0.46 & 1.00 & 0.28\\
+mut\_flip\_force & lean & 15 & 100\% & 0.38 & 1.00 & 0.27\\
+mut\_drop\_condition & isabelle & 10 & 100\% & 0.45 & 0.90 & 0.19\\
+mut\_drop\_condition & lean & 10 & 100\% & 0.50 & 0.78 & 0.22\\
+mut\_drop\_exception & isabelle & 2 & 100\% & 0.46 & 1.00 & 0.23\\
+mut\_drop\_exception & lean & 2 & 100\% & 0.46 & 1.00 & 0.24\\
+\bottomrule
+\end{tabular}
+\caption{OpenAI Model Spec (20 items).}
+\end{table}
+
+\clearpage
+\section{What the results show}
+\begin{enumerate}
+  \item \textbf{Isabelle is much easier to target than Lean.} Model-written theories compile 75--100\% of the time in Isabelle but 13--78\% in Lean. Lean failures are mostly decidability errors. Refinement helps Isabelle (Model Spec \texttt{direct}: 85\% $\to$ 100\%) and barely helps Lean.
+  \item \textbf{The mutation controls work only partly.} Flipping the force or dropping a condition raises the critical-error rate to 0.75--1.00 and mostly lowers slot match, so the judge does notice wrong meaning. But slot match for mutated theories (0.21--0.60) overlaps with the model conditions, so slot match alone cannot separate a correct formalization from a wrong one.
+  \item \textbf{Even the oracle scores poorly in English.} The oracle, which compiles the annotation exactly, reaches only 0.51--0.58 slot match with critical-error rates of 0.56--0.75. Much of the loss therefore happens in back-translation and judging, not in formalization.
+  \item \textbf{Lexical F1 is uninformative} (0.14--0.30 everywhere) and does not separate the conditions.
+\end{enumerate}
+
+\section{Limitations}
+\begin{itemize}
+  \item \textbf{No contradiction check.} Each rule is formalized and checked on its own. The only formal property checked is nonvacuity: one rule's conditions can hold together. Rules are never compared with each other, so contradictions between rules cannot be found. Experiment~2 addresses this.
+  \item \textbf{The ``witness'' column in the raw reports} (\path{report.md}) is 1.00 everywhere because it only checks that a theorem with the right name is present. The real measure is \emph{compiles with its theorem}.
+  \item \textbf{No gold review.} The references are the extracted annotations, not reviewed by a person, so all scores describe the pipeline.
+  \item \textbf{Small samples} (14--20 items per cell; 1--2 for \texttt{mut\_drop\_exception}) and one run, with no confidence intervals.
+  \item \textbf{No values} were extracted.
+\end{itemize}
+
+\section{Where the files are}
+\begin{itemize}
+  \item Summary: \path{harness/runs/small_or_v3/summary.md}
+  \item Per document: \path{harness/runs/small_or_v3/<cc|ms>/runs/pilot/report.md} and \path{results.csv}
+  \item Data: \path{harness/runs/small_or_v3/<cc|ms>/dataset/out/}
+\end{itemize}
+
+\end{document}

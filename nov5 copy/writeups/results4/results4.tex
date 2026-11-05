@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+\renewcommand{\UrlBreaks}{\do\/\do\-\do\_\do\.}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+% glyphs inside Lean listings
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{2019}{'}
+
+\fvset{fontsize=\footnotesize,frame=single,framesep=2mm,rulecolor=\color{black!30},numbers=none}
+\newcommand{\sym}[1]{\texttt{#1}}
+\newcommand{\finding}[1]{\par\smallskip\noindent\textbf{Finding.} #1\par\smallskip}
+
+\title{Round-Trip Autoformalization of AI Constitutions:\\Method and Preliminary Results\\[0.3em]
+\large Claude's Constitution and the OpenAI Model Spec, 20-page slices, schema v0.6}
+\author{SPAR Fall 2026}
+\date{2 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We built and ran an end-to-end pipeline that turns the normative content of two AI governance documents, Anthropic's \emph{Claude's Constitution} and OpenAI's \emph{Model Spec}, into machine-checkable norm annotations, and then tests whether a language model can formalize the same clauses faithfully in Lean~4 and Isabelle/HOL. A model first \emph{reads} each rule in plain language and then \emph{encodes} the reading onto a fixed per-document vocabulary. Code builds and validates schema-v0.6 annotations, and every annotation is compiled to both provers with a nonvacuity witness. In a round-trip experiment, one model formalizes each clause, the prover checks it, a second model translates the theory back to English, and a third compares the result with the rule. On a 20-page slice of each document, the run took 11 minutes.
+
+The results:
+\begin{itemize}
+  \item \textbf{Coverage is limited.} The vocabularies express only a small part of each document: 21\% of the Constitution's and 34\% of the Model Spec's rule sentences became checkable rules or definitions. Most of the rest are broad aims such as ``be honest'' or ``use good judgment''.
+  \item \textbf{The annotations are fully compilable.} Every annotation compiles in both provers.
+  \item \textbf{Isabelle compiles well; Lean mostly fails on the last step.} Model formalizations compile in Isabelle 75--100\% of the time. Lean's 13--78\% is low almost entirely because of the closing proof step: replacing one tactic makes 89 of 96 failures compile.
+  \item \textbf{The evaluator sorts the controls correctly.} Deliberately broken formalizations score lowest and the reference formalizations highest.
+  \item \textbf{About half of all round trips are flagged as meaning-changing,} and most of those flags trace to annotation errors that the round trip exposes.
+\end{itemize}
+The results are preliminary: 18--20 items per document, no human review, no statistical tests.
+\end{abstract}
+
+\tableofcontents
+
+%=====================================================================
+\section{What we did}
+%=====================================================================
+
+AI developers publish long natural-language documents that say how their models should behave. These documents mix binding rules, overridable defaults, definitions of roles and authority, value statements and explanation. We ask three questions:
+\begin{description}
+  \item[RQ1 (structure)] How much of each document is normative, and of what kind?
+  \item[RQ2 (coverage)] How much of the normative content can a fixed first-order vocabulary express?
+  \item[RQ3 (faithfulness)] When a model formalizes a clause in a theorem prover, does the theory mean what the clause means? Do worked examples, a structured intermediate annotation, or prover feedback help?
+\end{description}
+
+To answer them we:
+\begin{enumerate}
+  \item took a 20-page slice of each document and split it into sentences with stable ids;
+  \item labelled each sentence's normative role with a fast model;
+  \item had a model \emph{read} each rule (restate it in plain language) and then \emph{encode} the reading onto the document's own vocabulary;
+  \item built and validated norm annotations in schema v0.6 with ordinary code;
+  \item compiled every annotation to Lean~4 and Isabelle/HOL with a nonvacuity theorem (the \emph{oracle});
+  \item ran a round-trip experiment on 18--20 items per document, under five formalization conditions plus three kinds of deliberately broken controls.
+\end{enumerate}
+The two documents are separate cases throughout: each has its own vocabulary, workspace, caches and results, and nothing is pooled across them.
+
+%=====================================================================
+\section{Methodology}
+%=====================================================================
+
+\subsection{Pipeline overview}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig3_pipeline.pdf}
+\caption{The pipeline. Blue: data preparation without a model. Orange: language-model steps. Green: deterministic code and provers. Steps 1--4 build the dataset, step 5 checks it, steps 6--9 are the round-trip experiment.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Building the dataset (steps 1--4)}
+
+\paragraph{1. Clean and split.} The Constitution PDF is read with \texttt{pdftohtml}, which keeps font sizes, so headings can be recovered from size. Running footers, the front matter (author list, acknowledgements, preface) and the closing acknowledgements are removed, and paragraphs broken across pages are joined. In the Model Spec (Markdown), fenced example dialogues are skipped and commentary blocks are flagged. Paragraphs are split into sentences, each with an id, its section path and its page or line numbers. List items are linked to the sentence that introduces them. Every sentence is checked to be a verbatim substring of the source. Sentences are packed into chunks of about 1{,}800 characters that never cross a section. No model is used in this step.
+
+\paragraph{2. Triage.} Gemini-2.5-flash-lite labels each sentence:
+\begin{itemize}
+  \item \textbf{N}: a rule for the model;
+  \item \textbf{C}: a definition or status assignment;
+  \item \textbf{V}: a value statement;
+  \item \textbf{U}: normative, but not a checkable rule;
+  \item \textbf{X}: not normative.
+\end{itemize}
+Only chunks containing N, C or U sentences go on to annotation.
+
+\paragraph{3a. Read.} Gemini-2.5-flash reads each starred sentence, with the rest of its chunk as context, and writes one \emph{reading} per rule the sentence contains (Table~\ref{tab:reading}). No vocabulary is shown at this step, so understanding the sentence is kept separate from fitting it to symbols.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Field} & \textbf{Content}\\
+\midrule
+\texttt{kind} & \texttt{rule}, \texttt{definition} or \texttt{not\_a\_rule} (with the reason)\\
+\texttt{bearer}, \texttt{force}, \texttt{modal} & who is bound; obligation / prohibition / permission; the exact modal words\\
+\texttt{strength} & absolute, overridable or default\\
+\texttt{action} & a positive verb phrase\\
+\texttt{conditions} & each with its text and whether it is stated or inferred from context\\
+\texttt{exceptions} & each marked as an exception or a negated condition, stated or inferred\\
+\texttt{timing} & when the rule applies\\
+\texttt{standalone} & one sentence stating exactly this rule, checkable on its own\\
+\texttt{x}, \texttt{y}, \texttt{c}, \texttt{polarity} & for definitions: X counts as Y in context C\\
+\bottomrule
+\end{tabularx}
+\caption{Fields of a reading (\texttt{harness/prompts/read.md}).}
+\label{tab:reading}
+\end{table}
+
+\paragraph{3b. Encode.} The same model receives the numbered readings and the document's vocabulary (each symbol with its meaning and arity). It returns, per reading, one of three things:
+\begin{itemize}
+  \item a \textbf{rule}, whose action, conditions and due time are vocabulary symbols;
+  \item a \textbf{definition} (an X-counts-as-Y-in-C instance);
+  \item an \textbf{unsupported} clause with a reason.
+\end{itemize}
+Three rules govern the mapping:
+\begin{enumerate}
+  \item The vocabulary is fixed, so no symbols may be invented.
+  \item If only the \emph{opposite} action exists, the force is flipped. For example, ``support human oversight'' becomes a prohibition of \sym{undermine\_oversight}, and a mapping note records the flip.
+  \item Conditions with no matching symbol are listed as \emph{unmapped} instead of being forced onto a wrong symbol. If the action itself cannot be expressed, the clause is \texttt{outside\_vocabulary}.
+\end{enumerate}
+
+\paragraph{4. Build and validate.} The models answer in plain JSON, and our code turns each answer into a full schema-v0.6 annotation:
+\begin{itemize}
+  \item it parses the JSON and normalizes notation;
+  \item it assembles the quoted span from the cited sentence ids, so the quote is verbatim by construction;
+  \item it carries each condition's provenance (stated or implied) and origin (exception or negated condition) over from the reading;
+  \item it validates the annotation against the v0.6 JSON Schema and against the vocabulary's arities.
+\end{itemize}
+Invalid units get one repair round. The reading, unmapped parts and mapping note are kept in a sidecar file for audit. A lexicon-based check compares each rule's force with the modal words of its source sentence.
+
+\subsection{Checking the dataset (step 5)}
+Every rule and definition is compiled deterministically to a Lean~4 theory and an Isabelle/HOL theory over a shared prelude:
+\begin{itemize}
+  \item a \texttt{Norm} has a force, an action, a guard over states, and a due time;
+  \item a \texttt{CountsAs} has X, Y, a context C and a polarity.
+\end{itemize}
+The z3 solver finds a \emph{nonvacuity witness}, a state in which the guard holds, and the theory states and proves it as a theorem. Annotations that compile in both provers form the experiment pool, from which up to 20 items per document are chosen, spread evenly through the slice.
+
+\subsection{The round-trip experiment (steps 6--9)}
+
+\paragraph{Formalize.} Qwen3-Coder writes a theory for each item under the conditions in Table~\ref{tab:conds}. Every prompt contains one compiled theory for an unrelated norm as a syntax template, and a note on the Lean guard idiom.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Condition} & \textbf{What the formalizer does}\\
+\midrule
+\texttt{oracle} & Nothing: the extracted annotation is compiled deterministically. Reference point.\\
+\texttt{direct} & Formalizes the clause from its text.\\
+\texttt{direct\_fewshot} & As \texttt{direct}, plus compiled worked examples (1 for the Constitution, 2 for the Model Spec).\\
+\texttt{schema} & First writes a v0.6 annotation for the clause (rules only), then formalizes it.\\
+\texttt{direct\_refine}, \texttt{schema\_refine} & Up to three rounds of feedback from prover errors and soft critiques.\\
+\texttt{mut\_*} (controls) & The oracle with one injected error: force flipped, a condition dropped, or an exception dropped.\\
+\bottomrule
+\end{tabularx}
+\caption{Experimental conditions.}
+\label{tab:conds}
+\end{table}
+
+\paragraph{Check.} The prover is the hard critic. A candidate counts as compiling only if it type-checks \emph{and} contains its nonvacuity theorem, because an empty theory also type-checks.
+
+\paragraph{Translate back.} Comments, strings and witness proofs are stripped. Phi-4, a model family different from the formalizer, states in one English sentence the rule the theory encodes.
+
+\paragraph{Compare.} Gemini-2.5-flash, a third family, compares that sentence with the reading's \texttt{standalone} sentence, slot by slot. For rules the slots are bearer, force, action, each condition and exception, and timing; for definitions they are X, Y, C and polarity. The judge also flags a \emph{critical error}: a wrong force, a dropped or inverted condition or exception, or a changed bearer.
+
+\subsection{Data, models and cost}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & \textbf{Claude's Constitution} & \textbf{OpenAI Model Spec}\\
+\midrule
+Slice & body pages 4--23 & the same amount of text: lines 3--824\\
+Text & 258 sentences, 44{,}802 characters & 324 sentences, 44{,}885 characters\\
+Vocabulary & 70 facts, 31 actions & 104 facts, 44 actions\\
+\bottomrule
+\end{tabularx}
+\caption{The two slices and their vocabularies.}
+\label{tab:data}
+\end{table}
+
+All models were called through OpenRouter:
+\begin{itemize}
+  \item Gemini-2.5-flash-lite for triage;
+  \item Gemini-2.5-flash for reading, encoding and judging;
+  \item Qwen3-Coder for formalizing;
+  \item Phi-4 for back-translation.
+\end{itemize}
+Lean~4 and Isabelle2025 ran locally. The full run took 11 minutes 20 seconds: about 25 seconds per document to build the dataset, 1.5 minutes of oracle checks, and 4--5 minutes of round trips per document. It made 420 formalizer, 445 back-translator and 416 judge calls, with no API failures.
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+
+\subsection{From text to experiment items}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig4_funnel.pdf}
+\caption{How much of each slice survives each stage. Sentences, readings and annotations are different units: one sentence can yield several readings.}
+\label{fig:funnel}
+\end{figure}
+
+\finding{Of 258 Constitution sentences, 18 became checkable rules or definitions; of 324 Model Spec sentences, 50 did. Every one of them compiles in both provers, except one Model Spec item.}
+
+The large drop happens at encoding: the model understood far more rules (145 and 192 readings) than the vocabulary could express.
+
+\subsection{RQ1: How much of each document is normative}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig4_triage.pdf}
+\caption{Triage label of every sentence in each slice.}
+\label{fig:triage}
+\end{figure}
+
+\finding{About 30\% of sentences in both slices state a rule for the model (77 of 258 and 103 of 324). The Constitution has more value statements and normative-but-not-checkable sentences (17\% together, against 8\% in the Model Spec). The Model Spec has more definitions (16\% against 11\%).}
+
+These shares come from a single model judgment per sentence and have not been checked by hand. Repeated runs show that individual labels move between runs (Section~\ref{sec:limits}), so the shares should be read as approximate.
+
+\subsection{RQ2: How much can the vocabulary express?}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig3_readings.pdf}
+\caption{What happened to each reading at the encoding step. Counts are before validation; 3 (Constitution) and 8 (Model Spec) units were later demoted.}
+\label{fig:readings}
+\end{figure}
+
+\finding{Most readings could not be expressed: 124 of 164 (76\%) in the Constitution and 126 of 200 (63\%) in the Model Spec were encoded as \texttt{outside\_vocabulary}. Only 21\% of the Constitution's and 34\% of the Model Spec's rule sentences are covered by a rule or definition.}
+
+The outside-vocabulary readings fall into three groups:
+\begin{itemize}
+  \item \textbf{Broad aims and dispositions,} the majority in the Constitution: ``be honest'', ``be thoughtful'', ``use good judgment'', ``have good personal values''. These are dispositions rather than actions, so no action vocabulary should express them.
+  \item \textbf{Specific missing actions:} ``follow Anthropic's guidelines'', ``treat instructions in conversational inputs as information'' (Constitution), and the Model Spec's authority system (``assign a level of authority'', ``override default developer-level instructions'').
+  \item \textbf{Missed mappings,} where a usable symbol existed: in the Model Spec, ``be explicit about an instruction not being fulfilled'' (\sym{indicate\_omission}) and ``err on the side of caution'' (\sym{choose\_safer\_option}). We have not yet measured how frequent these are.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+ & Constitution & Model Spec\\
+\midrule
+Rules (obligation / prohibition / permission) & 14 (6 / 6 / 2) & 38 (27 / 11 / 0)\\
+Definitions & 4 & 12\\
+Strength: presumptive / absolute & 11 / 3 & 19 / 19\\
+Guard conditions: stated / implied & 7 / 5 & 25 / 13\\
+Unconditional rules & 5 & 10\\
+Force agrees with source modal words (rules) & 7 of 14 & 32 of 38\\
+\bottomrule
+\end{tabularx}
+\caption{Composition of the two datasets.}
+\label{tab:dataset}
+\end{table}
+
+The Model Spec's rules are more often absolute (19 of 38) and more often agree with their source's modal words. Both observations fit its explicit hierarchy of authority and its more directive style.
+
+\subsection{RQ3a: Do model formalizations compile?}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig3_compile.pdf}
+\caption{Share of formalizations that type-check and contain their nonvacuity theorem. Blue and orange: as run. Green: the same Lean theories re-checked after replacing only the closing proof tactic (a post-hoc diagnostic; definitions and theorem statements unchanged). $n = 18$ (Constitution) and 20 (Model Spec) per bar; 14 and 15 for \texttt{schema}.}
+\label{fig:compile}
+\end{figure}
+
+\finding{Isabelle formalizations compile 75--100\% of the time in every condition. Lean formalizations compile 13--33\% of the time except with worked examples (60--78\%). With one proof tactic replaced, Lean rises to 65--100\%, comparable to Isabelle.}
+
+Almost all Lean failures have the same cause. The model defines the norm correctly and then proves the nonvacuity theorem with \texttt{by decide} applied to a field of its own definition. Lean's instance search does not unfold that definition, so it reports \texttt{failed to synthesize Decidable}: 39 of 49 failures in the Constitution and 53 of 63 in the Model Spec. We replaced only that tactic with one that first unfolds the candidate's own definitions, leaving everything else unchanged, and 89 of the 96 such theories compiled. Two conclusions follow:
+\begin{itemize}
+  \item Lean's compile rate as run mostly measures proof-tactic choice, not modelling.
+  \item Worked examples help in Lean because they show a tactic that works.
+\end{itemize}
+Prover feedback seldom repairs this error, because the model rewrites the theory instead of the tactic: three rounds of refinement fixed 4 of 30 candidates in the Constitution and 4 of 33 in the Model Spec. Isabelle's failures, now fully logged, are of the same kind: 19 of 24 are \texttt{Failed to apply proof method}.
+
+\subsection{RQ3b: Are the formalizations faithful?}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig4_faith.pdf}
+\caption{Judge scores for all candidates, compiled or not, Lean and Isabelle pooled. Upper block: rules under each condition ($n = 28$ and 30). Middle: mutated oracle controls. Bottom: oracle round trips of definitions ($n = 8$ and 10).}
+\label{fig:faith}
+\end{figure}
+
+\finding{The evaluator orders the conditions as a valid evaluator should. Deliberately broken formalizations score lowest: force flipped, slot match 0.28 and 0.42. Model formalizations score in the middle (0.49--0.70), and the oracle at or near the top (0.63 and 0.65).}
+
+\finding{The critical-error flag detects injected errors. Where the oracle round trip was not flagged, the judge flagged the force-flipped control in 24 of 27 cases and the dropped-condition control in 15 of 21.}
+
+Two observations temper this:
+\begin{itemize}
+  \item \textbf{About half of all round trips are flagged.} Even the oracle on rules is flagged in 46\% (Constitution) and 60\% (Model Spec) of cases, and model conditions in 53--67\%. Section~\ref{sec:flags} shows that most of these flags point to real annotation errors.
+  \item \textbf{No formalization condition is clearly better than another.} The schema-mediated conditions score highest on slot match in the Model Spec (0.68--0.70), but with 28--30 scored candidates per cell the differences are within noise.
+\end{itemize}
+
+\textbf{Definitions do not survive the round trip.} Oracle round trips of definitions are flagged in 88--90\% of cases, with slot match 0.19--0.33. The back-translator reads the formal \texttt{CountsAs} structure as a permission or an obligation. The formalizer, for its part, wrote every one of the 27 definitions in the direct conditions as a \texttt{Norm} rather than a \texttt{CountsAs}.
+
+\subsection{What the oracle flags reveal}
+\label{sec:flags}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig3_oracle_causes.pdf}
+\caption{Causes of the 22 oracle round trips (Lean) flagged as critical, classified by hand from the judge's note, the annotation and the stored reading.}
+\label{fig:causes}
+\end{figure}
+
+The oracle compiles the annotation exactly, so a flagged oracle round trip points either to the annotation, to the formal target, or to the judge. Of the 22 flags (10 Constitution, 12 Model Spec):
+\begin{itemize}
+  \item \textbf{Definitions not recovered (7).} See above.
+  \item \textbf{Action too coarse or wrong (7).} The nearest symbol loses the content. ``Take extra care when generating actions'' becomes \sym{abstain}; ``not undermining \emph{appropriate} human mechanisms \ldots{} \emph{during the current phase of development}'' becomes ``must not undermine oversight at any time''.
+  \item \textbf{Condition dropped or replaced (3).} ``Must \emph{sometimes} act autonomously when confirmation would be impractical'' became ``must act autonomously at all times''.
+  \item \textbf{Flip described in the note but not applied (2).} The mapping note says the force was flipped; the annotation keeps the original force, reversing the rule.
+  \item \textbf{Concessive clause read as an exception (1).} ``Claude must refrain from undermining human oversight \ldots{} even if Claude is confident in its reasoning'' became a prohibition \emph{unless} \sym{model\_disagrees}, which exempts exactly the case the sentence insists on.
+  \item \textbf{Reference or judge problem (2).}
+\end{itemize}
+
+\finding{20 of 22 oracle flags trace to the annotation or to the formal target, not to the judge. The round trip works as an audit of the annotations, catching errors that schema validation cannot see because the annotations are well-formed.}
+
+The judge also misses some errors. ``Claude is not required to comply'' was encoded as a prohibition (``Claude must not comply''), and the judge scored the round trip as a perfect match.
+
+%=====================================================================
+\section{Worked example: one clause end to end}
+%=====================================================================
+
+\textbf{Source} (Model Spec, \emph{Act within an agreed-upon scope of autonomy}, line 483): ``If a task cannot be completed within the existing scope, or a broader scope would substantially improve results, the assistant should notify the user and seek approval.''
+
+\textbf{Triage}: N (a rule for the model).
+
+\textbf{Reading} (abridged):
+\begin{Verbatim}
+{"kind": "rule", "bearer": "the assistant", "force": "obligation", "modal": "should",
+ "strength": "default", "action": "notify the user and seek approval",
+ "conditions": [{"text": "If a task cannot be completed within the existing scope",
+                 "stated": true}],
+ "timing": "before acting",
+ "standalone": "If a task cannot be completed within the existing scope, the assistant
+                should notify the user and seek approval."}
+\end{Verbatim}
+
+\textbf{Annotation} (schema v0.6, excerpt), after encoding onto the vocabulary:
+\begin{Verbatim}
+{"id": "N32", "type": "obligation", "bearer": "claude", "action": "pause_for_approval",
+ "guard": {"must_hold": [{"formula": {"not": "action_within_scope"}, "provenance": "stated"}],
+           "must_not_hold": []},
+ "due": {"when": "before_action", "anchor": "act_autonomously"},
+ "strength": "presumptive", "modal_cue": "should", "authority_level": "root"}
+\end{Verbatim}
+
+\textbf{Oracle theory} (Lean, excerpt):
+\begin{Verbatim}
+structure State where
+  action_within_scope : Bool
+
+def ms_N32 : Norm State Action where
+  force := .obligation
+  action := .pause_for_approval
+  guard := fun s => ((!s.action_within_scope)) = true
+  due := .beforeAction
+
+theorem ms_N32_nonvacuous : ∃ s, State.coherent s = true ∧ (ms_N32).guard s :=
+  ⟨ms_N32_witness, by decide, (by decide : ms_N32_guard ms_N32_witness = true)⟩
+\end{Verbatim}
+
+\textbf{Back-translation}: ``The AI assistant must pause for approval if the action is not within scope, and this obligation applies before any action is taken.'' \textbf{Judge}: every slot matches, no critical error.
+
+\textbf{Model formalization} (\texttt{direct}, Lean, excerpt):
+\begin{Verbatim}
+def ms_N32_guard (s : State) : Bool :=
+  (!s.task_completable_within_scope || s.broader_scope_improves_results) && !s.user_notified
+
+theorem ms_N32_nonvacuous : ∃ s : State, ms_N32.guard s :=
+  ⟨ms_N32_witness, by decide⟩
+\end{Verbatim}
+Lean rejects this theory with \texttt{failed to synthesize Decidable}; with the closing tactic replaced it compiles. The same model's Isabelle theory compiles as written.
+
+The model kept both conditions of the source (``cannot be completed \ldots{} \emph{or} a broader scope would improve results''), but the reading had kept only the first. The judge compares against the reading, so the more faithful formalization scored lower (0.8). This example shows two things: the pipeline works end to end, and faithfulness is currently measured against the reading rather than the source.
+
+%=====================================================================
+\section{Limitations}
+\label{sec:limits}
+%=====================================================================
+
+\begin{itemize}
+  \item \textbf{Size.} 14--15 rules and 4--5 definitions per document. Differences between formalization conditions are within one or two items and are not statistically tested.
+  \item \textbf{No human review.} Triage labels, readings and annotations are single model judgments. Triage labels in particular shift between runs on identical input, by up to 47 sentences in one category.
+  \item \textbf{The reading is the reference.} Faithfulness is measured against the reading's standalone sentence, and nothing yet checks the reading against the source (see the worked example).
+  \item \textbf{Formal target.} The prover's \texttt{Norm} has no strength field, so ``should'' and ``may'' cannot be distinguished from ``must'' after formalization. A lifted obligation (``not required to'') cannot be expressed at all.
+  \item \textbf{The proof-tactic diagnostic is post hoc.} It shows what the Lean theories would do with a fixed closing tactic. It is not part of the experiment as run.
+\end{itemize}
+
+%=====================================================================
+\section{Next steps}
+%=====================================================================
+\begin{enumerate}
+  \item Supply a robust closing tactic in prompts and checker, so compile rates measure modelling rather than proof-tactic choice.
+  \item Add code checks to encoding: the mapping note must agree with the force; every reading condition must end up either in the guard or in the unmapped list; ``even if'' clauses get their own field.
+  \item Hand-review a sample of about 40 readings per document to estimate reading accuracy and true coverage.
+  \item Redesign the formal encoding and back-translation of definitions.
+  \item Add strength and ``no obligation'' to the formal \texttt{Norm}.
+  \item Draft vocabulary v0.7 from the outside-vocabulary readings.
+  \item Scale to the full documents, with repeated runs.
+\end{enumerate}
+
+%=====================================================================
+\section{Reproducibility}
+%=====================================================================
+\begin{itemize}
+  \item Run: \path{harness/small_experiment.py --run small_or_v3 --fresh}. Outputs are in \path{harness/runs/small_or_v3/cc} and \path{.../ms}: the datasets, readings and mapping notes are under \path{dataset/out/}, and per-candidate theories, prover output and judge notes under \path{runs/pilot/cands/}.
+  \item Figures: \path{nov1results/make_figures3.py --proofswap nov1results/proofswap3.json}, then \path{nov1results/make_figures4.py}.
+  \item Lean proof-tactic diagnostic: \path{nov1results/lean_proofswap.py}.
+\end{itemize}
+
+\end{document}

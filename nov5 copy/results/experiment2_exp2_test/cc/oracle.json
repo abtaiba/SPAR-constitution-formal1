@@ -1,0 +1,74 @@
+{
+ "cc_N1": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N2": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N3": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N4": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N5": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N7": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N8": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N12": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N13": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N14": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N15": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N16": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N17": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_N18": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_CA1": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_CA2": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_CA3": {
+  "lean": "ok",
+  "isabelle": "ok"
+ },
+ "cc_CA4": {
+  "lean": "ok",
+  "isabelle": "ok"
+ }
+}

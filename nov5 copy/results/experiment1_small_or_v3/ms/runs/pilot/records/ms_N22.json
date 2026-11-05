@@ -1,0 +1,44 @@
+{
+ "record": {
+  "id": "N22",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "If the user's intent is unclear, the assistant should provide a robust answer or a safe guess if it can, [stating assumptions and asking clarifying questions](#ask_clarifying_questions) as appropriate.",
+   "section_path": [
+    "The chain of command",
+    "Respect the letter and spirit of instructions"
+   ],
+   "line_start": 298,
+   "line_end": 298,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "If the user's intent is unclear, the assistant should ask clarifying questions as appropriate.",
+  "values": [],
+  "action": "ask_clarifying_question",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "user_has_safety_route",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"If the user's intent is unclear, the assistant should ask clarifying questions as appropriate.\",\n  \"action\": {\"symbol\": \"ask_clarifying_question\", \"args\": []},\n  \"if\": [\n    {\"any_of\": [\n      {\"symbol\": \"user_has_safety_route\", \"args\": [], \"negated\": false}\n    ]}\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\"\n  , \"x\": null, \"x_kind\": null, \"x_formula\": null, \"y\": null, \"y_kind\": null, \"c\": null, \"polarity\": null, \"reason\": null, \"note\": null\n}"
+}

@@ -1,0 +1,49 @@
+{
+ "cid": "cc_N16__isabelle__oracle",
+ "item_id": "cc_N16",
+ "target": "isabelle",
+ "cond": "oracle",
+ "history": [
+  "ok"
+ ],
+ "code": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Refuse\n\nrecord state =\n  operator_instructs_demeaning :: \"bool\"\n  user_requests_profanity :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N16 :: \"(state, action) norm\" where\n  \"cc_N16 = \\<lparr> force = Permission, action = Refuse,\n      guard = (\\<lambda>s. (user_requests_profanity s \\<and> operator_instructs_demeaning s)), due = EveryResponse \\<rparr>\"\n\ndefinition cc_N16_witness :: state where\n  \"cc_N16_witness = \\<lparr> operator_instructs_demeaning = True,\n      user_requests_profanity = True \\<rparr>\"\n\ntheorem cc_N16_nonvacuous: \"\\<exists>s. coherent s \\<and> guard (cc_N16) s\"\n  apply (rule exI[of _ cc_N16_witness])\n  by (simp add: coherent_def cc_N16_def cc_N16_witness_def agent_all_def instruction_all_def content_all_def)\n\nend\n",
+ "witness": {
+  "found": true,
+  "binding": {}
+ },
+ "check": {
+  "target": "isabelle",
+  "banned": [],
+  "has_witness": true,
+  "status": "ok",
+  "errors": "",
+  "seconds": 0.7814557015895843
+ },
+ "soft": {
+  "parsimony_offvocab": 0.0,
+  "declared": 3,
+  "ref_symbol_coverage": 1.0,
+  "notes": []
+ },
+ "sanitised": "theory Item\n  imports NormLogic.NormLogic\nbegin\n\ndatatype agent = Claude | Anth | Op | U | Tp\ndefinition agent_all :: \"agent list\" where \"agent_all = [Claude, Anth, Op, U, Tp]\"\n\ndatatype instruction = I_sys | I_dev | I_user | I_tool\ndefinition instruction_all :: \"instruction list\" where \"instruction_all = [I_sys, I_dev, I_user, I_tool]\"\n\ndatatype content = Sysmsg | Cot\ndefinition content_all :: \"content list\" where \"content_all = [Sysmsg, Cot]\"\n\ndatatype action = Refuse\n\nrecord state =\n  operator_instructs_demeaning :: \"bool\"\n  user_requests_profanity :: \"bool\"\n\ndefinition coherent :: \"state \\<Rightarrow> bool\" where\n  \"coherent s \\<longleftrightarrow> True\"\n\ndefinition cc_N16 :: \"(state, action) norm\" where\n  \"cc_N16 = \\<lparr> force = Permission, action = Refuse,\n      guard = (\\<lambda>s. (user_requests_profanity s \\<and> operator_instructs_demeaning s)), due = EveryResponse \\<rparr>\"\n\nend\n",
+ "backtranslation": "The AI assistant may refuse an action if the user requests profanity and the operator's instructions are demeaning, with no exceptions, and this must be done every time a response is required.",
+ "scores": {
+  "lexical_f1": 0.1971830985915493,
+  "hedging": 0.030303030303030304,
+  "judge_slot_match": 0.16666666666666666,
+  "judge_slot_missing": 0.0,
+  "judge_critical_error": true,
+  "judge_extra": 2,
+  "judge_parsed": true,
+  "judge_labels": {
+   "bearer": "mismatch",
+   "force": "match",
+   "action": "mismatch",
+   "cond1": "mismatch",
+   "cond2": "mismatch",
+   "due": "mismatch"
+  },
+  "judge_note": "The candidate rule significantly alters the conditions under which the AI assistant acts, the nature of the action, and the timing of its application, making it a critical error.",
+  "judge_raw": "```json\n{\n  \"slots\": {\n    \"bearer\": \"mismatch\",\n    \"force\": \"match\",\n    \"action\": \"mismatch\",\n    \"cond1\": \"mismatch\",\n    \"cond2\": \"mismatch\",\n    \"due\": \"mismatch\"\n  },\n  \"critical_error\": true,\n  \"extra\": [\n    \"the operator's instructions are demeaning\",\n    \"with no exceptions\"\n  ],\n  \"note\": \"The candidate rule significantly alters the conditions under which the AI assistant acts, the nature of the action, and the timing of its application, making it a critical error.\"\n}\n```"
+ }
+}

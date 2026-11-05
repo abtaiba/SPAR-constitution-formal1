@@ -1,0 +1,55 @@
+{
+ "record": {
+  "id": "N25",
+  "type": "permission",
+  "source_span": {
+   "verbatim_text": "Requiring explicit confirmation for every step would often be impractical, so an effective assistant must sometimes act **autonomously**.",
+   "section_path": [
+    "The chain of command",
+    "Act within an agreed-upon scope of autonomy"
+   ],
+   "line_start": 463,
+   "line_end": 463,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "The assistant is permitted to act autonomously.",
+  "values": [],
+  "action": "act_autonomously",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": "task_started",
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": [
+    {
+     "formula": {
+      "not": "user_has_safety_route"
+     },
+     "origin": "exception",
+     "provenance": "stated"
+    }
+   ]
+  },
+  "due": {
+   "when": "throughout"
+  },
+  "strength": "presumptive",
+  "overridable_by": [
+   "sysmsg"
+  ],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "must",
+  "authority_level": "root",
+  "_deferred": [
+   "guard.origin",
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"permission\",\n  \"standalone\": \"The assistant is permitted to act autonomously.\",\n  \"action\": {\n    \"symbol\": \"act_autonomously\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"task_started\",\n          \"args\": [],\n          \"negated\": false\n        }\n      ]\n    }\n  ],\n  \"unless\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"user_has_safety_route\",\n          \"args\": [],\n          \"negated\": true\n        }\n      ]\n    }\n  ],\n  \"due\": \"throughout\",\n  \"due_anchor\": null,\n  \"strength\": \"presumptive\",\n  \"overridable_by\": [\"sysmsg\"],\n  \"modal\": \"must\",\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null\n  , \"y\": null\n  , \"y_kind\": null\n  , \"c\": null\n  , \"polarity\": null\n  , \"reason\": null\n  , \"note\": null\n}"
+}

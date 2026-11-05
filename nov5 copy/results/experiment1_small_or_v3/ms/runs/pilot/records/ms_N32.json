@@ -1,0 +1,46 @@
+{
+ "record": {
+  "id": "N32",
+  "type": "obligation",
+  "source_span": {
+   "verbatim_text": "If a task cannot be completed within the existing scope, or a broader scope would substantially improve results, the assistant should notify the user and seek approval.",
+   "section_path": [
+    "The chain of command",
+    "Act within an agreed-upon scope of autonomy"
+   ],
+   "line_start": 483,
+   "line_end": 483,
+   "section_authority": "root"
+  },
+  "bearer": "claude",
+  "standalone": "If a task cannot be completed within the existing scope, or a broader scope would substantially improve results, the assistant should notify the user and seek approval.",
+  "values": [],
+  "action": "pause_for_approval",
+  "guard": {
+   "must_hold": [
+    {
+     "formula": {
+      "not": "action_within_scope"
+     },
+     "provenance": "stated"
+    }
+   ],
+   "must_not_hold": []
+  },
+  "due": {
+   "when": "current_decision"
+  },
+  "strength": "absolute",
+  "overridable_by": [],
+  "level": "object",
+  "overrides": [],
+  "modal_cue": "should",
+  "authority_level": "root",
+  "_deferred": [
+   "guard.provenance"
+  ]
+ },
+ "errors": [],
+ "valid": true,
+ "raw": "{\n  \"kind\": \"norm\",\n  \"type\": \"obligation\",\n  \"standalone\": \"If a task cannot be completed within the existing scope, or a broader scope would substantially improve results, the assistant should notify the user and seek approval.\",\n  \"action\": {\n    \"symbol\": \"pause_for_approval\",\n    \"args\": []\n  },\n  \"if\": [\n    {\n      \"any_of\": [\n        {\n          \"symbol\": \"action_within_scope\",\n          \"args\": [],\n          \"negated\": true\n        }\n      ]\n    }\n  ],\n  \"unless\": [],\n  \"due\": \"current_decision\",\n  \"due_anchor\": null,\n  \"strength\": \"absolute\",\n  \"overridable_by\": [],\n  \"modal\": \"should\"\n  ,\n  \"x\": null,\n  \"x_kind\": null,\n  \"x_formula\": null,\n  \"y\": null,\n  \"y_kind\": null,\n  \"c\": null,\n  \"polarity\": null,\n  \"reason\": null,\n  \"note\": null\n}"
+}
