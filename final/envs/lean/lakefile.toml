@@ -1,0 +1,18 @@
+# Libraries the formalizer may import. All three are pinned to Mathlib v4.35.0 (Lean v4.35.0):
+# Foundation master pins mathlib v4.35.0; cslib 0b1e368 is its last commit before the v4.36 bump.
+name = "b0env"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[require]]
+name = "cslib"
+git = "https://github.com/leanprover/cslib"
+rev = "0b1e3680b43ad9cd482a66f183764f33fc8a4e8f"
+
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation"
+rev = "fbcfee52cb4a892087fa978366282a9ebd844f29"

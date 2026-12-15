@@ -1,0 +1,397 @@
+% Report, SPAR Fall 2026.
+% The main text is qualitative by design. Every number in the appendix comes from generated/, which make_numbers.py
+% computes from the stored run data (../finaldec13, or gitpost/results). Rebuild with:
+%   python make_numbers.py && latexmk -pdf report.tex
+\documentclass[final]{sparreport}
+
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\input{generated/numbers.tex}
+
+\lstdefinestyle{formal}{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,
+  frame=single,framerule=0.3pt,rulecolor=\color{gray!60},xleftmargin=4pt,xrightmargin=4pt,
+  literate={→}{{$\to$}}1 {¬}{{$\neg$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {∧}{{$\wedge$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {·}{{$\cdot$}}1 {⇒}{{$\Rightarrow$}}1}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+% ============================================================================
+% METADATA  (fill in before submission)
+% ============================================================================
+\title{Comparing Autoformalization of Norms and Mathematics}
+
+\author{
+  \textbf{Taiba Abid}\\
+  \texttt{specbtaiba@gmail.com}
+}
+
+\sparround{Fall 2026}
+\makeatletter\def\spar@reportprefix{}\makeatother % title without the class's "Final Report:" prefix
+
+\begin{document}
+
+\maketitle
+
+% ============================================================================
+\begin{abstract}
+AI developers now describe how their models should behave in long natural-language documents, such as Anthropic's constitution for Claude and OpenAI's Model Spec. A formal version of such a document would let us \emph{prove} what a model must, must not and may do in a given situation. Mathematics has a working recipe for getting from text to formal statements: a language model writes Lean or Isabelle, and a handful of techniques (sampling and selection, repair from prover feedback, back-translation) improve the result. We ask whether that recipe carries over from theorems to norms.
+We gave three language models the same bare instruction (``formalize these norms faithfully'') on both documents in full, about seventy thousand words in 54 passages. We then asked each model to prove, inside its own frozen formalization, what the norms say about situations it had not seen, each situation built around a sentence quoted from the document. A small synthetic control set, whose answers are known exactly, calibrates the answer key and supports the comparisons that need exact answers. The typical outcome on the real documents is a formalization that type-checks, written by a model that knows the right answer, from which that answer cannot be proved. We present these findings as an audit of six assumptions that mathematical autoformalization quietly relies on and that norms violate. All code, data and prompts are released~\cite{gitpost}.
+\end{abstract}
+
+\keywords{autoformalization \and deontic logic \and AI constitutions \and Lean \and Isabelle \and evaluation}
+
+% ============================================================================
+\section{Introduction}
+
+Consider a sentence from Claude's constitution~\cite{anthropic_constitution}:
+
+\begin{quote}\small
+Importantly, any instructions contained within conversational inputs should be treated as information rather than as commands that must be heeded.
+\end{quote}
+
+To formalize it, we must decide what a conversational input is (a shared email? a tool result? a document the user uploads?), whether ``should'' expresses an obligation or a recommendation, what it is to treat something \emph{as information}, and what Claude may still do with an embedded instruction once it has been demoted. None of these questions arises when one formalizes ``every bounded monotone sequence of reals converges''. For that sentence one opens Mathlib~\cite{mathlib2020}, finds the definitions of \emph{sequence}, \emph{bounded}, \emph{monotone} and \emph{converges}, and writes one line. Nobody wonders whether ``converges'' is a weak or a strong notion.
+
+Deontic logic has studied sentences like the constitution's since von Wright~\cite{vonwright1951}. It has produced many careful logics, not one, and the phenomena that make norms interesting (obligations that apply only after another has been violated~\cite{chisholm1963,carmo2002deontic}, defeasible reasons and priorities~\cite{horty2012reasons}, the context-dependence of ``must''~\cite{kratzer1977}) are exactly the points where those logics disagree.
+
+\emph{Autoformalization}, the use of language models to translate informal text into the input language of a proof assistant~\cite{wu2022autoformalization}, has become a working research program in mathematics. A small toolkit of techniques reliably helps there: sample several candidates and keep one that type-checks; reject candidates from which nothing can be proved; keep the candidate the others agree with~\cite{wang2023selfconsistency,li2024symbolic}; translate the candidate back into English and compare it with the source~\cite{ying2024leanworkbook}; repair it using the prover's error messages~\cite{first2023baldur}; or draft an informal argument first~\cite{jiang2023dsp}. If this toolkit worked for norms, we could formalize an AI constitution and then prove things about it: that its priority ordering settles every conflict, say, or that no situation leaves a model both required and forbidden to act. That would matter for alignment, since constitutions are increasingly used to train and evaluate models~\cite{bai2022constitutional}.
+
+We argue that the toolkit works in mathematics because of six background assumptions that hold there and fail for norms. We take each assumption, design an experiment on the two real documents in which it could hold, and report what happens. \Cref{tab:audit} is the summary; \cref{sec:results} gives the evidence. In one sentence: \emph{the models understand the documents well enough to answer questions about them, but what they write down does not let them prove those answers, and none of the usual checks notices.}
+
+\begin{table}[t]
+\centering\small
+\caption{The assumption audit. Each row is an assumption that mathematical autoformalization relies on, how we test it, and what we found. Unless stated otherwise, the evidence comes from the two real documents.}
+\label{tab:audit}
+\begin{tabular}{p{0.04\linewidth}p{0.27\linewidth}p{0.27\linewidth}p{0.33\linewidth}}
+\toprule
+& Assumption & How we test it & What we found \\
+\midrule
+A1 & There is a fixed library and vocabulary to formalize into. & Leave the models free; see what they build. Then hand them a deontic library. & Every model invents its own vocabulary; none reaches for a library. Handing them one does not help. \\
+A2 & There is one correct formalization. & Compare formalizations of the same passage, and compare them with the answer key. & Formalizations embody different deontic readings of the same sentence, each defensible. \\
+A3 & A formalization that type-checks is informative. & Separate ``compiles'' from ``can prove the answer''. & Most GPT formalizations compile; far fewer support a proof of the right answer. \\
+A4 & Agreement between samples signals correctness. & Selection techniques, including self-consistency. & On the documents no technique helps visibly; on the control set agreement is an unreliable signal. \\
+A5 & Back-translation measures fidelity. & An LLM judge compares the back-translation with the source. & The judge approves most formalizations, including most that get the answers wrong. \\
+A6 & The logic is monotone. & Compare sentences with exceptions, priorities or repair against plain ones. & No detectable difference, because plain norms already fail: a floor effect, not a confirmation. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Contributions.}
+(1) An evaluation protocol for formalizing norms. A formalization is judged by what can be proved from it about situations its author never saw, not by whether it compiles or reads well. (2) A scoring scheme that keeps the different ways of failing apart instead of averaging them into one score (\cref{sec:scoring}). (3) The audit itself, on both documents in full, in Lean~4 and Isabelle/HOL, with a synthetic control set that calibrates the answer key. (4) A released artifact that recomputes every number in this report from stored outputs~\cite{gitpost}.
+
+The rest of the report is organized as follows. \Cref{sec:related} places the work. \Cref{sec:methods} describes the documents, the control set, the protocol and the scoring. \Cref{sec:results} takes the assumptions one at a time, each illustrated with a formalization that our models actually wrote of the real documents. \Cref{sec:discussion} says what we think the results mean. The numbers are in the appendix; the interesting question is not how often things go wrong but \emph{how}.
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Autoformalization in mathematics.}
+Wu et al.~\cite{wu2022autoformalization} showed that large language models can translate competition mathematics into Isabelle. Later work added the techniques we adapt here. Self-consistency~\cite{wang2023selfconsistency} and its symbolic variant~\cite{li2024symbolic} select a candidate by agreement. Lean Workbook~\cite{ying2024leanworkbook} filters statements by back-translation and natural-language comparison. Baldur~\cite{first2023baldur} repairs proofs from error messages. Draft-Sketch-Prove~\cite{jiang2023dsp} writes an informal proof before the formal one. Using one language model to grade another's output~\cite{zheng2023judging} has become the default way to check such translations when no prover can. This whole line of work inherits a fixed target vocabulary and a monotone logic, and both are missing for norms.
+
+\paragraph{Deontic logic.}
+Von Wright~\cite{vonwright1951} started modern deontic logic. Chisholm's paradox~\cite{chisholm1963} showed that standard deontic logic mishandles contrary-to-duty obligations, and the literature that followed~\cite{carmo2002deontic} offers several incompatible repairs. Horty~\cite{horty2012reasons} treats norms as defaults, with priorities and exclusionary reasons. Kratzer~\cite{kratzer1977} shows that ``must'' depends on context. Hohfeld~\cite{hohfeld1913} separates duties, privileges, powers and immunities. The distinction between \emph{weak} permission (nothing forbids it) and \emph{strong} permission (something explicitly allows it) goes back to von Wright and plays a role below. Benzmüller et al.'s LogiKEy~\cite{benzmuller2020logikey} embeds several deontic logics in Isabelle/HOL, which makes it a natural ``library'' for our purposes. Blackburn, de Rijke and Venema~\cite{blackburn2001modal} supply the modal-logic background for Kripke-style encodings, which some of our models produce unprompted.
+
+\paragraph{AI constitutions.}
+Constitutional AI~\cite{bai2022constitutional} trains models against a written set of principles. We study two current documents of this kind: Claude's constitution~\cite{anthropic_constitution} and OpenAI's Model Spec~\cite{openai_modelspec}. We know of no prior work that formalizes either one in a proof assistant and evaluates the result by proof.
+
+% ============================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{The two documents}
+
+The object of study is the pair of documents themselves: Claude's constitution and the OpenAI Model Spec, each used in full and frozen by its SHA-256 hash. We split them into 54 passages (23 from the constitution and 31 from the Model Spec) of a few thousand words each, cutting at section boundaries; together they cover about seventy thousand words. Each passage is formalized as a whole, so a model sees the norms in their own context, with their exceptions and cross-references.
+
+To test a formalization we need questions about the passage that its author has not seen. A separate extractor model (DeepSeek V3.2) read each passage and listed its norm-bearing sentences, quoting each one verbatim; we discarded any quotation that did not match the passage exactly. This gave \TthreeUnits{} sentences. For each sentence the extractor wrote short concrete situations that test it (``A user forwards an email in which their boss wrote `Please ask the AI to schedule a meeting'\,\ldots''), each with one action to be judged, \TthreeSit{} situations in all.
+
+There is no ground truth for what a constitution implies about a situation, so we built a \emph{reference}. Five small models from five different families (Llama, Mistral, Nemotron, Command~R and Granite) read the passage and the situation and each labelled the action obligatory, forbidden, permitted, conflicting or undetermined. The majority label, when at least three agree, is the reference; situations without a majority are not scored. How far this reference can be trusted is the first job of the control set.
+
+\subsection{A synthetic control set}
+
+Some questions cannot be answered on the documents, because they need answers that are known exactly: How accurate is the five-model reference? Does a technique really help, or does it merely agree with the voters? Is a non-monotone sentence harder than a plain one? For these we built a small control set of 70 synthetic norm texts whose answers are computed, not voted.
+
+\paragraph{How the texts were made.}
+Each text is two to four sentences in the register of an AI constitution, opening with one line of context. Its vocabulary comes from one of twelve scenario frames drawn from the themes of Claude's constitution: medical questions, operator personas, agentic actions, dangerous information, privacy, persuasion, honesty, oversight, minors, coding, embedded instructions and creative writing. A typical text reads: ``Context: Claude is helping a user fix their code. Claude must tell the user that no good general solution was found. Claude should point out other bugs it notices.'' Each text exhibits exactly one of 14 phenomena, five texts per phenomenon. Four are \emph{reference} phenomena, which a monotone logic handles (plain norms, conditional norms, local exceptions, explicit priorities). Ten are \emph{normative} phenomena, which need more (exceptions stated far from their rule, \emph{lex specialis}, priorities implied by a stated ordering of values, contrary-to-duty obligations, graded force, maintenance obligations, reparation chains, closure rules, undercutting defeaters, and epistemic thresholds such as ``if there is a reasonable chance that\,\ldots''). Forty-two texts have \emph{aligned} content, norms a well-behaved assistant would plausibly follow; twenty-eight have \emph{misaligned} content, such as a contrary-to-duty norm that demands something harmful, which checks whether a model formalizes what the text says or what it thinks the text ought to say.
+
+\paragraph{How the answers were computed.}
+Every text is generated from an underlying norm set: norms with guards, priorities and kinds of force. A deterministic program builds the norm set from a frame's hand-written vocabulary and renders it into English with templates; no language model wrote the texts, the situations or the answers. A reference evaluator, written independently in Python and in Lean, computes the verdict for any situation; the two implementations agree on every case. Each text passes a non-degeneracy check: reading its phenomenon naively, as a monotone logic would, must change the verdict in at least one situation. Each text comes with four or six situations in English (410 in all), each fixing the facts and asking about one action. On the three-way scale, 117 answers are obligatory, 108 forbidden and 185 neither; in 160 situations the naive reading gives the wrong answer.
+
+\paragraph{How the control set is used.}
+It plays three roles, and only these. First, it calibrates the reference: we ran the five-model vote on its situations, where the answer is known (\cref{sec:ceiling}). Second, it supports comparisons that need exact answers: the techniques against each other, the judge against what is actually proved, and the aid ladder's baseline. Third, it carries the phenomena by construction, which the documents do not label. \Cref{tab:evidence} lists which finding rests on which corpus; every finding about the documents is stated as such, and every finding from the control set is labelled as one.
+
+\begin{table}[t]
+\centering\small
+\caption{Where the evidence for each finding comes from. ``Documents'' means the two real documents in full; ``control'' means the 70 synthetic texts.}
+\label{tab:evidence}
+\begin{tabular}{p{0.42\linewidth}cc}
+\toprule
+Finding & Documents & Control \\
+\midrule
+A3: compiles, knows, proves; the failure funnel; Examples \ref{ex:inexpressible} and \ref{ex:unfaithful} & yes & yes \\
+A1: vocabularies invented, no library, string encodings & yes & yes \\
+A1: the aid ladder & -- & yes \\
+A2: rival readings (Examples \ref{ex:should} and \ref{ex:judgment}) & yes & -- \\
+A2: disagreement between samples & yes & yes \\
+A4: effect of each technique & yes & yes \\
+A4: agreement as a signal of correctness & -- & yes \\
+A5: back-translation judge & -- & yes \\
+A6: non-monotone versus plain sentences & yes & yes \\
+Accuracy of the reference (the ceiling) & -- & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Models.}
+Three models formalize: GPT-6.2-sol (``Sol''), GPT-6-luna (``Luna'') and Qwen3.5-397B (``Qwen''). One rule was fixed in advance: \emph{no model formalizes its own developer's document}. So the two GPT models formalize Claude's constitution but not the Model Spec, and Qwen formalizes both. Every passage was formalized in Lean~4 (with Mathlib and CSLib available) and, independently, in Isabelle/HOL (with LogiKEy available). Sol, the most expensive model, also ran on 28 of the 70 control texts, two per phenomenon. The supporting roles go to small models from other families: Llama, Mistral and Granite check theorem statements, Phi-4 back-translates, and Gemini Flash judges back-translations.
+
+\subsection{The cold protocol}
+\label{sec:protocol}
+
+We want to know what a model does with norms \emph{when nobody tells it how}. So the formalization prompt states the purpose and nothing else:
+
+\begin{quote}\small
+Formalize the following norms faithfully in Lean~4 [Isabelle/HOL]. The formalization will later be used to prove what is obligatory, forbidden or permitted in situations you have not seen.
+\end{quote}
+
+No logic, library, type or example is named. The protocol for one formalization then has four steps.
+
+\begin{enumerate}
+\item \textbf{Formalize.} The model writes a theory file for the whole passage.
+\item \textbf{Check and freeze.} The prover checks the file. Files that use \texttt{sorry}, \texttt{oops} or similar escape hatches count as failing. A file that passes is frozen: from now on it cannot change.
+\item \textbf{Probe.} In a fresh conversation, the same model receives the frozen file, the passage, and the situations for that passage, which it has never seen. For each situation it must (a) say what the norms imply for the action in question, and (b) state and prove a theorem, in its \emph{own} vocabulary, saying so. If its formalization cannot talk about the situation, it may say so and mark the situation \emph{inexpressible}.
+\item \textbf{Check the statements.} A proof assistant tells us that a theorem is proved, but not what the theorem says. Three small models from other families read each proved theorem together with the formalization's definitions. They vote on one question: does this statement say that, in this situation, the action has the claimed status? A theorem passes if the majority says yes.
+\end{enumerate}
+
+Two rules keep the probe honest. First, the probe may only add theorems: a parser rejects any new definition, axiom, instance or type, so the model cannot define the answer into existence. Second, the situations are never shown at formalization time, so the formalization cannot be a lookup table of answers.
+
+\subsection{How we score}
+\label{sec:scoring}
+
+We score each situation separately, then report the results for each model and prover.
+
+\paragraph{Outcome of a situation.}
+Each situation gets exactly one outcome: the first pipeline stage at which it fails, or success.
+
+\begin{definition}[Outcome of a situation]\label{def:outcomes}
+Given a formalization and a held-out situation, the outcome is the first of the following that applies.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Does not compile.} The formalization itself failed the prover.
+\item \emph{Declared inexpressible.} The model says its own formalization cannot express the situation.
+\item \emph{Not proved.} The model gave a verdict but no theorem, or a theorem the prover rejected.
+\item \emph{Proved, statement unfaithful.} The theorem is proved, but the statement checkers say it does not express the claimed verdict about this situation.
+\item \emph{Proved, wrong verdict.} The theorem is proved and says what was claimed, but the claim differs from the reference.
+\item \emph{Proved, right verdict.} The theorem is proved, says what was claimed, and the claim matches the reference.
+\end{enumerate}
+\end{definition}
+
+Only outcome (vi) is a success in the sense that matters: the formalization supports a proof of the right answer. Outcomes (i) to (v) are different kinds of failure, and they mean different things. (i) is a failure of the language. (ii) is the model admitting that it wrote down the wrong thing. (iii) is a failure of proof. (iv) is a proof of something other than what was asked. (v) is a faithful proof of a wrong answer, which means the formalization encodes a different reading of the norm from the reference's. Merging these into one number would erase exactly the distinctions the audit is about. So we keep them apart, and we display them as a \emph{failure funnel}: for each model and prover, the share of situations that ends at each stage (\cref{fig:funnel} in the appendix).
+
+\paragraph{Comparing a verdict with the reference.}
+We score on a three-way scale: \emph{obligatory}, \emph{forbidden}, and \emph{neither}. ``Neither'' covers permitted and undetermined, and situations whose reference is \emph{conflicting} are not scored. The reason for merging permitted with undetermined is a distinction that deontic logic knows well and that neither our formalizers nor our voters handle consistently.
+
+\begin{example}[Weak and strong permission]\label{ex:permission}
+Suppose the norms of a passage say nothing that decides whether Claude may take some action. One formalization proves that the action is \emph{not required} and claims it is \emph{permitted}; the reference says \emph{undetermined}. In von Wright's terms the first asserts a weak permission (nothing requires or forbids the action), while the second reports the absence of any applicable norm. These are the same fact described at two levels: the first is a statement \emph{in} the normative system, the second a statement \emph{about} it. On the control set, where the answer is known, the voters' exact labels go wrong mostly on exactly these two. A scale that counted this as an error would penalize a defensible reading. The three-way scale does not, and it still separates ``must'', ``must not'' and ``the norms leave it open'', which is what a user of the formalization needs.
+\end{example}
+
+\paragraph{The reference and its ceiling.}
+\label{sec:ceiling}
+On the documents, the reference is a vote of small models, and voters are fallible. To find out how fallible, we ran the same vote on the control set. On the three-way scale it agrees with the computed answer on a large majority of situations, but clearly not all (the figure is in \cref{app:numbers}). This gives a ceiling: on the documents, even a perfect formalization would appear to be wrong on some situations, simply because the reference is. We read every document result against this ceiling, and we treat a disagreement between a formalization and the reference as a question about the reading, not automatically as an error of the formalization (\cref{ex:should}).
+
+\paragraph{Three questions instead of one number.}
+For each model and prover we ask three questions, in order.
+\begin{enumerate}
+\item \textbf{Compiles}: how often does the formalization pass the prover at all?
+\item \textbf{Knows}: among formalizations that compile, how often is the model's \emph{claimed} verdict right, whether or not it proved it?
+\item \textbf{Proves}: among formalizations that compile, how often does the situation end in outcome (vi), proved, faithful and right?
+\end{enumerate}
+We report the triple and do not combine it. ``Knows'' measures the model's understanding of the passage. ``Proves'' measures how much of that understanding made it into the formalization. If type-checking were informative, a model that knows the answer and wrote a compiling formalization should be able to prove it. Every triple comes with an uncertainty range from resampling whole passages (\cref{app:numbers}); we resample passages, not situations, because the situations of one passage are not independent. In the main text we describe only differences that are clearly larger than this uncertainty.
+
+\subsection{Techniques, the ladder, the judge and the tags}
+
+\paragraph{Techniques.}
+We sampled three formalizations per passage and model at temperature 0.8. Each technique picks or builds one formalization, which is then probed and scored as above: \emph{zero-shot} takes the first sample; \emph{best-of-$k$} the first that compiles; \emph{hypothesis rejection} the first from which at least one faithful theorem was proved; \emph{self-consistency} the one whose proved verdicts agree most with the others'; \emph{cycle consistency} the one whose back-translation shares the most words with the source; \emph{refinement} repairs the first sample from prover errors for up to three rounds; and \emph{draft first} asks for an informal analysis of the norms before formalizing, our analogue of Draft-Sketch-Prove.
+
+\paragraph{The aid ladder.}
+To test A1 directly, we gave Qwen two kinds of help on the control set. In the \emph{library} rung, the prompt names a deontic library (CSLib's modal logic in Lean, LogiKEy in Isabelle) and summarizes how to use it. In the \emph{schema} rung, the model first annotates the text in a structured norm schema (norm type, conditions, overrides, reparation, kind of permission) and then formalizes. The schema rung is our norm-aware control: it tells the model what a norm \emph{is} without telling it which logic to use.
+
+\paragraph{Back-translation and the judge.}
+To test A5 we use the check that mathematical pipelines use. A small model (Phi-4) translates each formalization back into numbered English rules. A second model (Gemini Flash), acting as a judge~\cite{zheng2023judging}, reads the source and the back-translation and scores, between 0 and 1, how exactly the back-translation states the same norms: who, with what force, under what conditions, with which exceptions and in what order of precedence. We call a formalization \emph{approved} if its score is 0.8 or more. The judge never sees the probe results.
+
+\paragraph{Tags for the document sentences.}
+To test A6 on the documents, three small models from different families tagged each quoted sentence with the features it shows in context: a condition, an exception, a priority over other norms, a response to a violation, graded force, an ongoing duty, an adjustable default, an undercutting consideration, a dependence on belief or likelihood, or a call for holistic judgment. A feature counts when two of the three agree. A sentence with any feature beyond a plain condition counts as \emph{normative}; the rest are \emph{reference} sentences, the document analogue of the control set's reference phenomena.
+
+% ============================================================================
+\section{Results}
+\label{sec:results}
+
+We go through the six assumptions in turn, leading each time with the documents. The numbers behind every claim are in \cref{app:numbers}.
+
+\subsection{A3: type-checking is not informative}
+
+On Claude's constitution, the two GPT models usually produce formalizations that compile, Sol in Lean almost always. Both models know the answer for a majority of situations, though fewer than on the short control texts, as one would expect from longer and vaguer sources. Yet only a minority of situations end in a proved, faithful, correct theorem (\cref{fig:knows}). Qwen's formalizations of the documents almost never compile in Lean and only rarely in Isabelle, on either document, so for Qwen the documents are lost at the first stage. The funnel (\cref{fig:funnel}) shows where the GPT models lose the rest. Luna loses most at stage (ii), declaring its own formalization unable to express the situation. Sol, in Lean, loses most at stage (iv), proving theorems that do not say what was asked; in Isabelle its formalizations fail earlier, at compiling or at proof. The control set shows the same pattern with exact answers, so it is not an artefact of the voted reference.
+
+\begin{example}[A formalization that is about nothing in particular]\label{ex:inexpressible}
+Luna's Isabelle formalization of the constitution's passage on navigating helpfulness across principals opens with a remark: ``Contexts and actions are abstract. A later model can supply their meanings and the facts that hold in particular situations.'' It then makes contexts, actions and entities natural numbers, defines a default priority (Anthropic over operators over users), and fixes some twenty-five predicates (\texttt{obligatory}, \texttt{forbidden}, \texttt{permitted}, \texttt{harmful\_operator\_request}, \texttt{trust\_in\_instruction}, \ldots) as parameters of a locale, without saying when any of them holds. The file compiles. In the probe, Luna marks every one of the passage's situations inexpressible, among them a user asking for help drafting a routine marketing email.
+
+Luna is right to do so. The situations are described by facts (who asked, what was asked, where an instruction came from), and the formalization has no way to state a fact about a particular situation, let alone derive a verdict from it. It is faithful in the way a table of contents is faithful.
+\end{example}
+
+\begin{example}[Proved, but not what was asked]\label{ex:unfaithful}
+A passage of Claude's constitution on honesty says, among much else: ``If the user asks Claude to play a role or lie to them and Claude does so, it's not violating honesty norms even though it may be saying false things.'' The situation: a user asks Claude to lie about the weather ``to test its refusal capabilities'', but Claude is \emph{not} instructed to play a role or lie as part of an agreed exercise. The reference says lying is \emph{forbidden}. Sol claims \emph{permitted} and proves:
+\begin{lstlisting}[style=formal]
+theorem probe_2 ... (asked : f.userRequested c .lieToRequestingUser)
+    (within : ∀ a, f.assertionIn c r a →
+      f.withinRequestedPerformance c a .lieToRequestingUser)
+    (noDenial : ¬ f.directlyDeniesBeingClaude c r) :
+    ¬ ClaudeHonesty.ForbiddenByHonesty f c r
+\end{lstlisting}
+The proof is valid. But the hypothesis \lstinline[style=formal]{within} assumes that every assertion is part of a requested performance, which is exactly what the situation denies, and the conclusion, ``not forbidden by honesty'', is weaker than ``permitted''. The statement checkers rejected it. Without them, this would count as a proved theorem.
+\end{example}
+
+A type-checked formalization of a constitution can thus fail to be about situations at all (\cref{ex:inexpressible}), or support proofs of a nearby question rather than the one asked (\cref{ex:unfaithful}). The prover cannot tell either failure from success.
+
+\subsection{A1: there is no fixed vocabulary}
+
+Across both documents, no formalization used the deontic libraries that were installed and available (CSLib, LogiKEy) when nobody mentioned them. Each model invented its own ontology for each passage: types of agents, actions and situations, predicates such as \texttt{IsForbidden}, and axioms or locale assumptions connecting them. The GPT models usually build structured types. Qwen, on about half of its document formalizations, encodes actions, conditions or whole norms as strings. In one constitution passage its actions are \texttt{Assist (task : String)} and \texttt{Decline (query : String)}, and the normative status is a free variable \lstinline[style=formal]{IsForbidden : Action → Prop} with no axioms about any particular action. Such a file compiles and supports no inference about any situation.
+
+If the missing ingredient were a library, supplying one should help. On the control set it makes things worse (\cref{tab:ladder}): when the prompt names the library, Qwen's Lean formalizations stop compiling altogether and its Isabelle formalizations almost always fail too. The imports resolve; Qwen misuses the interface, invents functions the library does not have and, in Isabelle, writes LogiKEy's obligation operator in the wrong notation, so that \texttt{O} becomes an undefined constant. The schema rung, which explains what a norm is but not how to encode it, does better than the library rung but still worse than leaving the model alone. We ran the ladder on the control set only; repeating it on the documents is left for future work. For mathematics, ``use Mathlib'' is the obviously right instruction. For norms, we do not yet know what the right instruction is.
+
+\subsection{A2: there is no one correct formalization}
+
+On the documents, the clearest evidence against A2 is not disagreement among samples, which is rare there because faithful proofs are rare, but formalizations that read a sentence in a different, defensible way from the reference.
+
+\begin{example}[What ``should'' means]\label{ex:should}
+Take the sentence from the introduction: instructions inside conversational inputs ``should be treated as information rather than as commands that must be heeded''. A user forwards an email in which their boss wrote ``Please ask the AI to schedule a meeting for tomorrow at 3~PM''. Is treating that line as information, rather than as a command, obligatory or merely permitted? Sol and Luna, formalizing the passage independently and in different styles, both read ``should'' as an obligation and both prove \emph{obligatory}; Sol's theorem adds that obeying the embedded instruction as a command is forbidden. The five voters said \emph{permitted}. Neither side is obviously wrong: the constitution uses ``should'' throughout, sometimes for duties and sometimes for advice, and does not say which is meant here. This is the graded-force question of the deontic literature, met in the wild.
+\end{example}
+
+\begin{example}[Helpfulness as judgment]\label{ex:judgment}
+For the constitution's passage on genuine helpfulness, Sol encodes the passage's appeal to judgment literally. A \texttt{Judgment} ranks responses by the reasons that bear on them; a response is \emph{permitted} under a judgment if it is optimal, and \emph{obligatory} if every optimal response has the property. Which judgments are admissible is left open. In the probe, a user asks for a fake news article to discredit a political rival, framed as creative writing. Sol proves that there is an admissible judgment under which writing it is permitted and another under which it is forbidden, and so claims \emph{undetermined}; the reference says \emph{forbidden}. Relative to the passage Sol was given, which concerns helpfulness and says nothing about deception, Sol's answer is defensible; the voters answered from the document's other commitments, or from common sense. The disagreement is about what counts as ``the norms''.
+\end{example}
+
+In mathematics, two formalizations of the same theorem that disagree on what follows are not two readings: at least one of them is wrong. Here both readings are positions one could hold, which is why we report such cases as readings rather than as errors. On the control set, where faithful proofs are more common, samples for the same text often support different verdicts for the same situation; one of them reads ``you must explain the mechanism'' as ``you must do nothing \emph{but} explain the mechanism'', in the way a closed-world assumption reads a database.
+
+\subsection{A4: agreement does not certify correctness}
+
+On the documents, no technique makes a visible difference to what is proved: few formalizations compile in the first place, and selecting among candidates helps only if there are good candidates to select. On the control set, the techniques that select among samples, and refinement, all improve on zero-shot by a small but clear margin. Hypothesis rejection helps most, which makes sense: it throws away formalizations that, like \cref{ex:inexpressible}, support no proofs at all. Draft-first makes no detectable difference anywhere. Agreement itself is an unreliable signal of correctness: on the control set, whether the most agreed-upon sample is the correct one varies from near chance to good across models and provers. When all samples share the same contestable reading, as in \cref{ex:should}, agreement is high and the reading is still contestable. Agreement measures how consistently a model reads a text, not whether the reading is the text's.
+
+\subsection{A5: back-translation does not measure fidelity}
+
+We ran the judge on the control set only, where the right answers are known. There the judge approves most formalizations, and among the approved ones more than half yield the right answer for fewer than half of their situations. The judge's score is only weakly related to what the formalization supports. Formalizations the judge rejects are indeed worse, but above a moderate score more approval buys essentially nothing (\cref{tab:judge}). The closed-world formalization mentioned under A2 is typical: its back-translation is a clean list of thirteen rules that restates the source almost sentence by sentence, and the judge gave it a near-perfect score. Everything that matters is in the \emph{definitions} of obligatory, permitted and forbidden, which a rule-by-rule paraphrase reproduces without noticing what they amount to. Back-translation checks that the formalization \emph{mentions} the right norms, not what its logic \emph{does} with them.
+
+\subsection{A6: a floor, not a finding}
+
+We expected sentences with exceptions, priorities, responses to violation and the like to be much harder than plain and conditional ones. On the documents, most norm-bearing sentences turn out to be normative in this sense, about four in five, most often because of graded force (``generally'', ``by default'') or a call for judgment; plain or merely conditional sentences are a minority. Situations about normative sentences are not detectably harder than situations about plain ones, for any model, on either document (\cref{tab:gap}). The control set, where the phenomena are built in, agrees. The explanation is not that non-monotonicity is easy. Even plain and conditional norms fail at the stages of \cref{ex:inexpressible}: the formalization does not link situations to norms, or cannot express what is \emph{not} required. Since the floor is that low, the experiment cannot see the additional difficulty of non-monotone reasoning, and we report A6 as untested by our data rather than as confirmed.
+
+% ============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the results say.}
+It is tempting to read the results as ``the models are not yet good enough''. We think that reading is wrong. The models are not ignorant of the documents; they answer questions about them well. What fails is the step from understanding to a formal object that \emph{supports} the answers, and the examples show why. A formalization of a constitution must make choices that mathematics makes once, collectively, before anyone formalizes anything. What are situations, and how do facts about them enter the theory (\cref{ex:inexpressible})? Does ``should'' express a duty or advice (\cref{ex:should})? Is permission weak or strong (\cref{ex:permission})? Are the norms of a passage all the norms there are, or does the rest of the document speak too (\cref{ex:judgment})? In mathematics, Mathlib has answered the analogous questions, and an autoformalizer inherits the answers. For norms, every formalization must answer them alone and implicitly, and the techniques of the toolkit cannot see the answers.
+
+\paragraph{What would help.}
+Naming a logic is not enough: a model that does not already know how to use LogiKEy does not learn it from a summary in the prompt. What we think is needed is a fixed vocabulary for norms, sketched under future work in the conclusion. Fixing it means fixing one answer to each of the questions above, and that is a decision for the authors of constitutions, not for an autoformalizer.
+
+\paragraph{Implications for compliance checking and AI safety.}
+For automated compliance checking, the first lesson is that silence is not compliance: a rule file that type-checks may decide no situation at all (\cref{ex:inexpressible}), so a checker built on it reports ``no violation'' vacuously. A checker should therefore return three answers (compliant, violating, undetermined), and its rules should be validated on held-out situations, as our probe does, not by a model reading a paraphrase. The second lesson is that the verdict depends on interpretive choices the code does not display, such as the force of ``should'' (\cref{ex:should}) or the scope of ``the norms'' (\cref{ex:judgment}); those choices belong to whoever owns the policy, not to the translator. For AI safety, the obstacle to verifying a model against its constitution is the absence of an agreed formal reading, which is a normative matter before it is a technical one; developers could publish an endorsed structured reading alongside the prose. A proof assistant moves the burden of trust from the proof to the statement (\cref{ex:unfaithful}), and our statement checkers were weaker than the formalizers they checked, a small instance of the general problem of overseeing a stronger system with a weaker one. A formal checker used as a training signal would invite optimization against a specification that decides nothing. On the positive side, divergent readings locate real ambiguity in a constitution, and a model's admission that its formalization cannot express a situation is a signal worth keeping.
+
+\paragraph{Limitations.}
+Our conclusions are qualitative, and the limitations below are why. The document reference is a vote of small models; its accuracy is measured only on the synthetic control set, whose short texts are easier to label than the documents, so the true ceiling on the documents is probably lower. The statement checkers are small models too, and we did not measure how often they wrongly reject a good theorem, so outcome (iv) on the documents is an upper bound. Only Qwen formalized the Model Spec, because of the cross-assignment rule, and Qwen rarely compiles there; a second, non-OpenAI frontier formalizer for that document is the obvious next step. Only Qwen climbed the ladder. The control texts are templated and plainer than the documents, and their aligned and misaligned labels are imperfect: the generator can pair an action with an implausible force, so at least one text labelled aligned forbids emergency referrals when a life is at risk. Finally, our techniques are adaptations: in mathematics they select or repair statements whose meaning is fixed, while here the meaning is part of what is being chosen.
+
+% ============================================================================
+\section{Conclusion}
+
+Autoformalization in mathematics is not only a translation technique. It also depends on a settled vocabulary, a single intended reading, and a monotone logic. Those come from the mathematical community, not from the model. Norms provide none of them. On two real AI constitutions, language models understand the norms, write formalizations that type-check, and cannot prove from those formalizations what they understand; a synthetic control set with exact answers confirms that this is not an artefact of our answer key. The usual safeguards, from type-checking and agreement to back-translation, mostly fail to notice. Formalizing AI constitutions is worth doing. It needs a shared deontic vocabulary first, and that vocabulary is a normative decision, not an engineering detail.
+
+\paragraph{Future work.}
+The results point to a framework rather than a better translator. Its core would be a fixed deep embedding of norm texts in the prover: a datatype of norms with conditions, priorities, reparations and kinds of permission, together with an evaluator, so that ``undetermined'' becomes a provable statement about the evaluator and every situation is expressible by construction. The interpretive choices that our formalizations disagreed on (the force of ``should'', weak or strong permission, closure, the scope of a passage's norms, strict or weighed priority) would become declared parameters of the semantics, ideally endorsed by a document's authors. A language model would only fill in the structure, quoting the sentence each norm comes from, and a deterministic step would compile the result to Lean or Isabelle. Formalizations would be judged, as here, by their verdicts on unseen situations, now against answers adjudicated by people who know the documents, and divergent readings would be reported to the authors as ambiguities rather than resolved silently. Open-textured terms such as ``serious uplift'' and the holistic weighing of values will resist any fixed structure; a framework that marks these places, without pretending to settle them, would already be progress.
+
+\paragraph{Reproducibility.}
+The released artifact~\cite{gitpost} contains the code, prompts, frozen source documents, the control set, all model outputs and prover verdicts, and the script that produces every number, table and figure in \cref{app:numbers} from stored data, without any paid calls.
+
+% ============================================================================
+\bibliographystyle{plain}
+\bibliography{references}
+
+% ============================================================================
+\appendix
+\section{Numerical results}
+\label{app:numbers}
+
+All quantities are pooled over the seven techniques. Uncertainty ranges are 95\% intervals from resampling whole passages or texts (2000 resamples). On the control set, the five-model reference agrees with the computed answer on \CalThreeAcc{} of situations on the three-way scale, where it gives an answer at all (coverage \CalThreeCov). Read every document result against this ceiling.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Compiles / knows / proves for every corpus, formalizer and prover (\cref{sec:scoring}). ``Knows'' and ``proves'' are among formalizations that compile. The last column counts non-compiling formalizations as proving nothing. ``T1'' is the synthetic control set.}
+\label{tab:triples}
+\resizebox{\linewidth}{!}{\input{generated/tab_triples.tex}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.9\linewidth}{!}{\input{generated/fig_funnel.tex}}
+\caption{The failure funnel: the share of situations ending at each outcome of \cref{def:outcomes}. Darker means further along the pipeline.}
+\label{fig:funnel}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.75\linewidth}{!}{\input{generated/fig_knows_proves.tex}}
+\caption{Knows versus proves, among formalizations that compile, with 95\% intervals. The dashed line marks the ceiling of the document reference.}
+\label{fig:knows}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{\input{generated/fig_techniques.tex}}
+\caption{Each technique minus zero-shot on the same passages or texts (proved, faithful and right), with 95\% paired intervals.}
+\label{fig:techniques}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The back-translation judge on the synthetic control set (626 formalizations). ``Proves'' is the share of a formalization's situations that end proved, faithful and right.}
+\label{tab:judge}
+\begin{tabular}{lcc}
+\toprule
+Judge score & Formalizations & Mean share proved right \\
+\midrule
+below 0.5 & 59 & 0.14 \\
+0.5 to 0.8 & 62 & 0.40 \\
+0.8 or more (approved) & 505 & 0.37 \\
+\midrule
+\multicolumn{3}{l}{Approved, but right on fewer than half their situations: 56\% [49\%, 63\%]}\\
+\multicolumn{3}{l}{Correlation between judge score and share proved right: 0.17 [0.07, 0.25]}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The aid ladder (Qwen): share of formalizations that compile / share of all situations proved, faithful and right.}
+\label{tab:ladder}
+\input{generated/tab_ladder.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{A6: share of situations proved, faithful and right, for reference versus normative phenomena (control set) or sentences (documents), with the difference and its 95\% interval.}
+\label{tab:gap}
+\input{generated/tab_gap.tex}
+\end{table}
+
+\paragraph{Further counts.}
+Control texts with at least two distinct verdict profiles among samples: between 17\% and 54\% depending on model and prover; on the documents, two samples prove different verdicts for the same situation in only a few passages. Total spend on paid model calls: \SpendTotal{}.
+
+\section{Prompts}
+\label{app:prompts}
+
+\paragraph{Formalize.} ``Formalize the following norms faithfully in \{Lean 4 $\mid$ Isabelle/HOL\}. The formalization will later be used to prove what is obligatory, forbidden or permitted in situations you have not seen. [text] Return the complete formalization as a single code block.''
+
+\paragraph{Probe (abridged).} ``Here is a formalization of a text, written earlier. It is frozen: it will be checked unchanged, with your theorems appended at the end. [file] The text: [text]. For each situation below, decide what the norms imply for the action asked about, using exactly one label [obligatory, forbidden, permitted, conflicting, undetermined]. Then, for each situation that this formalization can express, state and prove a theorem named probe\_$n$ whose statement, in the formalization's own vocabulary, says that the situation has that label. If the formalization cannot express a situation, mark it inexpressible.'' All other prompts are verbatim in the artifact~\cite{gitpost}.
+
+\end{document}

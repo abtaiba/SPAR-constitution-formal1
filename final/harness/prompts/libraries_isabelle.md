@@ -1,0 +1,10 @@
+- `Main` (Isabelle/HOL).
+- HOL-Library (any theory, e.g. `"HOL-Library.Multiset"`, `"HOL-Library.FSet"`), imported with the session-qualified name.
+- **Deontic modalities: use LogiKEy.** Build the theory on one of the LogiKEy shallow semantic embeddings of deontic logics in HOL (session `LogiKEy`; import as e.g. `LogiKEy.SDL`). They declare overlapping notation, so import exactly one; choose the logic that fits the text and you may add definitions on top of it.
+  - `LogiKEy.SDL`: Standard Deontic Logic (monadic obligation over possible worlds)
+  - `LogiKEy.CJ_DDL`: Carmo and Jones dyadic deontic logic (conditional obligation O(B|A), actual and primary obligations)
+  - `LogiKEy.CJ_DDLplus`: Carmo and Jones DDL with extended operators
+  - `LogiKEy.E`: Aqvist's preference-based dyadic deontic logic, system E
+  - `LogiKEy.Lewis_DDL`: Lewis' dyadic deontic logic
+  - `LogiKEy.DDLcube`: the cube of preference-based dyadic deontic logics
+  - `LogiKEy.IO1` ... `LogiKEy.IO4`: input/output logics out1-out4 (on `LogiKEy.IO_LogicalBase`)

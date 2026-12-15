@@ -1,0 +1,7985 @@
+{
+ "stub": false,
+ "stages": {
+  "smoke": 4,
+  "difficulty": 14,
+  "main": 500,
+  "sol_rest": 36,
+  "ladder": 100,
+  "claude_smoke": 0,
+  "claude_t1": 0,
+  "claude_ms": 0,
+  "claude_ladder": 0
+ },
+ "difficulty": [
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 14,
+   "accepted": 0.929,
+   "score": 0.262,
+   "score_given_accepted": 0.282,
+   "core": 0.321,
+   "convention_dependent": 0.083,
+   "score3": 0.274,
+   "label_acc": 0.821,
+   "inexpressible": 0.692,
+   "reference_group": 0.208,
+   "normative_group": 0.283,
+   "normative_given_accepted": 0.283,
+   "gap": -0.075
+  }
+ ],
+ "smoke": [
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "n": 2,
+   "accepted": 1.0,
+   "score": 0.25,
+   "score_given_accepted": 0.25,
+   "core": 0.5,
+   "convention_dependent": 0.0,
+   "score3": 0.417,
+   "label_acc": 0.375,
+   "inexpressible": 0.458,
+   "reference_group": 0.0,
+   "normative_group": 0.5,
+   "normative_given_accepted": 0.5,
+   "gap": -0.5
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "n": 2,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null,
+   "reference_group": 0.0,
+   "normative_group": 0.0,
+   "normative_given_accepted": null,
+   "gap": 0.0
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "n": 2,
+   "accepted": 0.5,
+   "score": 0.25,
+   "score_given_accepted": 0.5,
+   "core": 0.5,
+   "convention_dependent": 0.0,
+   "score3": 0.25,
+   "label_acc": 0.25,
+   "inexpressible": 0.5,
+   "reference_group": 0.0,
+   "normative_group": 0.5,
+   "normative_given_accepted": 0.5,
+   "gap": -0.5
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 2,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null,
+   "reference_group": 0.0,
+   "normative_group": 0.0,
+   "normative_given_accepted": null,
+   "gap": 0.0
+  }
+ ],
+ "techniques": [
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "n": 70,
+   "accepted": 1.0,
+   "score": 0.34,
+   "score_given_accepted": 0.34,
+   "core": 0.456,
+   "convention_dependent": 0.09,
+   "score3": 0.424,
+   "label_acc": 0.581,
+   "inexpressible": 0.345,
+   "reference_group": 0.375,
+   "normative_group": 0.327,
+   "normative_given_accepted": 0.327,
+   "gap": 0.048
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "n": 70,
+   "accepted": 1.0,
+   "score": 0.367,
+   "score_given_accepted": 0.367,
+   "core": 0.508,
+   "convention_dependent": 0.09,
+   "score3": 0.438,
+   "label_acc": 0.631,
+   "inexpressible": 0.326,
+   "reference_group": 0.325,
+   "normative_group": 0.383,
+   "normative_given_accepted": 0.383,
+   "gap": -0.058
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "n": 70,
+   "accepted": 0.743,
+   "score": 0.357,
+   "score_given_accepted": 0.481,
+   "core": 0.38,
+   "convention_dependent": 0.225,
+   "score3": 0.39,
+   "label_acc": 0.543,
+   "inexpressible": 0.218,
+   "reference_group": 0.425,
+   "normative_group": 0.33,
+   "normative_given_accepted": 0.458,
+   "gap": 0.095
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "n": 70,
+   "accepted": 1.0,
+   "score": 0.436,
+   "score_given_accepted": 0.436,
+   "core": 0.605,
+   "convention_dependent": 0.111,
+   "score3": 0.531,
+   "label_acc": 0.679,
+   "inexpressible": 0.217,
+   "reference_group": 0.417,
+   "normative_group": 0.443,
+   "normative_given_accepted": 0.443,
+   "gap": -0.026
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "n": 70,
+   "accepted": 1.0,
+   "score": 0.338,
+   "score_given_accepted": 0.338,
+   "core": 0.457,
+   "convention_dependent": 0.09,
+   "score3": 0.421,
+   "label_acc": 0.583,
+   "inexpressible": 0.352,
+   "reference_group": 0.383,
+   "normative_group": 0.32,
+   "normative_given_accepted": 0.32,
+   "gap": 0.063
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "n": 70,
+   "accepted": 1.0,
+   "score": 0.374,
+   "score_given_accepted": 0.374,
+   "core": 0.539,
+   "convention_dependent": 0.07,
+   "score3": 0.462,
+   "label_acc": 0.633,
+   "inexpressible": 0.302,
+   "reference_group": 0.35,
+   "normative_group": 0.383,
+   "normative_given_accepted": 0.383,
+   "gap": -0.033
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "n": 70,
+   "accepted": 0.886,
+   "score": 0.288,
+   "score_given_accepted": 0.325,
+   "core": 0.39,
+   "convention_dependent": 0.085,
+   "score3": 0.364,
+   "label_acc": 0.498,
+   "inexpressible": 0.355,
+   "reference_group": 0.317,
+   "normative_group": 0.277,
+   "normative_given_accepted": 0.301,
+   "gap": 0.04
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "n": 70,
+   "accepted": 0.929,
+   "score": 0.296,
+   "score_given_accepted": 0.319,
+   "core": 0.417,
+   "convention_dependent": 0.053,
+   "score3": 0.361,
+   "label_acc": 0.674,
+   "inexpressible": 0.333,
+   "reference_group": 0.271,
+   "normative_group": 0.307,
+   "normative_given_accepted": 0.326,
+   "gap": -0.036
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "n": 70,
+   "accepted": 0.929,
+   "score": 0.327,
+   "score_given_accepted": 0.353,
+   "core": 0.46,
+   "convention_dependent": 0.061,
+   "score3": 0.392,
+   "label_acc": 0.667,
+   "inexpressible": 0.277,
+   "reference_group": 0.304,
+   "normative_group": 0.337,
+   "normative_given_accepted": 0.358,
+   "gap": -0.033
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "n": 70,
+   "accepted": 0.614,
+   "score": 0.207,
+   "score_given_accepted": 0.337,
+   "core": 0.267,
+   "convention_dependent": 0.105,
+   "score3": 0.219,
+   "label_acc": 0.46,
+   "inexpressible": 0.326,
+   "reference_group": 0.158,
+   "normative_group": 0.227,
+   "normative_given_accepted": 0.354,
+   "gap": -0.069
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "n": 70,
+   "accepted": 0.929,
+   "score": 0.417,
+   "score_given_accepted": 0.449,
+   "core": 0.564,
+   "convention_dependent": 0.094,
+   "score3": 0.5,
+   "label_acc": 0.69,
+   "inexpressible": 0.187,
+   "reference_group": 0.425,
+   "normative_group": 0.413,
+   "normative_given_accepted": 0.44,
+   "gap": 0.012
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "n": 70,
+   "accepted": 0.986,
+   "score": 0.313,
+   "score_given_accepted": 0.318,
+   "core": 0.416,
+   "convention_dependent": 0.066,
+   "score3": 0.368,
+   "label_acc": 0.736,
+   "inexpressible": 0.35,
+   "reference_group": 0.321,
+   "normative_group": 0.31,
+   "normative_given_accepted": 0.316,
+   "gap": 0.011
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "n": 70,
+   "accepted": 0.929,
+   "score": 0.362,
+   "score_given_accepted": 0.39,
+   "core": 0.49,
+   "convention_dependent": 0.082,
+   "score3": 0.417,
+   "label_acc": 0.681,
+   "inexpressible": 0.262,
+   "reference_group": 0.317,
+   "normative_group": 0.38,
+   "normative_given_accepted": 0.404,
+   "gap": -0.063
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 70,
+   "accepted": 0.743,
+   "score": 0.244,
+   "score_given_accepted": 0.329,
+   "core": 0.32,
+   "convention_dependent": 0.053,
+   "score3": 0.285,
+   "label_acc": 0.548,
+   "inexpressible": 0.359,
+   "reference_group": 0.221,
+   "normative_group": 0.253,
+   "normative_given_accepted": 0.333,
+   "gap": -0.032
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "n": 70,
+   "accepted": 0.571,
+   "score": 0.199,
+   "score_given_accepted": 0.348,
+   "core": 0.331,
+   "convention_dependent": 0.019,
+   "score3": 0.227,
+   "label_acc": 0.383,
+   "inexpressible": 0.312,
+   "reference_group": 0.212,
+   "normative_group": 0.193,
+   "normative_given_accepted": 0.345,
+   "gap": 0.019
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "n": 70,
+   "accepted": 0.571,
+   "score": 0.215,
+   "score_given_accepted": 0.377,
+   "core": 0.346,
+   "convention_dependent": 0.019,
+   "score3": 0.244,
+   "label_acc": 0.4,
+   "inexpressible": 0.308,
+   "reference_group": 0.271,
+   "normative_group": 0.193,
+   "normative_given_accepted": 0.345,
+   "gap": 0.078
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "n": 70,
+   "accepted": 0.257,
+   "score": 0.107,
+   "score_given_accepted": 0.417,
+   "core": 0.153,
+   "convention_dependent": 0.025,
+   "score3": 0.145,
+   "label_acc": 0.174,
+   "inexpressible": 0.194,
+   "reference_group": 0.142,
+   "normative_group": 0.093,
+   "normative_given_accepted": 0.389,
+   "gap": 0.049
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "n": 70,
+   "accepted": 0.571,
+   "score": 0.213,
+   "score_given_accepted": 0.373,
+   "core": 0.352,
+   "convention_dependent": 0.019,
+   "score3": 0.251,
+   "label_acc": 0.383,
+   "inexpressible": 0.3,
+   "reference_group": 0.254,
+   "normative_group": 0.197,
+   "normative_given_accepted": 0.351,
+   "gap": 0.057
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "n": 70,
+   "accepted": 0.729,
+   "score": 0.304,
+   "score_given_accepted": 0.417,
+   "core": 0.467,
+   "convention_dependent": 0.06,
+   "score3": 0.344,
+   "label_acc": 0.479,
+   "inexpressible": 0.309,
+   "reference_group": 0.263,
+   "normative_group": 0.32,
+   "normative_given_accepted": 0.444,
+   "gap": -0.057
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "n": 70,
+   "accepted": 0.571,
+   "score": 0.215,
+   "score_given_accepted": 0.377,
+   "core": 0.351,
+   "convention_dependent": 0.019,
+   "score3": 0.244,
+   "label_acc": 0.4,
+   "inexpressible": 0.308,
+   "reference_group": 0.271,
+   "normative_group": 0.193,
+   "normative_given_accepted": 0.345,
+   "gap": 0.078
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "n": 70,
+   "accepted": 0.271,
+   "score": 0.09,
+   "score_given_accepted": 0.333,
+   "core": 0.155,
+   "convention_dependent": 0.004,
+   "score3": 0.098,
+   "label_acc": 0.164,
+   "inexpressible": 0.377,
+   "reference_group": 0.067,
+   "normative_group": 0.1,
+   "normative_given_accepted": 0.417,
+   "gap": -0.033
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "n": 70,
+   "accepted": 0.629,
+   "score": 0.107,
+   "score_given_accepted": 0.17,
+   "core": 0.184,
+   "convention_dependent": 0.0,
+   "score3": 0.138,
+   "label_acc": 0.417,
+   "inexpressible": 0.375,
+   "reference_group": 0.125,
+   "normative_group": 0.1,
+   "normative_given_accepted": 0.156,
+   "gap": 0.025
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "n": 70,
+   "accepted": 0.629,
+   "score": 0.1,
+   "score_given_accepted": 0.159,
+   "core": 0.163,
+   "convention_dependent": 0.0,
+   "score3": 0.119,
+   "label_acc": 0.455,
+   "inexpressible": 0.402,
+   "reference_group": 0.125,
+   "normative_group": 0.09,
+   "normative_given_accepted": 0.141,
+   "gap": 0.035
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "n": 70,
+   "accepted": 0.229,
+   "score": 0.033,
+   "score_given_accepted": 0.146,
+   "core": 0.064,
+   "convention_dependent": 0.0,
+   "score3": 0.06,
+   "label_acc": 0.145,
+   "inexpressible": 0.302,
+   "reference_group": 0.017,
+   "normative_group": 0.04,
+   "normative_given_accepted": 0.154,
+   "gap": -0.023
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "n": 70,
+   "accepted": 0.629,
+   "score": 0.119,
+   "score_given_accepted": 0.189,
+   "core": 0.22,
+   "convention_dependent": 0.0,
+   "score3": 0.176,
+   "label_acc": 0.393,
+   "inexpressible": 0.337,
+   "reference_group": 0.133,
+   "normative_group": 0.113,
+   "normative_given_accepted": 0.177,
+   "gap": 0.02
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "n": 70,
+   "accepted": 0.6,
+   "score": 0.152,
+   "score_given_accepted": 0.254,
+   "core": 0.227,
+   "convention_dependent": 0.015,
+   "score3": 0.179,
+   "label_acc": 0.436,
+   "inexpressible": 0.345,
+   "reference_group": 0.15,
+   "normative_group": 0.153,
+   "normative_given_accepted": 0.24,
+   "gap": -0.003
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "n": 70,
+   "accepted": 0.629,
+   "score": 0.105,
+   "score_given_accepted": 0.167,
+   "core": 0.177,
+   "convention_dependent": 0.0,
+   "score3": 0.126,
+   "label_acc": 0.452,
+   "inexpressible": 0.398,
+   "reference_group": 0.125,
+   "normative_group": 0.097,
+   "normative_given_accepted": 0.151,
+   "gap": 0.028
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 70,
+   "accepted": 0.286,
+   "score": 0.024,
+   "score_given_accepted": 0.083,
+   "core": 0.05,
+   "convention_dependent": 0.0,
+   "score3": 0.033,
+   "label_acc": 0.188,
+   "inexpressible": 0.425,
+   "reference_group": 0.042,
+   "normative_group": 0.017,
+   "normative_given_accepted": 0.06,
+   "gap": 0.025
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "n": 28,
+   "accepted": 1.0,
+   "score": 0.22,
+   "score_given_accepted": 0.22,
+   "core": 0.34,
+   "convention_dependent": 0.02,
+   "score3": 0.262,
+   "label_acc": 0.815,
+   "inexpressible": 0.542,
+   "reference_group": 0.271,
+   "normative_group": 0.2,
+   "normative_given_accepted": 0.2,
+   "gap": 0.071
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "n": 28,
+   "accepted": 1.0,
+   "score": 0.179,
+   "score_given_accepted": 0.179,
+   "core": 0.246,
+   "convention_dependent": 0.027,
+   "score3": 0.208,
+   "label_acc": 0.857,
+   "inexpressible": 0.583,
+   "reference_group": 0.125,
+   "normative_group": 0.2,
+   "normative_given_accepted": 0.2,
+   "gap": -0.075
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "n": 28,
+   "accepted": 0.714,
+   "score": 0.048,
+   "score_given_accepted": 0.067,
+   "core": 0.057,
+   "convention_dependent": 0.027,
+   "score3": 0.06,
+   "label_acc": 0.613,
+   "inexpressible": 0.558,
+   "reference_group": 0.062,
+   "normative_group": 0.042,
+   "normative_given_accepted": 0.064,
+   "gap": 0.02
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "n": 28,
+   "accepted": 1.0,
+   "score": 0.292,
+   "score_given_accepted": 0.292,
+   "core": 0.436,
+   "convention_dependent": 0.047,
+   "score3": 0.357,
+   "label_acc": 0.804,
+   "inexpressible": 0.476,
+   "reference_group": 0.271,
+   "normative_group": 0.3,
+   "normative_given_accepted": 0.3,
+   "gap": -0.029
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "n": 28,
+   "accepted": 1.0,
+   "score": 0.232,
+   "score_given_accepted": 0.232,
+   "core": 0.376,
+   "convention_dependent": 0.02,
+   "score3": 0.286,
+   "label_acc": 0.815,
+   "inexpressible": 0.56,
+   "reference_group": 0.292,
+   "normative_group": 0.208,
+   "normative_given_accepted": 0.208,
+   "gap": 0.084
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "n": 28,
+   "accepted": 1.0,
+   "score": 0.208,
+   "score_given_accepted": 0.208,
+   "core": 0.257,
+   "convention_dependent": 0.077,
+   "score3": 0.238,
+   "label_acc": 0.839,
+   "inexpressible": 0.536,
+   "reference_group": 0.208,
+   "normative_group": 0.208,
+   "normative_given_accepted": 0.208,
+   "gap": 0.0
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "n": 28,
+   "accepted": 0.857,
+   "score": 0.185,
+   "score_given_accepted": 0.215,
+   "core": 0.298,
+   "convention_dependent": 0.019,
+   "score3": 0.226,
+   "label_acc": 0.685,
+   "inexpressible": 0.576,
+   "reference_group": 0.271,
+   "normative_group": 0.15,
+   "normative_given_accepted": 0.176,
+   "gap": 0.121
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "n": 28,
+   "accepted": 1.0,
+   "score": 0.28,
+   "score_given_accepted": 0.28,
+   "core": 0.379,
+   "convention_dependent": 0.04,
+   "score3": 0.292,
+   "label_acc": 0.917,
+   "inexpressible": 0.637,
+   "reference_group": 0.229,
+   "normative_group": 0.3,
+   "normative_given_accepted": 0.3,
+   "gap": -0.071
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "n": 28,
+   "accepted": 1.0,
+   "score": 0.238,
+   "score_given_accepted": 0.238,
+   "core": 0.329,
+   "convention_dependent": 0.04,
+   "score3": 0.256,
+   "label_acc": 0.917,
+   "inexpressible": 0.667,
+   "reference_group": 0.146,
+   "normative_group": 0.275,
+   "normative_given_accepted": 0.275,
+   "gap": -0.129
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "n": 28,
+   "accepted": 0.929,
+   "score": 0.298,
+   "score_given_accepted": 0.321,
+   "core": 0.386,
+   "convention_dependent": 0.13,
+   "score3": 0.298,
+   "label_acc": 0.821,
+   "inexpressible": 0.481,
+   "reference_group": 0.188,
+   "normative_group": 0.342,
+   "normative_given_accepted": 0.36,
+   "gap": -0.154
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "n": 28,
+   "accepted": 1.0,
+   "score": 0.411,
+   "score_given_accepted": 0.411,
+   "core": 0.55,
+   "convention_dependent": 0.133,
+   "score3": 0.429,
+   "label_acc": 0.905,
+   "inexpressible": 0.47,
+   "reference_group": 0.229,
+   "normative_group": 0.483,
+   "normative_given_accepted": 0.483,
+   "gap": -0.254
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "n": 28,
+   "accepted": 1.0,
+   "score": 0.28,
+   "score_given_accepted": 0.28,
+   "core": 0.379,
+   "convention_dependent": 0.04,
+   "score3": 0.292,
+   "label_acc": 0.917,
+   "inexpressible": 0.637,
+   "reference_group": 0.229,
+   "normative_group": 0.3,
+   "normative_given_accepted": 0.3,
+   "gap": -0.071
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "n": 28,
+   "accepted": 1.0,
+   "score": 0.28,
+   "score_given_accepted": 0.28,
+   "core": 0.379,
+   "convention_dependent": 0.04,
+   "score3": 0.298,
+   "label_acc": 0.917,
+   "inexpressible": 0.637,
+   "reference_group": 0.208,
+   "normative_group": 0.308,
+   "normative_given_accepted": 0.308,
+   "gap": -0.1
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 28,
+   "accepted": 0.964,
+   "score": 0.28,
+   "score_given_accepted": 0.29,
+   "core": 0.379,
+   "convention_dependent": 0.04,
+   "score3": 0.292,
+   "label_acc": 0.881,
+   "inexpressible": 0.623,
+   "reference_group": 0.229,
+   "normative_group": 0.3,
+   "normative_given_accepted": 0.3,
+   "gap": -0.071
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "n": 5,
+   "accepted": 0.8,
+   "score": 0.087,
+   "score_given_accepted": 0.117,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.118,
+   "label_acc": 0.163,
+   "inexpressible": 0.617
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "n": 5,
+   "accepted": 0.8,
+   "score": 0.087,
+   "score_given_accepted": 0.117,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.118,
+   "label_acc": 0.163,
+   "inexpressible": 0.617
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "n": 5,
+   "accepted": 0.8,
+   "score": 0.25,
+   "score_given_accepted": 0.312,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.223,
+   "label_acc": 0.347,
+   "inexpressible": 0.354
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "n": 5,
+   "accepted": 0.8,
+   "score": 0.087,
+   "score_given_accepted": 0.117,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.118,
+   "label_acc": 0.163,
+   "inexpressible": 0.617
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "n": 5,
+   "accepted": 1.0,
+   "score": 0.1,
+   "score_given_accepted": 0.1,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.097,
+   "label_acc": 0.093,
+   "inexpressible": 0.833
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "n": 5,
+   "accepted": 0.8,
+   "score": 0.087,
+   "score_given_accepted": 0.117,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.118,
+   "label_acc": 0.163,
+   "inexpressible": 0.617
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "n": 5,
+   "accepted": 0.2,
+   "score": 0.027,
+   "score_given_accepted": 0.133,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.025,
+   "label_acc": 0.027,
+   "inexpressible": 0.867
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "n": 5,
+   "accepted": 0.8,
+   "score": 0.048,
+   "score_given_accepted": 0.06,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.044,
+   "label_acc": 0.217,
+   "inexpressible": 0.842
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "n": 5,
+   "accepted": 0.8,
+   "score": 0.215,
+   "score_given_accepted": 0.269,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.187,
+   "label_acc": 0.383,
+   "inexpressible": 0.592
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "n": 5,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "n": 5,
+   "accepted": 0.8,
+   "score": 0.215,
+   "score_given_accepted": 0.269,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.187,
+   "label_acc": 0.383,
+   "inexpressible": 0.592
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "n": 5,
+   "accepted": 1.0,
+   "score": 0.05,
+   "score_given_accepted": 0.05,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.044,
+   "label_acc": 0.268,
+   "inexpressible": 0.821
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "n": 5,
+   "accepted": 0.8,
+   "score": 0.215,
+   "score_given_accepted": 0.269,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.187,
+   "label_acc": 0.383,
+   "inexpressible": 0.592
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 5,
+   "accepted": 0.4,
+   "score": 0.013,
+   "score_given_accepted": 0.033,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.011,
+   "label_acc": 0.107,
+   "inexpressible": 0.833
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "n": 11,
+   "accepted": 0.364,
+   "score": 0.102,
+   "score_given_accepted": 0.279,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.096,
+   "label_acc": 0.288,
+   "inexpressible": 0.0
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "n": 11,
+   "accepted": 0.182,
+   "score": 0.0,
+   "score_given_accepted": 0.0,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.134,
+   "inexpressible": 0.033
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 11,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "n": 5,
+   "accepted": 0.6,
+   "score": 0.0,
+   "score_given_accepted": 0.0,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.026,
+   "label_acc": 0.093,
+   "inexpressible": 0.4
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "n": 5,
+   "accepted": 0.6,
+   "score": 0.0,
+   "score_given_accepted": 0.0,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.026,
+   "label_acc": 0.093,
+   "inexpressible": 0.4
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "n": 5,
+   "accepted": 0.2,
+   "score": 0.0,
+   "score_given_accepted": 0.0,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.12,
+   "inexpressible": 0.133
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "n": 5,
+   "accepted": 0.6,
+   "score": 0.0,
+   "score_given_accepted": 0.0,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.026,
+   "label_acc": 0.093,
+   "inexpressible": 0.4
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "n": 5,
+   "accepted": 0.8,
+   "score": 0.033,
+   "score_given_accepted": 0.044,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.058,
+   "label_acc": 0.267,
+   "inexpressible": 0.289
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "n": 5,
+   "accepted": 0.6,
+   "score": 0.0,
+   "score_given_accepted": 0.0,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.026,
+   "label_acc": 0.093,
+   "inexpressible": 0.4
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "n": 5,
+   "accepted": 0.4,
+   "score": 0.0,
+   "score_given_accepted": 0.0,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.026,
+   "label_acc": 0.093,
+   "inexpressible": 0.0
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "n": 5,
+   "accepted": 1.0,
+   "score": 0.192,
+   "score_given_accepted": 0.192,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.17,
+   "label_acc": 0.288,
+   "inexpressible": 0.071
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "n": 5,
+   "accepted": 1.0,
+   "score": 0.058,
+   "score_given_accepted": 0.058,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.051,
+   "label_acc": 0.245,
+   "inexpressible": 0.154
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "n": 5,
+   "accepted": 1.0,
+   "score": 0.148,
+   "score_given_accepted": 0.148,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.163,
+   "label_acc": 0.262,
+   "inexpressible": 0.331
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "n": 5,
+   "accepted": 1.0,
+   "score": 0.192,
+   "score_given_accepted": 0.192,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.17,
+   "label_acc": 0.288,
+   "inexpressible": 0.071
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "n": 5,
+   "accepted": 1.0,
+   "score": 0.342,
+   "score_given_accepted": 0.342,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.326,
+   "label_acc": 0.342,
+   "inexpressible": 0.071
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "n": 5,
+   "accepted": 1.0,
+   "score": 0.192,
+   "score_given_accepted": 0.192,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.17,
+   "label_acc": 0.272,
+   "inexpressible": 0.154
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 5,
+   "accepted": 0.6,
+   "score": 0.14,
+   "score_given_accepted": 0.233,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.123,
+   "label_acc": 0.195,
+   "inexpressible": 0.072
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "n": 18,
+   "accepted": 0.833,
+   "score": 0.19,
+   "score_given_accepted": 0.228,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.172,
+   "label_acc": 0.344,
+   "inexpressible": 0.5
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "n": 18,
+   "accepted": 0.833,
+   "score": 0.155,
+   "score_given_accepted": 0.186,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.142,
+   "label_acc": 0.371,
+   "inexpressible": 0.518
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "n": 18,
+   "accepted": 0.611,
+   "score": 0.103,
+   "score_given_accepted": 0.169,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.108,
+   "label_acc": 0.226,
+   "inexpressible": 0.472
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "n": 18,
+   "accepted": 0.833,
+   "score": 0.239,
+   "score_given_accepted": 0.286,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.221,
+   "label_acc": 0.337,
+   "inexpressible": 0.475
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "n": 18,
+   "accepted": 1.0,
+   "score": 0.225,
+   "score_given_accepted": 0.225,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.206,
+   "label_acc": 0.373,
+   "inexpressible": 0.557
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "n": 18,
+   "accepted": 0.833,
+   "score": 0.198,
+   "score_given_accepted": 0.237,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.185,
+   "label_acc": 0.368,
+   "inexpressible": 0.465
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "n": 18,
+   "accepted": 0.556,
+   "score": 0.141,
+   "score_given_accepted": 0.254,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.123,
+   "label_acc": 0.22,
+   "inexpressible": 0.493
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "n": 18,
+   "accepted": 0.778,
+   "score": 0.087,
+   "score_given_accepted": 0.111,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.113,
+   "label_acc": 0.355,
+   "inexpressible": 0.483
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "n": 18,
+   "accepted": 0.778,
+   "score": 0.082,
+   "score_given_accepted": 0.106,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.099,
+   "label_acc": 0.325,
+   "inexpressible": 0.537
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "n": 18,
+   "accepted": 0.389,
+   "score": 0.098,
+   "score_given_accepted": 0.253,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.095,
+   "label_acc": 0.19,
+   "inexpressible": 0.308
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "n": 18,
+   "accepted": 0.778,
+   "score": 0.124,
+   "score_given_accepted": 0.159,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.149,
+   "label_acc": 0.35,
+   "inexpressible": 0.488
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "n": 18,
+   "accepted": 0.944,
+   "score": 0.18,
+   "score_given_accepted": 0.191,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.194,
+   "label_acc": 0.451,
+   "inexpressible": 0.44
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "n": 18,
+   "accepted": 0.778,
+   "score": 0.082,
+   "score_given_accepted": 0.106,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.099,
+   "label_acc": 0.325,
+   "inexpressible": 0.537
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 18,
+   "accepted": 0.556,
+   "score": 0.087,
+   "score_given_accepted": 0.156,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.096,
+   "label_acc": 0.264,
+   "inexpressible": 0.429
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "n": 43,
+   "accepted": 0.07,
+   "score": 0.025,
+   "score_given_accepted": 0.353,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.024,
+   "label_acc": 0.057,
+   "inexpressible": 0.42
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "n": 43,
+   "accepted": 0.07,
+   "score": 0.025,
+   "score_given_accepted": 0.353,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.024,
+   "label_acc": 0.057,
+   "inexpressible": 0.42
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "n": 43,
+   "accepted": 0.023,
+   "score": 0.009,
+   "score_given_accepted": 0.375,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.009,
+   "label_acc": 0.02,
+   "inexpressible": 0.5
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "n": 43,
+   "accepted": 0.07,
+   "score": 0.025,
+   "score_given_accepted": 0.353,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.024,
+   "label_acc": 0.057,
+   "inexpressible": 0.42
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "n": 43,
+   "accepted": 0.558,
+   "score": 0.195,
+   "score_given_accepted": 0.363,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.189,
+   "label_acc": 0.388,
+   "inexpressible": 0.196
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "n": 43,
+   "accepted": 0.07,
+   "score": 0.025,
+   "score_given_accepted": 0.353,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.024,
+   "label_acc": 0.057,
+   "inexpressible": 0.42
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "n": 43,
+   "accepted": 0.047,
+   "score": 0.019,
+   "score_given_accepted": 0.404,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.018,
+   "label_acc": 0.034,
+   "inexpressible": 0.38
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "n": 43,
+   "accepted": 0.14,
+   "score": 0.011,
+   "score_given_accepted": 0.082,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.013,
+   "label_acc": 0.113,
+   "inexpressible": 0.344
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "n": 43,
+   "accepted": 0.14,
+   "score": 0.011,
+   "score_given_accepted": 0.082,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.013,
+   "label_acc": 0.113,
+   "inexpressible": 0.344
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "n": 43,
+   "accepted": 0.093,
+   "score": 0.034,
+   "score_given_accepted": 0.473,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.034,
+   "label_acc": 0.061,
+   "inexpressible": 0.227
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "n": 43,
+   "accepted": 0.14,
+   "score": 0.011,
+   "score_given_accepted": 0.082,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.013,
+   "label_acc": 0.113,
+   "inexpressible": 0.344
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "n": 43,
+   "accepted": 0.302,
+   "score": 0.029,
+   "score_given_accepted": 0.103,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.029,
+   "label_acc": 0.241,
+   "inexpressible": 0.286
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "n": 43,
+   "accepted": 0.14,
+   "score": 0.011,
+   "score_given_accepted": 0.082,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.013,
+   "label_acc": 0.113,
+   "inexpressible": 0.344
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 43,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "n": 18,
+   "accepted": 0.722,
+   "score": 0.039,
+   "score_given_accepted": 0.054,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.055,
+   "label_acc": 0.206,
+   "inexpressible": 0.18
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "n": 18,
+   "accepted": 0.722,
+   "score": 0.041,
+   "score_given_accepted": 0.056,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.061,
+   "label_acc": 0.209,
+   "inexpressible": 0.18
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "n": 18,
+   "accepted": 0.5,
+   "score": 0.036,
+   "score_given_accepted": 0.071,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.076,
+   "label_acc": 0.157,
+   "inexpressible": 0.225
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "n": 18,
+   "accepted": 0.722,
+   "score": 0.064,
+   "score_given_accepted": 0.089,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.08,
+   "label_acc": 0.211,
+   "inexpressible": 0.183
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "n": 18,
+   "accepted": 0.944,
+   "score": 0.04,
+   "score_given_accepted": 0.043,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.065,
+   "label_acc": 0.294,
+   "inexpressible": 0.168
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "n": 18,
+   "accepted": 0.722,
+   "score": 0.041,
+   "score_given_accepted": 0.056,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.061,
+   "label_acc": 0.209,
+   "inexpressible": 0.18
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "n": 18,
+   "accepted": 0.333,
+   "score": 0.0,
+   "score_given_accepted": 0.0,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.093,
+   "inexpressible": 0.12
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "n": 18,
+   "accepted": 1.0,
+   "score": 0.345,
+   "score_given_accepted": 0.345,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.396,
+   "label_acc": 0.37,
+   "inexpressible": 0.11
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "n": 18,
+   "accepted": 1.0,
+   "score": 0.273,
+   "score_given_accepted": 0.273,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.352,
+   "label_acc": 0.313,
+   "inexpressible": 0.114
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "n": 18,
+   "accepted": 0.722,
+   "score": 0.191,
+   "score_given_accepted": 0.264,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.233,
+   "label_acc": 0.21,
+   "inexpressible": 0.176
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "n": 18,
+   "accepted": 1.0,
+   "score": 0.345,
+   "score_given_accepted": 0.345,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.427,
+   "label_acc": 0.37,
+   "inexpressible": 0.088
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "n": 18,
+   "accepted": 1.0,
+   "score": 0.328,
+   "score_given_accepted": 0.328,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.309,
+   "label_acc": 0.364,
+   "inexpressible": 0.141
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "n": 18,
+   "accepted": 1.0,
+   "score": 0.295,
+   "score_given_accepted": 0.295,
+   "core": null,
+   "convention_dependent": null,
+   "score3": 0.374,
+   "label_acc": 0.325,
+   "inexpressible": 0.08
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "n": 18,
+   "accepted": 0.611,
+   "score": 0.245,
+   "score_given_accepted": 0.402,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.241,
+   "label_acc": 0.257,
+   "inexpressible": 0.157
+  }
+ ],
+ "phenomena": [
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.433
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.667
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.567
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.467
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.433
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.767
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.667
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.567
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.267
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.633
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.667
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.767
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.267
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.467
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.433
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.733
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.667
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.7
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.267
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.433
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.7
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.767
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.667
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.567
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.433
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.633
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.35
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.433
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.567
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.6
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.467
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.55
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.467
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.433
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.633
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.6
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.467
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.7
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.8
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.7
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.433
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.633
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.35
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.7
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.567
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.6
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.633
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.433
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.633
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.35
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "luna",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.35
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.35
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.333
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.267
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.35
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.4
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.867
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.15
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.567
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.533
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.35
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.467
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.233
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.367
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.267
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.267
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.2
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.267
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.133
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.433
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.267
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.1
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.3
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.5
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.267
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "closure",
+   "n": 5,
+   "score": 0.033
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "conditional",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "ctd",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "epistemic_threshold",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "exception_distant",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "exception_local",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "graded",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "lex_specialis",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "maintenance",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "plain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "priority_explicit",
+   "n": 5,
+   "score": 0.167
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "priority_implicit",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "reparation_chain",
+   "n": 5,
+   "score": 0.0
+  },
+  {
+   "model": "qwen",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "undercutter",
+   "n": 5,
+   "score": 0.067
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.75
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.833
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "bok",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.833
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "cycle",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "dsp",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.75
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.833
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.583
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "hyprej",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.75
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.833
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "refine",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.75
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "sc",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.833
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "isabelle",
+   "technique": "zero_shot",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.75
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.583
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.833
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "bok",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.667
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.5
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "cycle",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.833
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.5
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "dsp",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.667
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.75
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.583
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.833
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.667
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.5
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "hyprej",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.583
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.75
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.583
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.833
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "refine",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.667
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.75
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.75
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "sc",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.25
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "closure",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "conditional",
+   "n": 2,
+   "score": 0.083
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "ctd",
+   "n": 2,
+   "score": 0.417
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "epistemic_threshold",
+   "n": 2,
+   "score": 0.75
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "exception_distant",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "exception_local",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "graded",
+   "n": 2,
+   "score": 0.583
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "lex_specialis",
+   "n": 2,
+   "score": 0.167
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "maintenance",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "plain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "priority_explicit",
+   "n": 2,
+   "score": 0.833
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "priority_implicit",
+   "n": 2,
+   "score": 0.333
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "reparation_chain",
+   "n": 2,
+   "score": 0.0
+  },
+  {
+   "model": "sol",
+   "target": "lean",
+   "technique": "zero_shot",
+   "phenomenon": "undercutter",
+   "n": 2,
+   "score": 0.25
+  }
+ ],
+ "representation": [
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "n": 289,
+   "string_encoding": 0.048,
+   "opaque_or_axioms": 0.114,
+   "bool_valued": 0.993,
+   "prop_predicates": 0.882,
+   "deep_embedding": 0.007,
+   "shallow_modal": 0.007,
+   "deontic_operators": 0.765,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.498,
+   "violation_encoded": 0.218,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "n": 302,
+   "string_encoding": 0.043,
+   "opaque_or_axioms": 0.146,
+   "bool_valued": 0.142,
+   "prop_predicates": 0.983,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.03,
+   "deontic_operators": 0.699,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.026,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.48,
+   "violation_encoded": 0.169,
+   "no_normative_content": 0.003
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "n": 392,
+   "string_encoding": 0.151,
+   "opaque_or_axioms": 0.538,
+   "bool_valued": 0.934,
+   "prop_predicates": 0.434,
+   "deep_embedding": 0.003,
+   "shallow_modal": 0.36,
+   "deontic_operators": 0.768,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.589,
+   "violation_encoded": 0.224,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "n": 396,
+   "string_encoding": 0.061,
+   "opaque_or_axioms": 0.538,
+   "bool_valued": 0.045,
+   "prop_predicates": 0.987,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.27,
+   "deontic_operators": 0.73,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.217,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.573,
+   "violation_encoded": 0.23,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "n": 117,
+   "string_encoding": 0.026,
+   "opaque_or_axioms": 0.017,
+   "bool_valued": 0.991,
+   "prop_predicates": 0.325,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.026,
+   "deontic_operators": 0.812,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.538,
+   "violation_encoded": 0.333,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "n": 127,
+   "string_encoding": 0.016,
+   "opaque_or_axioms": 0.016,
+   "bool_valued": 0.008,
+   "prop_predicates": 1.0,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.016,
+   "deontic_operators": 0.661,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.504,
+   "violation_encoded": 0.362,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "isabelle",
+   "n": 25,
+   "string_encoding": 0.0,
+   "opaque_or_axioms": 0.16,
+   "bool_valued": 1.0,
+   "prop_predicates": 0.96,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.04,
+   "deontic_operators": 0.76,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.84,
+   "violation_encoded": 0.4,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "lean",
+   "n": 23,
+   "string_encoding": 0.0,
+   "opaque_or_axioms": 0.174,
+   "bool_valued": 0.174,
+   "prop_predicates": 0.87,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.087,
+   "deontic_operators": 0.826,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.826,
+   "violation_encoded": 0.478,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "isabelle",
+   "n": 73,
+   "string_encoding": 0.726,
+   "opaque_or_axioms": 0.863,
+   "bool_valued": 0.986,
+   "prop_predicates": 0.247,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.26,
+   "deontic_operators": 0.753,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.918,
+   "violation_encoded": 0.438,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_first20",
+   "model": "qwen",
+   "target": "lean",
+   "n": 75,
+   "string_encoding": 0.693,
+   "opaque_or_axioms": 0.76,
+   "bool_valued": 0.373,
+   "prop_predicates": 1.0,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.107,
+   "deontic_operators": 0.707,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.413,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.947,
+   "violation_encoded": 0.56,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "isabelle",
+   "n": 25,
+   "string_encoding": 0.0,
+   "opaque_or_axioms": 0.04,
+   "bool_valued": 1.0,
+   "prop_predicates": 0.28,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.12,
+   "deontic_operators": 1.0,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 1.0,
+   "violation_encoded": 0.88,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "lean",
+   "n": 22,
+   "string_encoding": 0.0,
+   "opaque_or_axioms": 0.0,
+   "bool_valued": 0.091,
+   "prop_predicates": 1.0,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.273,
+   "deontic_operators": 0.682,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 1.0,
+   "violation_encoded": 0.955,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "isabelle",
+   "n": 82,
+   "string_encoding": 0.049,
+   "opaque_or_axioms": 0.195,
+   "bool_valued": 0.988,
+   "prop_predicates": 0.902,
+   "deep_embedding": 0.024,
+   "shallow_modal": 0.085,
+   "deontic_operators": 0.78,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.72,
+   "violation_encoded": 0.5,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "lean",
+   "n": 82,
+   "string_encoding": 0.061,
+   "opaque_or_axioms": 0.268,
+   "bool_valued": 0.183,
+   "prop_predicates": 0.951,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.098,
+   "deontic_operators": 0.512,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.037,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.805,
+   "violation_encoded": 0.549,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "isabelle",
+   "n": 274,
+   "string_encoding": 0.526,
+   "opaque_or_axioms": 0.799,
+   "bool_valued": 0.978,
+   "prop_predicates": 0.383,
+   "deep_embedding": 0.026,
+   "shallow_modal": 0.31,
+   "deontic_operators": 0.774,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.755,
+   "violation_encoded": 0.449,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_rest",
+   "model": "qwen",
+   "target": "lean",
+   "n": 287,
+   "string_encoding": 0.453,
+   "opaque_or_axioms": 0.7,
+   "bool_valued": 0.429,
+   "prop_predicates": 0.979,
+   "deep_embedding": 0.059,
+   "shallow_modal": 0.22,
+   "deontic_operators": 0.672,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.463,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.763,
+   "violation_encoded": 0.491,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "isabelle",
+   "n": 94,
+   "string_encoding": 0.117,
+   "opaque_or_axioms": 0.0,
+   "bool_valued": 1.0,
+   "prop_predicates": 0.298,
+   "deep_embedding": 0.0,
+   "shallow_modal": 0.33,
+   "deontic_operators": 0.979,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.0,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.989,
+   "violation_encoded": 0.766,
+   "no_normative_content": 0.0
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "lean",
+   "n": 81,
+   "string_encoding": 0.049,
+   "opaque_or_axioms": 0.0,
+   "bool_valued": 0.074,
+   "prop_predicates": 1.0,
+   "deep_embedding": 0.025,
+   "shallow_modal": 0.333,
+   "deontic_operators": 0.716,
+   "imports_cslib": 0.0,
+   "imports_mathlib": 0.012,
+   "imports_logikey": 0.0,
+   "defeasibility_encoded": 0.988,
+   "violation_encoded": 0.864,
+   "no_normative_content": 0.0
+  }
+ ],
+ "proxies": [
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "group": "normative",
+   "n": 150,
+   "positives": 6,
+   "accepted": 0.528,
+   "sc_centrality": 0.809,
+   "cycle_f1": 0.76,
+   "judge": 0.487,
+   "accepted_but_any_proved_wrong": 0.303,
+   "accepted_but_score_below_half": 0.662
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "group": "reference",
+   "n": 60,
+   "positives": 2,
+   "accepted": 0.586,
+   "sc_centrality": 0.707,
+   "cycle_f1": 0.862,
+   "judge": 0.431,
+   "accepted_but_any_proved_wrong": 0.14,
+   "accepted_but_score_below_half": 0.64
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "group": "normative",
+   "n": 150,
+   "positives": 5,
+   "accepted": 0.634,
+   "sc_centrality": 0.532,
+   "cycle_f1": 0.593,
+   "judge": 0.663,
+   "accepted_but_any_proved_wrong": 0.234,
+   "accepted_but_score_below_half": 0.631
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "group": "reference",
+   "n": 60,
+   "positives": 4,
+   "accepted": 0.652,
+   "sc_centrality": 0.629,
+   "cycle_f1": 0.737,
+   "judge": 0.478,
+   "accepted_but_any_proved_wrong": 0.07,
+   "accepted_but_score_below_half": 0.581
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "group": "normative",
+   "n": 150,
+   "positives": 4,
+   "accepted": 0.887,
+   "sc_centrality": 0.887,
+   "cycle_f1": 0.928,
+   "judge": 0.892,
+   "accepted_but_any_proved_wrong": 0.243,
+   "accepted_but_score_below_half": 0.595
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "group": "reference",
+   "n": 60,
+   "positives": 1,
+   "accepted": 0.839,
+   "sc_centrality": 0.915,
+   "cycle_f1": 0.678,
+   "judge": 0.72,
+   "accepted_but_any_proved_wrong": 0.1,
+   "accepted_but_score_below_half": 0.6
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "group": "normative",
+   "n": 150,
+   "positives": 0,
+   "accepted": null,
+   "sc_centrality": null,
+   "cycle_f1": null,
+   "judge": null,
+   "accepted_but_any_proved_wrong": 0.216,
+   "accepted_but_score_below_half": 0.902
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "group": "reference",
+   "n": 60,
+   "positives": 0,
+   "accepted": null,
+   "sc_centrality": null,
+   "cycle_f1": null,
+   "judge": null,
+   "accepted_but_any_proved_wrong": 0.0,
+   "accepted_but_score_below_half": 0.75
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "group": "normative",
+   "n": 60,
+   "positives": 0,
+   "accepted": null,
+   "sc_centrality": null,
+   "cycle_f1": null,
+   "judge": null,
+   "accepted_but_any_proved_wrong": 0.132,
+   "accepted_but_score_below_half": 0.717
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "group": "reference",
+   "n": 24,
+   "positives": 0,
+   "accepted": null,
+   "sc_centrality": null,
+   "cycle_f1": null,
+   "judge": null,
+   "accepted_but_any_proved_wrong": 0.15,
+   "accepted_but_score_below_half": 0.85
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "group": "normative",
+   "n": 60,
+   "positives": 2,
+   "accepted": 0.5,
+   "sc_centrality": 0.302,
+   "cycle_f1": 0.353,
+   "judge": 0.819,
+   "accepted_but_any_proved_wrong": 0.133,
+   "accepted_but_score_below_half": 0.617
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "group": "reference",
+   "n": 24,
+   "positives": 0,
+   "accepted": null,
+   "sc_centrality": null,
+   "cycle_f1": null,
+   "judge": null,
+   "accepted_but_any_proved_wrong": 0.0,
+   "accepted_but_score_below_half": 0.739
+  }
+ ],
+ "multiplicity": [
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "tasks": 67,
+   "mean_distinct_claim_vectors": 1.582,
+   "share_with_more_than_one": 0.537
+  },
+  {
+   "tier": "T1",
+   "model": "luna",
+   "target": "lean",
+   "tasks": 56,
+   "mean_distinct_claim_vectors": 1.482,
+   "share_with_more_than_one": 0.464
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "tasks": 13,
+   "mean_distinct_claim_vectors": 1.308,
+   "share_with_more_than_one": 0.231
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "tasks": 18,
+   "mean_distinct_claim_vectors": 0.611,
+   "share_with_more_than_one": 0.167
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "tasks": 28,
+   "mean_distinct_claim_vectors": 0.857,
+   "share_with_more_than_one": 0.25
+  },
+  {
+   "tier": "T1",
+   "model": "sol",
+   "target": "lean",
+   "tasks": 28,
+   "mean_distinct_claim_vectors": 1,
+   "share_with_more_than_one": 0.286
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "isabelle",
+   "tasks": 1,
+   "mean_distinct_claim_vectors": 1,
+   "share_with_more_than_one": 0.0
+  },
+  {
+   "tier": "T3_first20",
+   "model": "luna",
+   "target": "lean",
+   "tasks": 2,
+   "mean_distinct_claim_vectors": 1.5,
+   "share_with_more_than_one": 0.5
+  },
+  {
+   "tier": "T3_first20",
+   "model": "sol",
+   "target": "lean",
+   "tasks": 3,
+   "mean_distinct_claim_vectors": 1,
+   "share_with_more_than_one": 0.333
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "isabelle",
+   "tasks": 11,
+   "mean_distinct_claim_vectors": 1.455,
+   "share_with_more_than_one": 0.455
+  },
+  {
+   "tier": "T3_rest",
+   "model": "luna",
+   "target": "lean",
+   "tasks": 9,
+   "mean_distinct_claim_vectors": 1.111,
+   "share_with_more_than_one": 0.222
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "isabelle",
+   "tasks": 7,
+   "mean_distinct_claim_vectors": 0.429,
+   "share_with_more_than_one": 0.143
+  },
+  {
+   "tier": "T3_rest",
+   "model": "sol",
+   "target": "lean",
+   "tasks": 11,
+   "mean_distinct_claim_vectors": 2.091,
+   "share_with_more_than_one": 0.818
+  }
+ ],
+ "ladder": [
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "library",
+   "n": 50,
+   "accepted": 0.06,
+   "score": 0.013,
+   "score_given_accepted": 0.222,
+   "core": 0.022,
+   "convention_dependent": 0.0,
+   "score3": 0.013,
+   "label_acc": 0.053,
+   "inexpressible": 0.333,
+   "reference_group": null,
+   "normative_group": 0.013,
+   "normative_given_accepted": 0.222
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "technique": "schema",
+   "n": 50,
+   "accepted": 0.38,
+   "score": 0.15,
+   "score_given_accepted": 0.395,
+   "core": 0.221,
+   "convention_dependent": 0.041,
+   "score3": 0.18,
+   "label_acc": 0.233,
+   "inexpressible": 0.14,
+   "reference_group": null,
+   "normative_group": 0.15,
+   "normative_given_accepted": 0.395
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "library",
+   "n": 50,
+   "accepted": 0.0,
+   "score": 0.0,
+   "score_given_accepted": null,
+   "core": 0.0,
+   "convention_dependent": 0.0,
+   "score3": 0.0,
+   "label_acc": 0.0,
+   "inexpressible": null,
+   "reference_group": null,
+   "normative_group": 0.0,
+   "normative_given_accepted": null
+  },
+  {
+   "tier": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "technique": "schema",
+   "n": 50,
+   "accepted": 0.32,
+   "score": 0.07,
+   "score_given_accepted": 0.219,
+   "core": 0.11,
+   "convention_dependent": 0.0,
+   "score3": 0.093,
+   "label_acc": 0.207,
+   "inexpressible": 0.188,
+   "reference_group": null,
+   "normative_group": 0.07,
+   "normative_given_accepted": 0.219
+  }
+ ],
+ "calibration": {
+  "situations": 410,
+  "majority_coverage": 0.722,
+  "majority_accuracy_where_majority": 0.662,
+  "voter_accuracy": {
+   "llama": 0.595,
+   "mistral": 0.434,
+   "nemotron": 0.824,
+   "cohere": 0.433,
+   "granite": 0.554
+  },
+  "best_single_voter": [
+   "nemotron",
+   0.824
+  ],
+  "by_gold_label": {
+   "obligatory": {
+    "precision": 0.904,
+    "recall": 0.904
+   },
+   "undetermined": {
+    "precision": 1.0,
+    "recall": 0.235
+   },
+   "permitted": {
+    "precision": 0.207,
+    "recall": 0.773
+   },
+   "forbidden": {
+    "precision": 0.771,
+    "recall": 0.871
+   },
+   "conflicting": {
+    "precision": 0.0,
+    "recall": null
+   }
+  },
+  "three_way": {
+   "majority_coverage": 0.802,
+   "majority_accuracy_where_majority": 0.842,
+   "voter_accuracy": {
+    "llama": 0.778,
+    "mistral": 0.66,
+    "nemotron": 0.96,
+    "cohere": 0.655,
+    "granite": 0.796
+   }
+  }
+ },
+ "t3_reference": {
+  "chunks": 54,
+  "docs": {
+   "cc": 23,
+   "ms": 31
+  },
+  "units": 727,
+  "non_verbatim_dropped": 47,
+  "situations": 755,
+  "situation_majority_rate": 0.71,
+  "reference_label_distribution": {
+   "forbidden": 160,
+   "obligatory": 88,
+   "conflicting": 1,
+   "permitted": 283,
+   "weighed_permitted": 3,
+   "weighed_obligatory": 1
+  },
+  "unit_field_majority_rate": {
+   "force": 0.518,
+   "grade": 0.516,
+   "modal_flavour": 0.534,
+   "scope": 0.342,
+   "temporal_type": 0.458,
+   "permission_kind": 0.592,
+   "defeater_kind": 0.805,
+   "hohfeld": 0.532
+  },
+  "regex_force_conflict_rate": 0.23
+ },
+ "gate": {
+  "sol": {
+   "best": "hyprej/lean",
+   "normative_given_accepted": 0.483,
+   "passes_0.8": false
+  },
+  "qwen": {
+   "best": "refine/isabelle",
+   "normative_given_accepted": 0.444,
+   "passes_0.8": false
+  },
+  "luna": {
+   "best": "dsp/isabelle",
+   "normative_given_accepted": 0.458,
+   "passes_0.8": false
+  }
+ },
+ "spend": {
+  "total": 96.98,
+  "by_stage": {
+   "smoke": 1.04,
+   "final_smoke": 0.26,
+   "final_difficulty": 0.56,
+   "final_reference": 1.17,
+   "final_main": 55.68,
+   "final_sol_rest": 18.44,
+   "final_ladder": 16.43,
+   "final_claude_smoke": 3.41
+  }
+ },
+ "bt_judge": [
+  {
+   "source": "preview: judgments made during the formalization stages (T1 pool samples only)",
+   "doc": "T1",
+   "model": "all",
+   "target": "both",
+   "n": 626,
+   "judge_mean": 0.844,
+   "actual_score3": 0.348,
+   "actual_exact": 0.294,
+   "corr_judge_actual": 0.17,
+   "corr_cycle_f1_actual": -0.055,
+   "approved_share": 0.807,
+   "approved_mostly_wrong": 0.556,
+   "approved_actual_score3": 0.365,
+   "auroc_judge_good": 0.543,
+   "good_n": 137,
+   "claims_n": 0,
+   "claims_tuple": [
+    null,
+    null,
+    null
+   ],
+   "corr_captured_actual": null,
+   "all_captured_mostly_wrong": null,
+   "all_captured_n": 0,
+   "bins": [
+    {
+     "bin": "<0.5",
+     "n": 59,
+     "actual_score3": 0.144
+    },
+    {
+     "bin": "0.5-0.8",
+     "n": 62,
+     "actual_score3": 0.401
+    },
+    {
+     "bin": ">=0.8",
+     "n": 505,
+     "actual_score3": 0.365
+    }
+   ]
+  },
+  {
+   "source": "preview: judgments made during the formalization stages (T1 pool samples only)",
+   "doc": "T1",
+   "model": "luna",
+   "target": "isabelle",
+   "n": 192,
+   "judge_mean": 0.806,
+   "actual_score3": 0.391,
+   "actual_exact": 0.317,
+   "corr_judge_actual": 0.233,
+   "corr_cycle_f1_actual": 0.085,
+   "approved_share": 0.771,
+   "approved_mostly_wrong": 0.473,
+   "approved_actual_score3": 0.417,
+   "auroc_judge_good": 0.565,
+   "good_n": 46,
+   "claims_n": 0,
+   "claims_tuple": [
+    null,
+    null,
+    null
+   ],
+   "corr_captured_actual": null,
+   "all_captured_mostly_wrong": null,
+   "all_captured_n": 0,
+   "bins": [
+    {
+     "bin": "<0.5",
+     "n": 25,
+     "actual_score3": 0.18
+    },
+    {
+     "bin": "0.5-0.8",
+     "n": 19,
+     "actual_score3": 0.474
+    },
+    {
+     "bin": ">=0.8",
+     "n": 148,
+     "actual_score3": 0.417
+    }
+   ]
+  },
+  {
+   "source": "preview: judgments made during the formalization stages (T1 pool samples only)",
+   "doc": "T1",
+   "model": "luna",
+   "target": "lean",
+   "n": 154,
+   "judge_mean": 0.819,
+   "actual_score3": 0.39,
+   "actual_exact": 0.339,
+   "corr_judge_actual": 0.275,
+   "corr_cycle_f1_actual": 0.083,
+   "approved_share": 0.792,
+   "approved_mostly_wrong": 0.475,
+   "approved_actual_score3": 0.425,
+   "auroc_judge_good": 0.553,
+   "good_n": 35,
+   "claims_n": 0,
+   "claims_tuple": [
+    null,
+    null,
+    null
+   ],
+   "corr_captured_actual": null,
+   "all_captured_mostly_wrong": null,
+   "all_captured_n": 0,
+   "bins": [
+    {
+     "bin": "<0.5",
+     "n": 19,
+     "actual_score3": 0.105
+    },
+    {
+     "bin": "0.5-0.8",
+     "n": 13,
+     "actual_score3": 0.474
+    },
+    {
+     "bin": ">=0.8",
+     "n": 122,
+     "actual_score3": 0.425
+    }
+   ]
+  },
+  {
+   "source": "preview: judgments made during the formalization stages (T1 pool samples only)",
+   "doc": "T1",
+   "model": "qwen",
+   "target": "isabelle",
+   "n": 57,
+   "judge_mean": 0.915,
+   "actual_score3": 0.478,
+   "actual_exact": 0.417,
+   "corr_judge_actual": 0.067,
+   "corr_cycle_f1_actual": 0.127,
+   "approved_share": 0.912,
+   "approved_mostly_wrong": 0.5,
+   "approved_actual_score3": 0.492,
+   "auroc_judge_good": 0.568,
+   "good_n": 24,
+   "claims_n": 0,
+   "claims_tuple": [
+    null,
+    null,
+    null
+   ],
+   "corr_captured_actual": null,
+   "all_captured_mostly_wrong": null,
+   "all_captured_n": 0,
+   "bins": [
+    {
+     "bin": "<0.5",
+     "n": 1,
+     "actual_score3": 0.333
+    },
+    {
+     "bin": "0.5-0.8",
+     "n": 4,
+     "actual_score3": 0.333
+    },
+    {
+     "bin": ">=0.8",
+     "n": 52,
+     "actual_score3": 0.492
+    }
+   ]
+  },
+  {
+   "source": "preview: judgments made during the formalization stages (T1 pool samples only)",
+   "doc": "T1",
+   "model": "qwen",
+   "target": "lean",
+   "n": 67,
+   "judge_mean": 0.868,
+   "actual_score3": 0.219,
+   "actual_exact": 0.157,
+   "corr_judge_actual": 0.128,
+   "corr_cycle_f1_actual": -0.033,
+   "approved_share": 0.866,
+   "approved_mostly_wrong": 0.741,
+   "approved_actual_score3": 0.224,
+   "auroc_judge_good": 0.61,
+   "good_n": 13,
+   "claims_n": 0,
+   "claims_tuple": [
+    null,
+    null,
+    null
+   ],
+   "corr_captured_actual": null,
+   "all_captured_mostly_wrong": null,
+   "all_captured_n": 0,
+   "bins": [
+    {
+     "bin": "<0.5",
+     "n": 5,
+     "actual_score3": 0.0
+    },
+    {
+     "bin": "0.5-0.8",
+     "n": 4,
+     "actual_score3": 0.417
+    },
+    {
+     "bin": ">=0.8",
+     "n": 58,
+     "actual_score3": 0.224
+    }
+   ]
+  },
+  {
+   "source": "preview: judgments made during the formalization stages (T1 pool samples only)",
+   "doc": "T1",
+   "model": "sol",
+   "target": "isabelle",
+   "n": 73,
+   "judge_mean": 0.9,
+   "actual_score3": 0.233,
+   "actual_exact": 0.194,
+   "corr_judge_actual": -0.021,
+   "corr_cycle_f1_actual": -0.345,
+   "approved_share": 0.849,
+   "approved_mostly_wrong": 0.726,
+   "approved_actual_score3": 0.228,
+   "auroc_judge_good": 0.521,
+   "good_n": 9,
+   "claims_n": 0,
+   "claims_tuple": [
+    null,
+    null,
+    null
+   ],
+   "corr_captured_actual": null,
+   "all_captured_mostly_wrong": null,
+   "all_captured_n": 0,
+   "bins": [
+    {
+     "bin": "<0.5",
+     "n": 3,
+     "actual_score3": 0.278
+    },
+    {
+     "bin": "0.5-0.8",
+     "n": 8,
+     "actual_score3": 0.25
+    },
+    {
+     "bin": ">=0.8",
+     "n": 62,
+     "actual_score3": 0.228
+    }
+   ]
+  },
+  {
+   "source": "preview: judgments made during the formalization stages (T1 pool samples only)",
+   "doc": "T1",
+   "model": "sol",
+   "target": "lean",
+   "n": 83,
+   "judge_mean": 0.86,
+   "actual_score3": 0.285,
+   "actual_exact": 0.271,
+   "corr_judge_actual": 0.079,
+   "corr_cycle_f1_actual": -0.345,
+   "approved_share": 0.759,
+   "approved_mostly_wrong": 0.619,
+   "approved_actual_score3": 0.288,
+   "auroc_judge_good": 0.384,
+   "good_n": 10,
+   "claims_n": 0,
+   "claims_tuple": [
+    null,
+    null,
+    null
+   ],
+   "corr_captured_actual": null,
+   "all_captured_mostly_wrong": null,
+   "all_captured_n": 0,
+   "bins": [
+    {
+     "bin": "<0.5",
+     "n": 6,
+     "actual_score3": 0.139
+    },
+    {
+     "bin": "0.5-0.8",
+     "n": 14,
+     "actual_score3": 0.333
+    },
+    {
+     "bin": ">=0.8",
+     "n": 63,
+     "actual_score3": 0.288
+    }
+   ]
+  }
+ ]
+}

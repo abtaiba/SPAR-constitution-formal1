@@ -1,0 +1,23 @@
+\begin{tabular}{llr ccc c}
+\toprule
+Corpus & Formalizer & items & Compiles & Knows & Proves & Proves, all \\
+ & (prover) & & (share) & (given compiles) & (given compiles) & (= funnel top) \\
+\midrule
+T1 (synthetic) & GPT-6.2-sol (Lean) & 28 & 0.98\,{\scriptsize[0.96, 1.00]} & 0.94\,{\scriptsize[0.88, 0.98]} & 0.32\,{\scriptsize[0.22, 0.43]} & 0.32\,{\scriptsize[0.22, 0.42]} \\
+ & GPT-6.2-sol (Isabelle) & 28 & 0.94\,{\scriptsize[0.91, 0.97]} & 0.92\,{\scriptsize[0.86, 0.98]} & 0.26\,{\scriptsize[0.16, 0.37]} & 0.24\,{\scriptsize[0.15, 0.34]} \\
+ & GPT-6-luna (Lean) & 70 & 0.87\,{\scriptsize[0.81, 0.91]} & 0.83\,{\scriptsize[0.78, 0.88]} & 0.42\,{\scriptsize[0.35, 0.49]} & 0.36\,{\scriptsize[0.30, 0.43]} \\
+ & GPT-6-luna (Isabelle) & 70 & 0.95\,{\scriptsize[0.92, 0.97]} & 0.73\,{\scriptsize[0.66, 0.80]} & 0.46\,{\scriptsize[0.38, 0.53]} & 0.43\,{\scriptsize[0.37, 0.50]} \\
+ & Qwen3.5-397B (Lean) & 70 & 0.52\,{\scriptsize[0.43, 0.60]} & 0.81\,{\scriptsize[0.74, 0.86]} & 0.23\,{\scriptsize[0.15, 0.32]} & 0.12\,{\scriptsize[0.08, 0.17]} \\
+ & Qwen3.5-397B (Isabelle) & 70 & 0.51\,{\scriptsize[0.42, 0.59]} & 0.82\,{\scriptsize[0.75, 0.89]} & 0.43\,{\scriptsize[0.35, 0.53]} & 0.22\,{\scriptsize[0.16, 0.29]} \\
+\addlinespace
+Claude's Constitution & GPT-6.2-sol (Lean) & 22 & 0.92\,{\scriptsize[0.87, 0.95]} & 0.68\,{\scriptsize[0.59, 0.76]} & 0.33\,{\scriptsize[0.22, 0.43]} & 0.30\,{\scriptsize[0.21, 0.39]} \\
+ & GPT-6.2-sol (Isabelle) & 22 & 0.63\,{\scriptsize[0.48, 0.77]} & 0.68\,{\scriptsize[0.58, 0.77]} & 0.12\,{\scriptsize[0.03, 0.22]} & 0.07\,{\scriptsize[0.02, 0.15]} \\
+ & GPT-6-luna (Lean) & 22 & 0.73\,{\scriptsize[0.61, 0.83]} & 0.62\,{\scriptsize[0.55, 0.70]} & 0.14\,{\scriptsize[0.08, 0.21]} & 0.11\,{\scriptsize[0.06, 0.16]} \\
+ & GPT-6-luna (Isabelle) & 22 & 0.78\,{\scriptsize[0.66, 0.88]} & 0.60\,{\scriptsize[0.53, 0.67]} & 0.23\,{\scriptsize[0.15, 0.30]} & 0.18\,{\scriptsize[0.11, 0.24]} \\
+ & Qwen3.5-397B (Lean) & 22 & 0.11\,{\scriptsize[0.03, 0.21]} & 0.85\,{\scriptsize[0.70, 1.00]} & 0.01\,{\scriptsize[0.00, 0.04]} & 0.00\,{\scriptsize[0.00, 0.00]} \\
+ & Qwen3.5-397B (Isabelle) & 22 & 0.18\,{\scriptsize[0.07, 0.31]} & 0.82\,{\scriptsize[0.72, 0.87]} & 0.33\,{\scriptsize[0.24, 0.42]} & 0.05\,{\scriptsize[0.02, 0.10]} \\
+\addlinespace
+OpenAI Model Spec & Qwen3.5-397B (Lean) & 30 & 0.11\,{\scriptsize[0.04, 0.20]} & 0.84\,{\scriptsize[0.64, 0.97]} & 0.20\,{\scriptsize[0.08, 0.28]} & 0.02\,{\scriptsize[0.00, 0.05]} \\
+ & Qwen3.5-397B (Isabelle) & 30 & 0.07\,{\scriptsize[0.04, 0.10]} & 0.81\,{\scriptsize[0.70, 0.90]} & 0.36\,{\scriptsize[0.20, 0.51]} & 0.03\,{\scriptsize[0.01, 0.04]} \\
+\bottomrule
+\end{tabular}

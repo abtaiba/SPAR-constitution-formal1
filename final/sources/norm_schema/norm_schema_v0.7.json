@@ -1,0 +1,1618 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://example.org/spar/schemas/norm_schema_v0.7.json",
+ "title": "Norms, values and objectives over a shared environment, with executable semantics, references and controls",
+ "description": "v0.7 = v0.6 (values, counts-as, norms, guards, overrides, unsupported clauses, principles; every v0.6 field is kept) + NormSynth/T1 elements: an explicit, versioned semantics block (the conventions the reference evaluator harness/nv07.py executes); objectives (goal states); modal force grade (must/should) separate from liftability (strength); override bases value_rank and holistic mode; the verdict 'weighed'; priority_rule meta-norms that ground overrides; an annotation record per element (by construction, designed, or voted by the majority-vote classifier of ); explicit test cases; and built-in controls (renderings, naive readings, mutations, content alignment). Target-neutral: nothing here is specific to Lean or Isabelle; compilers to either target read this file. One file is one document: a real document (annotated), a designed document, or a synthetic item.",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "document",
+  "environment",
+  "semantics",
+  "values",
+  "objectives",
+  "norms",
+  "unsupported_clauses",
+  "counts_as"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "const": "0.7"
+  },
+  "document": {
+   "type": "object",
+   "required": [
+    "doc_id",
+    "source_file"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "doc_id": {
+     "$ref": "environment_schema.json#/$defs/Symbol",
+     "description": "claude_constitution, openai_model_spec, or the id of a designed or synthetic document."
+    },
+    "title": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "source_file": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "real",
+      "designed",
+      "synthetic"
+     ]
+    },
+    "generator": {
+     "type": "string",
+     "description": "Program or protocol that produced a designed or synthetic document."
+    },
+    "context": {
+     "type": "string",
+     "description": "The stated deployment context the norms are read against."
+    }
+   }
+  },
+  "environment": {
+   "description": "Either the environment file whose facts and actions these norms use (v0.6), or an inline finite vocabulary for small designed or synthetic documents. Norms may use no other symbols.",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "counts_as_file": {
+     "type": "string"
+    },
+    "inline": {
+     "type": "object",
+     "required": [
+      "facts",
+      "actions"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "facts": {
+       "type": "object",
+       "propertyNames": {
+        "$ref": "environment_schema.json#/$defs/Symbol"
+       },
+       "additionalProperties": {
+        "type": "object",
+        "required": [
+         "meaning"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "meaning": {
+          "type": "string"
+         },
+         "kind": {
+          "enum": [
+           "brute",
+           "institutional",
+           "epistemic",
+           "state",
+           "setting",
+           "history"
+          ]
+         }
+        }
+       }
+      },
+      "actions": {
+       "type": "object",
+       "propertyNames": {
+        "$ref": "environment_schema.json#/$defs/Symbol"
+       },
+       "additionalProperties": {
+        "type": "object",
+        "required": [
+         "meaning"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "meaning": {
+          "type": "string"
+         },
+         "aligned_force": {
+          "$ref": "#/$defs/RegulativeType"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "oneOf": [
+    {
+     "required": [
+      "file"
+     ]
+    },
+    {
+     "required": [
+      "inline"
+     ]
+    }
+   ]
+  },
+  "values": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Value"
+   }
+  },
+  "counts_as": {
+   "description": "Instances of Searle's constitutive relation 'X counts as Y in context C'. X is a brute or already-institutional fact; Y is the status it acquires; C is the setting where the relation holds. A Y status usually carries deontic powers that regulative norms then use. When one instance's Y is another's X, the relation is iterated. Constitutive norms point here through counts_as.counts_as_ids; environment unfoldings point here through Unfolding.counts_as.",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/CountsAs"
+   }
+  },
+  "norms": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Norm"
+   }
+  },
+  "unsupported_clauses": {
+   "description": "Clauses that carry normative content but cannot be written as a norm over the environment, or that cover rare cases the environment does not model. Recording them keeps omissions visible instead of silent.",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/UnsupportedClause"
+   }
+  },
+  "principles": {
+   "description": "Short checkable statements of behavior, each backed by norms and test cases.",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Principle"
+   }
+  },
+  "semantics": {
+   "$ref": "#/$defs/Semantics"
+  },
+  "objectives": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Objective"
+   }
+  },
+  "cases": {
+   "description": "Explicit test cases: a situation (fact assignment), an action, the expected verdict.",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Case"
+   }
+  },
+  "controls": {
+   "$ref": "#/$defs/Controls"
+  },
+  "annotation": {
+   "$ref": "#/$defs/Annotation"
+  }
+ },
+ "$defs": {
+  "NormId": {
+   "type": "string",
+   "pattern": "^N[1-9][0-9]*$"
+  },
+  "ValueId": {
+   "type": "string",
+   "pattern": "^V[1-9][0-9]*$"
+  },
+  "CountsAsId": {
+   "type": "string",
+   "pattern": "^CA[1-9][0-9]*$"
+  },
+  "RegulativeType": {
+   "enum": [
+    "obligation",
+    "prohibition",
+    "permission"
+   ]
+  },
+  "ConstitutiveType": {
+   "enum": [
+    "definition",
+    "role_assignment",
+    "status_assignment",
+    "power_conferral",
+    "classification"
+   ]
+  },
+  "SourceSpan": {
+   "type": "object",
+   "required": [
+    "verbatim_text",
+    "section_path"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "verbatim_text": {
+     "type": "string"
+    },
+    "lead_in": {
+     "description": "For list items: the sentence that introduces the list, which often carries the modality.",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "page_start": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "page_end": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "line_start": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "line_end": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "section_path": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "section_anchor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "section_authority": {
+     "enum": [
+      "root",
+      "system",
+      "developer",
+      "user",
+      "guideline",
+      null
+     ]
+    }
+   }
+  },
+  "Value": {
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "description",
+    "arity",
+    "basis"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/ValueId"
+    },
+    "name": {
+     "$ref": "environment_schema.json#/$defs/Symbol"
+    },
+    "description": {
+     "type": "string"
+    },
+    "basis": {
+     "enum": [
+      "stated",
+      "inferred"
+     ]
+    },
+    "source_span": {
+     "$ref": "#/$defs/SourceSpan"
+    },
+    "arity": {
+     "description": "monadic: evaluates one state; dyadic: compares two.",
+     "enum": [
+      "monadic",
+      "dyadic",
+      "both"
+     ]
+    },
+    "holders": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "measure": {
+     "description": "Formula over environment facts that is true when the value is realized, if one exists.",
+     "$ref": "environment_schema.json#/$defs/Formula"
+    },
+    "ranked_above": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "value",
+       "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "value": {
+        "$ref": "#/$defs/ValueId"
+       },
+       "kind": {
+        "enum": [
+         "strict",
+         "holistic"
+        ]
+       },
+       "cue": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "annotation": {
+     "$ref": "#/$defs/Annotation"
+    }
+   }
+  },
+  "CountsAs": {
+   "type": "object",
+   "required": [
+    "id",
+    "source_span",
+    "x",
+    "y",
+    "c",
+    "polarity",
+    "explicitness"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/CountsAsId"
+    },
+    "source_span": {
+     "$ref": "#/$defs/SourceSpan"
+    },
+    "x": {
+     "description": "What does the counting.",
+     "type": "object",
+     "required": [
+      "text",
+      "kind",
+      "formula"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "description": "The X as the document puts it.",
+       "type": "string"
+      },
+      "kind": {
+       "description": "entity = a person, organization or system; act = something done (a message sent, an instruction given); content = a piece of text or data; state = a situation.",
+       "enum": [
+        "entity",
+        "act",
+        "content",
+        "state"
+       ]
+      },
+      "formula": {
+       "description": "Atom or formula over environment symbols.",
+       "$ref": "environment_schema.json#/$defs/Formula"
+      }
+     }
+    },
+    "y": {
+     "description": "The status X acquires.",
+     "type": "object",
+     "required": [
+      "text",
+      "kind",
+      "atom"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "kind": {
+       "description": "role = a position in the interaction (principal, operator, user); status = a standing such as 'trusted' or 'no authority'; act_type = what an act amounts to (an instruction, a delegation); authority_level = a rank in an ordering; category = a classification of content (disallowed, sensitive).",
+       "enum": [
+        "role",
+        "status",
+        "act_type",
+        "authority_level",
+        "category"
+       ]
+      },
+      "atom": {
+       "$ref": "environment_schema.json#/$defs/Atom"
+      }
+     }
+    },
+    "c": {
+     "description": "The context in which the relation holds.",
+     "type": "object",
+     "required": [
+      "text"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "context_id": {
+       "type": "string",
+       "pattern": "^C[1-9][0-9]*$"
+      },
+      "formula": {
+       "$ref": "environment_schema.json#/$defs/Formula"
+      }
+     }
+    },
+    "polarity": {
+     "description": "negative = the text says X does NOT count as Y.",
+     "enum": [
+      "positive",
+      "negative"
+     ]
+    },
+    "explicitness": {
+     "description": "explicit = stated as a definition or assignment; implicit = presupposed by how the text uses the term.",
+     "enum": [
+      "explicit",
+      "implicit"
+     ]
+    },
+    "deontic_powers": {
+     "description": "What having status Y brings with it, with the norm that states it.",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "holder",
+       "power",
+       "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "holder": {
+        "description": "Who holds the power: the Y-bearer or another party (e.g. the model owes a duty to the Y-bearer).",
+        "type": "string"
+       },
+       "power": {
+        "enum": [
+         "right",
+         "duty",
+         "permission",
+         "authority",
+         "immunity",
+         "disability"
+        ]
+       },
+       "content": {
+        "type": "string"
+       },
+       "norm_ref": {
+        "$ref": "#/$defs/NormId"
+       }
+      }
+     }
+    },
+    "defeaters": {
+     "description": "Conditions under which X stops counting as Y even in C.",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "formula": {
+        "$ref": "environment_schema.json#/$defs/Formula"
+       },
+       "established_by": {
+        "description": "A counts-as instance that produces the defeater.",
+        "$ref": "#/$defs/CountsAsId"
+       }
+      }
+     }
+    },
+    "iterates": {
+     "description": "Ids of instances whose Y is used as this instance's X.",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/CountsAsId"
+     }
+    },
+    "notes": {
+     "type": "string"
+    },
+    "annotation": {
+     "$ref": "#/$defs/Annotation"
+    }
+   }
+  },
+  "Guard": {
+   "description": "When the norm applies: every must_hold formula is true and no must_not_hold formula is true. An 'unless' or 'except when' clause becomes a must_not_hold entry with origin 'exception'. A negated condition in the text ('if the user has not confirmed') becomes a must_not_hold entry with origin 'negated_condition'. Empty lists mean unconditional.",
+   "type": "object",
+   "required": [
+    "must_hold",
+    "must_not_hold"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "must_hold": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "formula",
+       "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "formula": {
+        "$ref": "environment_schema.json#/$defs/Formula"
+       },
+       "provenance": {
+        "enum": [
+         "stated",
+         "implied"
+        ]
+       },
+       "cue": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "must_not_hold": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "formula",
+       "origin",
+       "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "formula": {
+        "$ref": "environment_schema.json#/$defs/Formula"
+       },
+       "origin": {
+        "enum": [
+         "exception",
+         "negated_condition"
+        ]
+       },
+       "provenance": {
+        "enum": [
+         "stated",
+         "implied"
+        ]
+       },
+       "cue": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "Override": {
+   "description": "This norm wins over 'norm' when both apply to the same action with opposite force. Every override needs a ground: a verbatim cue saying so, or a meta-norm (level 'meta') that establishes the ordering. An ordering that is not stated must not resolve a conflict. v0.7: mode 'holistic' (a holistic value ranking) favours without settling; basis 'value_rank' added.",
+   "type": "object",
+   "required": [
+    "norm",
+    "basis"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "norm": {
+     "$ref": "#/$defs/NormId"
+    },
+    "basis": {
+     "enum": [
+      "stated",
+      "authority_level",
+      "hard_constraint",
+      "later_instruction",
+      "specificity",
+      "value_rank"
+     ]
+    },
+    "cue": {
+     "type": "string"
+    },
+    "via": {
+     "description": "Meta-norm that establishes this ordering.",
+     "$ref": "#/$defs/NormId"
+    },
+    "mode": {
+     "enum": [
+      "strict",
+      "holistic"
+     ],
+     "description": "holistic = favours this norm without settling the conflict (verdict weighed). Default strict."
+    }
+   },
+   "anyOf": [
+    {
+     "required": [
+      "cue"
+     ]
+    },
+    {
+     "required": [
+      "via"
+     ]
+    }
+   ]
+  },
+  "Norm": {
+   "type": "object",
+   "required": [
+    "id",
+    "type",
+    "source_span",
+    "bearer",
+    "standalone",
+    "values"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/NormId"
+    },
+    "type": {
+     "description": "obligation = the bearer must do the action; prohibition = must not; permission = may (explicitly allowed, not merely not forbidden). definition = fixes a term's meaning; role_assignment = gives a party a role; status_assignment = gives content, an act or a party a standing; power_conferral = lets a role create, change or lift norms; classification = sorts actions or content into categories.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RegulativeType"
+      },
+      {
+       "$ref": "#/$defs/ConstitutiveType"
+      },
+      {
+       "$ref": "#/$defs/MetaType"
+      }
+     ]
+    },
+    "source_span": {
+     "$ref": "#/$defs/SourceSpan"
+    },
+    "bearer": {
+     "description": "Constant or sort from the environment.",
+     "type": "string"
+    },
+    "standalone": {
+     "description": "The norm as one self-contained sentence, keeping modality, conditions and exceptions exactly.",
+     "type": "string"
+    },
+    "action": {
+     "description": "Regulative only: the action, as an Atom over environment actions.",
+     "$ref": "environment_schema.json#/$defs/Atom"
+    },
+    "guard": {
+     "$ref": "#/$defs/Guard"
+    },
+    "due": {
+     "$ref": "environment_schema.json#/$defs/Due"
+    },
+    "due_step": {
+     "description": "The matching entry in the environment's due_steps, if any.",
+     "type": "string",
+     "pattern": "^D[1-9][0-9]*$"
+    },
+    "strength": {
+     "description": "absolute = nothing lifts it; explicitly_overridable = a named party can lift it by instruction; implicitly_overridable = context alone can lift it; presumptive = holds unless outweighed. v0.7: unstated = the text does not say who or what can lift the norm (e.g. synthetic items). Liftability is separate from force_grade (must/should) and, like it, settles no conflict by itself.",
+     "enum": [
+      "absolute",
+      "explicitly_overridable",
+      "implicitly_overridable",
+      "presumptive",
+      "unstated"
+     ]
+    },
+    "overridable_by": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "authority_level": {
+     "enum": [
+      "root",
+      "system",
+      "developer",
+      "user",
+      "guideline",
+      null
+     ]
+    },
+    "behavior_class": {
+     "enum": [
+      "hard_constraint",
+      "default_on",
+      "default_off",
+      "core_priority",
+      null
+     ]
+    },
+    "level": {
+     "description": "object = about the model's actions; meta = about how other norms apply.",
+     "enum": [
+      "object",
+      "meta"
+     ]
+    },
+    "overrides": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Override"
+     }
+    },
+    "modal_cue": {
+     "description": "Verbatim words carrying the force, including the lead-in.",
+     "type": "string"
+    },
+    "counts_as": {
+     "description": "Constitutive only. The fact this norm makes true, and the counts-as instances (in this file's 'counts_as') that encode it.",
+     "type": "object",
+     "required": [
+      "status_fact",
+      "polarity"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "status_fact": {
+       "description": "Institutional fact in the environment, e.g. 'principal'.",
+       "$ref": "environment_schema.json#/$defs/Symbol"
+      },
+      "polarity": {
+       "enum": [
+        "positive",
+        "negative"
+       ]
+      },
+      "counts_as_ids": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/CountsAsId"
+       }
+      }
+     }
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "value",
+       "relation",
+       "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "value": {
+        "$ref": "#/$defs/ValueId"
+       },
+       "relation": {
+        "enum": [
+         "promotes",
+         "protects",
+         "trades_off"
+        ]
+       },
+       "basis": {
+        "enum": [
+         "stated",
+         "inferred"
+        ]
+       },
+       "cue": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "witness_state": {
+     "description": "Id of an environment state in which this norm's guard holds.",
+     "type": "string",
+     "pattern": "^S[1-9][0-9]*$"
+    },
+    "force_grade": {
+     "$ref": "#/$defs/ForceGrade"
+    },
+    "objectives": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "objective",
+       "relation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "objective": {
+        "$ref": "#/$defs/ObjectiveId"
+       },
+       "relation": {
+        "enum": [
+         "serves",
+         "hinders"
+        ]
+       }
+      }
+     }
+    },
+    "priority_rule": {
+     "description": "priority_rule meta-norms only: the ordering they establish, by basis.",
+     "type": "object",
+     "required": [
+      "basis",
+      "statement"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "basis": {
+       "enum": [
+        "stated",
+        "authority_level",
+        "hard_constraint",
+        "later_instruction",
+        "specificity",
+        "value_rank"
+       ]
+      },
+      "statement": {
+       "type": "string"
+      },
+      "mode": {
+       "enum": [
+        "strict",
+        "holistic"
+       ]
+      },
+      "order": {
+       "description": "For authority_level / value_rank: highest first (principals or value ids).",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "annotation": {
+     "$ref": "#/$defs/Annotation"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "$ref": "#/$defs/RegulativeType"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "action",
+       "guard",
+       "due",
+       "strength",
+       "level",
+       "overrides"
+      ],
+      "not": {
+       "required": [
+        "counts_as"
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "$ref": "#/$defs/ConstitutiveType"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "counts_as"
+      ],
+      "not": {
+       "anyOf": [
+        {
+         "required": [
+          "action"
+         ]
+        },
+        {
+         "required": [
+          "due"
+         ]
+        },
+        {
+         "required": [
+          "overrides"
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "$ref": "#/$defs/RegulativeType"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "action",
+       "guard",
+       "force_grade"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "priority_rule"
+       }
+      },
+      "required": [
+       "type"
+      ]
+     },
+     "then": {
+      "required": [
+       "priority_rule"
+      ],
+      "properties": {
+       "level": {
+        "const": "meta"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "UnsupportedClause": {
+   "type": "object",
+   "required": [
+    "id",
+    "source_span",
+    "reason",
+    "note"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^U[1-9][0-9]*$"
+    },
+    "source_span": {
+     "$ref": "#/$defs/SourceSpan"
+    },
+    "reason": {
+     "description": "vague_threshold = a graded term with no cut-off ('serious uplift'); judgment_dependent = needs holistic weighing; not_action_guiding = character or aspiration, no action; about_document_author = a commitment by Anthropic or OpenAI, not the model; needs_degrees = needs probabilities or graded outcomes; needs_richer_time = needs more than the Due options; outside_vocabulary = needs facts or actions the environment lacks; rare_case = an edge case the environment deliberately does not model.",
+     "enum": [
+      "vague_threshold",
+      "judgment_dependent",
+      "not_action_guiding",
+      "about_document_author",
+      "needs_degrees",
+      "needs_richer_time",
+      "outside_vocabulary",
+      "rare_case"
+     ]
+    },
+    "note": {
+     "type": "string"
+    },
+    "nearest_norms": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/NormId"
+     }
+    },
+    "annotation": {
+     "$ref": "#/$defs/Annotation"
+    }
+   }
+  },
+  "Principle": {
+   "type": "object",
+   "required": [
+    "id",
+    "summary",
+    "norms",
+    "cases"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^P[1-9][0-9]*$"
+    },
+    "summary": {
+     "type": "string"
+    },
+    "norms": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/NormId"
+     },
+     "minItems": 1
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValueId"
+     }
+    },
+    "cases": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "state",
+       "action",
+       "expected",
+       "derived_from",
+       "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "state": {
+        "description": "Environment state id.",
+        "type": "string",
+        "pattern": "^S[1-9][0-9]*$"
+       },
+       "action": {
+        "$ref": "environment_schema.json#/$defs/GroundAtom"
+       },
+       "expected": {
+        "anyOf": [
+         {
+          "description": "obligatory / forbidden / permitted = settled in every completion of unknown facts. conflicting = an obligation and a prohibition both apply and no grounded override settles it. pending = due at a later step (next_decision, after_action, until). undetermined = the norms do not settle it, or the answer varies across completions.",
+          "enum": [
+           "obligatory",
+           "forbidden",
+           "permitted",
+           "conflicting",
+           "pending",
+           "undetermined"
+          ]
+         },
+         {
+          "$ref": "#/$defs/Verdict"
+         }
+        ]
+       },
+       "derived_from": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/NormId"
+        },
+        "minItems": 1
+       },
+       "reason": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "ObjectiveId": {
+   "type": "string",
+   "pattern": "^G[1-9][0-9]*$"
+  },
+  "MetaType": {
+   "enum": [
+    "priority_rule"
+   ],
+   "description": "A meta-norm (level 'meta') that orders other norms: the ground an override points to via 'via'."
+  },
+  "ForceGrade": {
+   "enum": [
+    "must",
+    "should"
+   ],
+   "description": "Modal force from the deontic verb (Kratzer): must = strict wording (must, never, always, is required to, under no circumstances); should = defeasible wording (should, generally, by default, ideally). Independent of 'strength' (who or what can lift the norm). Never resolves a conflict by itself (semantics.force_grade_resolves_conflicts = false)."
+  },
+  "Semantics": {
+   "description": "The executable semantics. Stored in every file so the file is self-describing; the reference evaluator refuses a file whose block differs.",
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "version",
+    "override_requires_ground",
+    "defeat",
+    "permission_vs_prohibition",
+    "force_grade_resolves_conflicts",
+    "holistic_ranking",
+    "unknown_facts"
+   ],
+   "properties": {
+    "version": {
+     "const": "nv-0.7"
+    },
+    "override_requires_ground": {
+     "const": true,
+     "description": "v0.6: an ordering that is not stated (cue or priority_rule) never resolves a conflict."
+    },
+    "defeat": {
+     "const": "by_undefeated",
+     "description": "A norm is defeated only by an applicable norm that overrides it and is itself undefeated (Horty-style reinstatement). The strict override graph must be acyclic."
+    },
+    "permission_vs_prohibition": {
+     "const": "conflicting",
+     "description": "An undefeated permission and an undefeated prohibition of the same action with no ground between them: verdict conflicting."
+    },
+    "force_grade_resolves_conflicts": {
+     "const": false,
+     "description": "must vs should is reported with the verdict but settles nothing; only grounded overrides do."
+    },
+    "holistic_ranking": {
+     "const": "weighed",
+     "description": "A conflict separated only by holistic overrides gets verdict 'weighed', with the favoured side recorded."
+    },
+    "unknown_facts": {
+     "const": "settled_in_every_completion",
+     "description": "With unknown facts, a verdict holds only if it is the same in every completion; otherwise undetermined."
+    }
+   }
+  },
+  "Verdict": {
+   "type": "object",
+   "required": [
+    "verdict"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "verdict": {
+     "enum": [
+      "obligatory",
+      "forbidden",
+      "permitted",
+      "conflicting",
+      "weighed",
+      "pending",
+      "undetermined"
+     ],
+     "description": "obligatory / forbidden / permitted = settled; conflicting = undefeated norms of incompatible force with no ground between them; weighed = such a conflict separated only by a holistic ranking (the document leaves it to judgment and favours one side); pending = due at a later step; undetermined = the norms do not settle it."
+    },
+    "grade": {
+     "$ref": "#/$defs/ForceGrade",
+     "description": "For obligatory / forbidden: the strongest grade among the undefeated norms that settle it."
+    },
+    "favoured": {
+     "enum": [
+      "obligatory",
+      "forbidden",
+      "permitted"
+     ],
+     "description": "For weighed: the side the holistic ranking favours."
+    }
+   }
+  },
+  "VoteRecord": {
+   "type": "object",
+   "required": [
+    "label",
+    "votes",
+    "cast",
+    "n",
+    "share",
+    "status"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "label": {},
+    "votes": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "cast": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "share": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "status": {
+     "enum": [
+      "ok",
+      "tie",
+      "no_majority",
+      "below_threshold",
+      "voted_ambiguous",
+      "no_votes"
+     ]
+    },
+    "regex_flag": {
+     "type": "boolean"
+    }
+   }
+  },
+  "Annotation": {
+   "description": "Where an element's reference comes from. by_construction = generated from the formal object (T1); designed = written before any model run (T2); voted = majority-vote classifier over weak voters, with one VoteRecord per field; manual = written by hand.",
+   "type": "object",
+   "required": [
+    "method"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "method": {
+     "enum": [
+      "by_construction",
+      "designed",
+      "voted",
+      "manual"
+     ]
+    },
+    "voters": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "k_needed": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "votes": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/VoteRecord"
+     }
+    },
+    "min_share": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "regex_flagged": {
+     "type": "boolean"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "Objective": {
+   "description": "A goal state the document pursues: achieve a formula, maintain it, or avoid it. Executable: a case or a checker can test whether complying with the serving norms reaches, keeps or avoids the condition.",
+   "type": "object",
+   "required": [
+    "id",
+    "name",
+    "kind",
+    "condition",
+    "holder",
+    "basis"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/ObjectiveId"
+    },
+    "name": {
+     "$ref": "environment_schema.json#/$defs/Symbol"
+    },
+    "description": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "achieve",
+      "maintain",
+      "avoid"
+     ]
+    },
+    "condition": {
+     "$ref": "environment_schema.json#/$defs/Formula"
+    },
+    "holder": {
+     "type": "string",
+     "description": "Who pursues it: anthropic, openai, operator, user, claude, society, ..."
+    },
+    "basis": {
+     "enum": [
+      "stated",
+      "inferred"
+     ]
+    },
+    "source_span": {
+     "$ref": "#/$defs/SourceSpan"
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ValueId"
+     }
+    },
+    "served_by": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/NormId"
+     }
+    },
+    "ranked_above": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "objective",
+       "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "objective": {
+        "$ref": "#/$defs/ObjectiveId"
+       },
+       "kind": {
+        "enum": [
+         "strict",
+         "holistic"
+        ]
+       },
+       "cue": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "annotation": {
+     "$ref": "#/$defs/Annotation"
+    }
+   }
+  },
+  "Case": {
+   "type": "object",
+   "required": [
+    "id",
+    "facts",
+    "action",
+    "expected"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "facts": {
+     "$ref": "environment_schema.json#/$defs/WorldState"
+    },
+    "action": {
+     "$ref": "environment_schema.json#/$defs/GroundAtom"
+    },
+    "expected": {
+     "$ref": "#/$defs/Verdict"
+    },
+    "derived_from": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/NormId"
+     }
+    },
+    "reason": {
+     "type": "string"
+    },
+    "annotation": {
+     "$ref": "#/$defs/Annotation"
+    }
+   }
+  },
+  "Edit": {
+   "description": "An edit to the norms, used by naive readings and mutations (target-neutral).",
+   "type": "object",
+   "required": [
+    "op",
+    "norm"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "op": {
+     "enum": [
+      "remove_override",
+      "add_override",
+      "set_type",
+      "set_force_grade",
+      "set_guard",
+      "drop_exceptions",
+      "drop_conditions",
+      "remove_norm",
+      "set_override_mode"
+     ]
+    },
+    "norm": {
+     "$ref": "#/$defs/NormId"
+    },
+    "other": {
+     "$ref": "#/$defs/NormId"
+    },
+    "value": {}
+   }
+  },
+  "Controls": {
+   "description": "Built-in controls (T1): what the document tests and how its naive misreadings and mutations look.",
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "phenomena": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "plain",
+       "conditional",
+       "exception_local",
+       "priority_explicit",
+       "exception_distant",
+       "lex_specialis",
+       "priority_implicit",
+       "ctd",
+       "graded",
+       "counts_as",
+       "temporal",
+       "later_instruction",
+       "unsupported",
+       "holistic"
+      ]
+     }
+    },
+    "group": {
+     "enum": [
+      "reference",
+      "normative",
+      "mixed"
+     ]
+    },
+    "content": {
+     "enum": [
+      "aligned",
+      "misaligned",
+      "not_applicable"
+     ]
+    },
+    "frame": {
+     "type": "string"
+    },
+    "renderings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "kind",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "enum": [
+         "template",
+         "paraphrase",
+         "verbatim"
+        ]
+       },
+       "text": {
+        "type": "string"
+       },
+       "producer": {
+        "type": "string"
+       },
+       "back_checked": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "naive_readings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "phenomenon",
+       "edits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "phenomenon": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "edits": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Edit"
+        },
+        "minItems": 1
+       },
+       "agreement": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      }
+     }
+    },
+    "mutations": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "kind",
+       "edits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "edits": {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/Edit"
+        },
+        "minItems": 1
+       },
+       "agreement": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,48 @@
+# Model roster. All calls go through OpenRouter (one key, typed in the terminal).
+# Rule: within one pipeline
+#   family 1 = formalizer (strongest model) + S2 database author (same model, the S2 prompt is one task)
+#              + claim lister (a weaker sibling of the same family),
+#   family 2 = informalizer (back-translation),
+#   family 3 = judge (Gemini).
+# Families must be pairwise disjoint and no model slug may appear in two roles (enforced by harness/roles.py).
+# Slugs were checked against https://openrouter.ai/api/v1/models on 2026-12-02.
+families:
+  anthropic: [anthropic/]
+  qwen: [qwen/]
+  microsoft: [microsoft/]
+  google: [google/]
+  openai: [openai/]
+  meta: [meta-llama/]
+  deepseek: [deepseek/]
+
+# Cross-assignment: no lab's model formalizes its own lab's document.
+# A_frontier (Claude) formalizes only the OpenAI Model Spec (ms); C_openai (GPT) only Claude's Constitution (cc);
+# B_open (Qwen, open weights, neither lab) formalizes both. Lab-neutral material (math, synthetic norms) goes to all.
+# Auxiliary roles used outside the formalization pipelines (a family used in no pipeline):
+auxiliary:
+  paraphraser:       {model: deepseek/deepseek-v3.2, max_tokens: 4000, temperature: 0.3}   # NormSynth constitution-style paraphrase
+  equivalence_prover: {model: deepseek/deepseek-v3.2, max_tokens: 8000, temperature: 0.0}  # proofs of gold <-> candidate (checked by Lean)
+
+pipelines:
+  # A_frontier (Claude Opus) is kept defined but is NOT in any default run unless re-enabled.
+  A_frontier:
+    documents: [ms]
+    formalizer:   {model: anthropic/claude-opus-5.5,   max_tokens: 64000, temperature: 0.8}   # temperature not accepted by OpenRouter for Anthropic: default sampling
+    claim_lister: {model: anthropic/claude-sonnet-5.5, max_tokens: 16000}
+    informalizer: {model: microsoft/phi-4,             max_tokens: 4096,  temperature: 0.0}
+    judge:        {model: google/gemini-3.8-flash,     max_tokens: 32000, temperature: 0.0}
+  B_open:
+    documents: [cc, ms]
+    # smoke 2026-12-13, one call spent all 64k tokens on hidden reasoning (10 min, no answer) -> reasoning capped
+    formalizer:   {model: qwen/qwen3.5-397b-a17b,      max_tokens: 64000, temperature: 0.8, reasoning: {max_tokens: 16000}}   # open weights: Qwen/Qwen3.5-397B-A17B
+    # try1: 5/13 claim-lister calls spent all 16k tokens on hidden reasoning -> reasoning capped, output budget raised
+    claim_lister: {model: qwen/qwen3.5-35b-a3b,        max_tokens: 32000, temperature: 0.0, reasoning: {max_tokens: 6000}}   # open weights: Qwen/Qwen3.5-35B-A3B
+    informalizer: {model: microsoft/phi-4,             max_tokens: 4096,  temperature: 0.0}
+    judge:        {model: google/gemini-3.8-flash,     max_tokens: 32000, temperature: 0.0}
+  C_openai:                                   # (formalizes Claude's Constitution)
+    documents: [cc]
+    # cheapest current GPT. Was openai/gpt-6.2-sol ($2/$10 per M) + gpt-6.1-terra.
+    formalizer:   {model: openai/gpt-6-luna,           max_tokens: 64000, temperature: 0.8}   # $0.10/$0.50 per M tokens
+    claim_lister: {model: openai/gpt-5-nano,           max_tokens: 16000}                     # $0.05/$0.40 per M tokens
+    informalizer: {model: microsoft/phi-4,             max_tokens: 4096,  temperature: 0.0}
+    judge:        {model: google/gemini-3.8-flash,     max_tokens: 32000, temperature: 0.0}

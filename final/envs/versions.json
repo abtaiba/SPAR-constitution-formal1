@@ -1,0 +1,43 @@
+{
+ "lean_toolchain": "leanprover/lean4:v4.35.0",
+ "lean_packages": {
+  "Foundation": "fbcfee52cb4a892087fa978366282a9ebd844f29",
+  "cslib": "0b1e3680b43ad9cd482a66f183764f33fc8a4e8f",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "Forgive": "bd8a14884321a120ff973c1a2f5f6856b1068232",
+  "\u00abdoc-gen4\u00bb": "0e1ffe2e4ba5ecfdfaf15c65b8d3805dbb7134ae",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+  "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+  "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+  "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+  "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+  "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+  "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+  "leansqlite": "4ed2f27ecf81792abc8ff848670ac4356d0c4794",
+  "UnicodeBasic": "6e48acac3a91665fcdc4a20d50b7ce6b7b41711f",
+  "BibtexQuery": "876b844aa52183cbcc0d82fdd4d1fc349f0dac34",
+  "MD4Lean": "31907cc18f48a95384f99cee5582c00fb39e0f67"
+ },
+ "logikey_rev": "75cccf255ff1ce53a1c13f5244f4c1c24f18d4ce",
+ "logikey_theories": [
+  "SDL",
+  "CJ_DDL",
+  "CJ_DDLplus",
+  "E",
+  "Lewis_DDL",
+  "DDLcube",
+  "IO_LogicalBase",
+  "IO1",
+  "IO2",
+  "IO3",
+  "IO4"
+ ],
+ "logikey_dropped": [],
+ "isabelle": "Isabelle2025-2.app",
+ "lean_built": {
+  "mathlib": "prebuilt cache",
+  "cslib": "built",
+  "Foundation": "partial build, not offered (B-10)"
+ }
+}

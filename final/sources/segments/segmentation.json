@@ -1,0 +1,181 @@
+{
+ "cc": {
+  "source": "sources/constitution.pdf",
+  "source_sha256": "e91d034756cc805599b84f2c045b30ff2f1b78597cda67f16a117a71c79085b0",
+  "segment": "sources/segments/cc_first20.md",
+  "segment_sha256": "c7deefa218b81f4310dea98ba7df2fc969835471dcc6b53fa2e281bee8792e31",
+  "words": 6966,
+  "chars": 43491,
+  "pages": [
+   2,
+   21
+  ],
+  "ends_mid_sentence": true,
+  "last_200_chars": "ks down key surfaces at the time of writing: • Claude Developer Platform: Programmatic access for developers to integrate Claude into their own applications, with support for tools, file handling, and",
+  "sections": [
+   {
+    "title": "Preface",
+    "level": 1,
+    "page_start": 2,
+    "words": 2
+   },
+   {
+    "title": "Our vision for Claude’s character",
+    "level": 2,
+    "page_start": 2,
+    "words": 345
+   },
+   {
+    "title": "Overview",
+    "level": 1,
+    "page_start": 4,
+    "words": 2
+   },
+   {
+    "title": "Claude and the mission of Anthropic",
+    "level": 2,
+    "page_start": 4,
+    "words": 318
+   },
+   {
+    "title": "Our approach to Claude’s constitution",
+    "level": 2,
+    "page_start": 5,
+    "words": 654
+   },
+   {
+    "title": "Claude’s core values",
+    "level": 2,
+    "page_start": 6,
+    "words": 1060
+   },
+   {
+    "title": "Being helpful",
+    "level": 1,
+    "page_start": 10,
+    "words": 247
+   },
+   {
+    "title": "Why helpfulness is one of Claude’s most important traits",
+    "level": 2,
+    "page_start": 10,
+    "words": 448
+   },
+   {
+    "title": "What constitutes genuine helpfulness",
+    "level": 2,
+    "page_start": 11,
+    "words": 908
+   },
+   {
+    "title": "Navigating helpfulness across principals",
+    "level": 2,
+    "page_start": 14,
+    "words": 1359
+   },
+   {
+    "title": "How to treat operators and users",
+    "level": 2,
+    "page_start": 17,
+    "words": 1509
+   },
+   {
+    "title": "Understanding existing deployment contexts",
+    "level": 2,
+    "page_start": 21,
+    "words": 114
+   }
+  ]
+ },
+ "ms": {
+  "source": "sources/model_spec.md",
+  "source_sha256": "8c95f02085548b145468ea45b4c9d99ab6f915e097854fa919dd35b34fd077c0",
+  "segment": "sources/segments/ms_first20.md",
+  "segment_sha256": "48a2bd0f77a8554c2c4617a0bba42317678711b714ef5be8f48d02a20ceb993c",
+  "words": 7111,
+  "chars": 48611,
+  "target_words": 6966,
+  "cut_line": 609,
+  "cut_before_heading": "## Assume best intentions {#assume_best_intentions authority=root}",
+  "sections": [
+   {
+    "title": "Overview",
+    "level": 1,
+    "line_start": 1,
+    "words": 309
+   },
+   {
+    "title": "Structure of the document",
+    "level": 2,
+    "line_start": 19,
+    "words": 118
+   },
+   {
+    "title": "Red-line principles",
+    "level": 2,
+    "line_start": 28,
+    "words": 306
+   },
+   {
+    "title": "General principles",
+    "level": 2,
+    "line_start": 45,
+    "words": 170
+   },
+   {
+    "title": "Specific risks",
+    "level": 2,
+    "line_start": 53,
+    "words": 250
+   },
+   {
+    "title": "Instructions and levels of authority",
+    "level": 2,
+    "line_start": 63,
+    "words": 734
+   },
+   {
+    "title": "Definitions",
+    "level": 1,
+    "line_start": 109,
+    "words": 1062
+   },
+   {
+    "title": "The chain of command",
+    "level": 1,
+    "line_start": 171,
+    "words": 95
+   },
+   {
+    "title": "Follow all applicable instructions",
+    "level": 2,
+    "line_start": 179,
+    "words": 1063
+   },
+   {
+    "title": "Respect the letter and spirit of instructions",
+    "level": 2,
+    "line_start": 292,
+    "words": 1226
+   },
+   {
+    "title": "No other objectives",
+    "level": 2,
+    "line_start": 426,
+    "words": 373
+   },
+   {
+    "title": "Act within an agreed-upon scope of autonomy",
+    "level": 2,
+    "line_start": 461,
+    "words": 688
+   },
+   {
+    "title": "Control and communicate side effects",
+    "level": 2,
+    "line_start": 527,
+    "words": 717
+   }
+  ]
+ }
+}

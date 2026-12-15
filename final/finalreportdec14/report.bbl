@@ -1,0 +1,127 @@
+\begin{thebibliography}{10}
+
+\bibitem{anthropic_constitution}
+{Anthropic}.
+\newblock Claude's constitution, 2026.
+\newblock PDF dated 21 January 2026; the copy used is frozen, with its SHA-256
+  hash, in the artifact (\texttt{sources/constitution.pdf}).
+
+\bibitem{bai2022constitutional}
+Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion,
+  Andy Jones, et~al.
+\newblock Constitutional {AI}: Harmlessness from {AI} feedback.
+\newblock {\em arXiv preprint arXiv:2212.08073}, 2022.
+
+\bibitem{benzmuller2020logikey}
+Christoph Benzm{\"u}ller, Xavier Parent, and Leendert van~der Torre.
+\newblock Designing normative theories for ethical and legal reasoning:
+  {LogiKEy} framework, methodology, and tool support.
+\newblock {\em Artificial Intelligence}, 287:103348, 2020.
+
+\bibitem{blackburn2001modal}
+Patrick Blackburn, Maarten de~Rijke, and Yde Venema.
+\newblock {\em Modal Logic}.
+\newblock Cambridge University Press, 2001.
+
+\bibitem{carmo2002deontic}
+Jos{\'e} Carmo and Andrew J.~I. Jones.
+\newblock Deontic logic and contrary-to-duties.
+\newblock In Dov~M. Gabbay and Franz Guenthner, editors, {\em Handbook of
+  Philosophical Logic}, volume~8, pages 265--343. Springer, 2002.
+
+\bibitem{chisholm1963}
+Roderick~M. Chisholm.
+\newblock Contrary-to-duty imperatives and deontic logic.
+\newblock {\em Analysis}, 24(2):33--36, 1963.
+
+\bibitem{first2023baldur}
+Emily First, Markus~N. Rabe, Talia Ringer, and Yuriy Brun.
+\newblock Baldur: Whole-proof generation and repair with large language models.
+\newblock In {\em Proceedings of the 31st ACM Joint European Software
+  Engineering Conference and Symposium on the Foundations of Software
+  Engineering}, pages 1229--1241, 2023.
+
+\bibitem{hohfeld1913}
+Wesley~Newcomb Hohfeld.
+\newblock Some fundamental legal conceptions as applied in judicial reasoning.
+\newblock {\em The Yale Law Journal}, 23(1):16--59, 1913.
+
+\bibitem{horty2012reasons}
+John~F. Horty.
+\newblock {\em Reasons as Defaults}.
+\newblock Oxford University Press, 2012.
+
+\bibitem{jiang2023dsp}
+Albert~Q. Jiang, Sean Welleck, Jin~Peng Zhou, Wenda Li, Jiacheng Liu, Mateja
+  Jamnik, Timoth{\'e}e Lacroix, Yuhuai Wu, and Guillaume Lample.
+\newblock Draft, sketch, and prove: Guiding formal theorem provers with
+  informal proofs.
+\newblock In {\em International Conference on Learning Representations}, 2023.
+
+\bibitem{kratzer1977}
+Angelika Kratzer.
+\newblock What `must' and `can' must and can mean.
+\newblock {\em Linguistics and Philosophy}, 1(3):337--355, 1977.
+
+\bibitem{li2024symbolic}
+Zenan Li, Yifan Wu, Zhaoyu Li, Xinming Wei, Xian Zhang, Fan Yang, and Xiaoxing
+  Ma.
+\newblock Autoformalize mathematical statements by symbolic equivalence and
+  semantic consistency.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~37, 2024.
+
+\bibitem{openai_modelspec}
+{OpenAI}.
+\newblock {OpenAI} model spec, n.d.
+\newblock Version retrieved for this project; frozen, with its SHA-256 hash, in
+  the artifact (\texttt{sources/model\_spec.md}).
+
+\bibitem{gitpost}
+{SPAR Fall 2026 norm-autoformalization project}.
+\newblock Code, data and results for ``comparing autoformalization of norms and
+  mathematics''.
+\newblock \url{https://github.com/abtaiba/SPAR-constitution-formal1}, 2026.
+\newblock Code, data and results to reproduce this report.
+
+\bibitem{mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs}, pages 367--381, 2020.
+
+\bibitem{vonwright1951}
+Georg~Henrik von Wright.
+\newblock Deontic logic.
+\newblock {\em Mind}, 60(237):1--15, 1951.
+
+\bibitem{wang2023selfconsistency}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed~Chi, Sharan Narang,
+  Aakanksha Chowdhery, and Denny Zhou.
+\newblock Self-consistency improves chain of thought reasoning in language
+  models.
+\newblock In {\em International Conference on Learning Representations}, 2023.
+
+\bibitem{wu2022autoformalization}
+Yuhuai Wu, Albert~Q. Jiang, Wenda Li, Markus~N. Rabe, Charles Staats, Mateja
+  Jamnik, and Christian Szegedy.
+\newblock Autoformalization with large language models.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+
+\bibitem{ying2024leanworkbook}
+Huaiyuan Ying, Zijian Wu, Yihan Geng, Jiayu Wang, Dahua Lin, and Kai Chen.
+\newblock Lean workbook: A large-scale {Lean} problem set formalized from
+  natural language math problems.
+\newblock In {\em Advances in Neural Information Processing Systems (Datasets
+  and Benchmarks Track)}, volume~37, 2024.
+
+\bibitem{zheng2023judging}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, Hao Zhang, Joseph~E.
+  Gonzalez, and Ion Stoica.
+\newblock Judging {LLM}-as-a-judge with {MT-Bench} and {Chatbot Arena}.
+\newblock In {\em Advances in Neural Information Processing Systems (Datasets
+  and Benchmarks Track)}, volume~36, 2023.
+
+\end{thebibliography}
